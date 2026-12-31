@@ -1,5 +1,5 @@
 # Optional, user-approved integration; uses only recognized standard editor CLI paths.
-param([Parameter(Mandatory=$true)][string]$Vsix,[Parameter(Mandatory=$true)][string]$Sha256)
+param([Parameter(Mandatory=$true)][string]$Vsix,[Parameter(Mandatory=$true)][string]$Sha256,[string]$OnlyEditor, [switch]$RequireInstalled)
 $ErrorActionPreference='Stop'
 function Safe-ArgumentPath([string]$p) {
     # Pass through cmd.exe only simple fixed absolute arguments. Spaces are quoted;
@@ -53,6 +53,10 @@ function Get-EditorCandidates {
         @('cursor','Cursor/resources/app/bin/cursor.cmd'),
         @('windsurf','Windsurf/bin/windsurf.cmd'),
         @('windsurf','Windsurf/resources/app/bin/windsurf.cmd'),
+        @('antigravity','Antigravity IDE/bin/antigravity-ide.cmd'),
+        @('antigravity','Antigravity IDE/resources/app/bin/antigravity-ide.cmd'),
+        @('antigravity','Antigravity IDE/bin/antigravity.cmd'),
+        @('antigravity','Antigravity IDE/resources/app/bin/antigravity.cmd'),
         @('antigravity','Antigravity/bin/antigravity.cmd'),
         @('antigravity','Antigravity/resources/app/bin/antigravity.cmd')
     )
@@ -102,9 +106,18 @@ function Install-TernEditor([string]$name,[string]$path,[string]$package) {
 if (-not (Safe-ArgumentPath $Vsix) -or -not [IO.File]::Exists($Vsix) -or $Sha256 -notmatch '^[a-fA-F0-9]{64}$') { throw 'Invalid bundled editor extension.' }
 if ((Get-Item -LiteralPath $Vsix).Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'Reparse extension package denied.' }
 if ((Get-FileHash -LiteralPath $Vsix -Algorithm SHA256).Hash -ine $Sha256) { throw 'Bundled editor extension checksum mismatch.' }
-$editors=@(Get-EditorCandidates); $installed=0
+$editors=@(Get-EditorCandidates | Where-Object { -not $OnlyEditor -or $_.Name -ceq $OnlyEditor }); $installed=0; $verified=0
 foreach ($editor in $editors) {
     if (Install-TernEditor $editor.Name $editor.Path $Vsix) { $installed++ }
+    if ($RequireInstalled) {
+        $check=Invoke-EditorCli $editor.Path 'list' $Vsix
+        $version=Installed-TernVersion $check.Output
+        if ($check.Code -eq 0 -and $null -ne $version -and $version -ge [version]'0.1.83') { $verified++ }
+    }
 }
 if ($editors.Count -eq 0) { Write-Host 'No supported editor CLI found. No editor settings changed.' }
 Write-Host "Editor integration: detected=$($editors.Count), installed=$installed."
+if ($RequireInstalled) {
+    if ($verified -lt 1) { throw 'TernScript extension could not be verified in the requested editor. Compiler was not changed.' }
+    Write-Host "TernScript editor extension verified in $verified compatible installation(s). Restart the editor."
+}

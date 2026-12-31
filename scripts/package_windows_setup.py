@@ -79,10 +79,11 @@ with zipfile.ZipFile(product) as z:
 product_hash=sha(product)
 launcher=out/"ternscript-launcher.exe"
 bootstrap=out/"TernScript-1.0.0-setup.exe"
+repair=out/"TernScript-Antigravity-Repair.exe"
 base=[str(args.rustc.resolve()),"--edition","2021","--target","x86_64-pc-windows-gnu",
       "-C",f"linker={args.linker.resolve()}","-C","opt-level=s","-C","lto=fat",
       "-C","strip=symbols","-C","panic=abort"]
-assert not launcher.exists() and not bootstrap.exists()
+assert not launcher.exists() and not bootstrap.exists() and not repair.exists()
 subprocess.run([*base,str(ROOT/"tools/setup/launcher.rs"),"-o",str(launcher)],check=True)
 vsix=args.editor_vsix.resolve(strict=True)
 with zipfile.ZipFile(vsix) as z:
@@ -92,6 +93,7 @@ with zipfile.ZipFile(vsix) as z:
 env={**os.environ,"TERN_SETUP_PRODUCT":str(product),"TERN_SETUP_PRODUCT_SHA":product_hash,
      "TERN_SETUP_LAUNCHER":str(launcher),"TERN_SETUP_EDITOR_VSIX":str(vsix),"TERN_SETUP_EDITOR_SHA":sha(vsix)}
 subprocess.run([*base,str(ROOT/"tools/setup/bootstrap.rs"),"-o",str(bootstrap)],env=env,check=True)
-assert launcher.read_bytes()[:2]==b'MZ' and bootstrap.read_bytes()[:2]==b'MZ'
-for p in (product,launcher,bootstrap):
+subprocess.run([*base,str(ROOT/"tools/setup/editor-repair.rs"),"-o",str(repair)],env=env,check=True)
+assert all(p.read_bytes()[:2]==b"MZ" for p in (launcher,bootstrap,repair))
+for p in (product,launcher,bootstrap,repair):
     print(p.name,p.stat().st_size,sha(p))

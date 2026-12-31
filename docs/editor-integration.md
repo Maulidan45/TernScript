@@ -13,7 +13,9 @@ The bundled extension is checksum-verified. The integration queries installed ex
 
 ## Compatibility
 
-Discovery targets VS Code, VS Code Insiders, VSCodium, Cursor, Windsurf and Antigravity when the installed editor exposes compatible `--list-extensions --show-versions` and `--install-extension` CLI options. Windows searches standard installation layouts; Linux resolves known CLI names from absolute PATH directories. Custom or portable installation locations can require manual setup. The extension is not published to an extension marketplace.
+Discovery targets VS Code, VS Code Insiders, VSCodium, Cursor, Windsurf and Antigravity when the installed editor exposes compatible `--list-extensions --show-versions` and `--install-extension` CLI options. Windows searches standard installation layouts including Antigravity IDE and its earlier Antigravity folder; Linux resolves known CLI names from absolute PATH directories. Custom or portable installation locations can require manual setup. The extension is not published to an extension marketplace.
+
+For an existing Windows installation, the editor-only Antigravity repair executable includes the same VSIX and extended detection for Antigravity IDE v2 paths. It verifies that the extension version is listed by a compatible Antigravity editor CLI and does not install, download, or modify the compiler/toolchain. A real native editor test remains required before release qualification.
 
 Each editor and each active file icon theme decides whether it uses the contributed language icon. If icons are disabled or the theme overrides .tern, select a theme that supports language-default icons. An application with a different extension API needs a separate adapter; no language can force every editor to display its logo.
 
