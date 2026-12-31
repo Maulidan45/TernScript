@@ -28,6 +28,8 @@ fn add(a, b) = a + b
 print(add(2, 3))
 ```
 
+The updated setup offers automatic installation of the bundled TernScript editor extension (official bird icon, syntax highlighting and local compiler LSP) in detected compatible editors. See [editor integration](docs/editor-integration.md) for setup options and verification scope.
+
 Read [the language specification](LANGUAGE_SPEC.md), [architecture](ARCHITECTURE.md),
 [release and installer scope](docs/release-1.0.0-scope.md),
 [security policy](SECURITY.md) and [contribution guide](CONTRIBUTING.md).
