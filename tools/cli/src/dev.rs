@@ -232,6 +232,7 @@ fn starter_store(path: &Path) -> io::Result<PathBuf> {
 pub fn run(mut args: impl Iterator<Item = String>) -> io::Result<ExitStatus> {
     let mut project = None;
     let mut port = None;
+    let mut bounded = false;
     while let Some(arg) = args.next() {
         if arg == "--port" {
             if port.is_some() {
@@ -241,8 +242,13 @@ pub fn run(mut args: impl Iterator<Item = String>) -> io::Result<ExitStatus> {
                 canonical_port(&args.next().ok_or_else(|| error("missing dev port"))?)
                     .ok_or_else(|| error("dev port must be canonical 1024..65535"))?,
             );
+        } else if arg == "--bounded" {
+            if bounded {
+                return Err(error("duplicate --bounded"));
+            }
+            bounded = true;
         } else if arg.starts_with('-') || project.replace(PathBuf::from(arg)).is_some() {
-            return Err(error("usage: ternscript dev [PROJECT] [--port PORT]"));
+            return Err(error("usage: ternscript dev [PROJECT] [--port PORT] [--bounded]"));
         }
     }
     let root = fs::canonicalize(project.unwrap_or_else(|| PathBuf::from(".")))?;
@@ -441,6 +447,12 @@ pub fn run(mut args: impl Iterator<Item = String>) -> io::Result<ExitStatus> {
         .arg(std::process::id().to_string())
         .arg(tern_json_core::page::SSR_CSP)
         .arg(tern_json_core::page::HYDRATE_CSP);
+    // Only this dev invocation grants the matching loopback listener a
+    // persistent lifetime. Explicit bounded mode ignores inherited grants.
+    command.env_remove("TERN_HTTP_DEV_SESSION");
+    if !bounded {
+        command.env("TERN_HTTP_DEV_SESSION", &addr);
+    }
     if let Some(store) = &local_store {
         #[cfg(unix)]
         let path = store;
