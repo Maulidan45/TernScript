@@ -96,7 +96,7 @@ with tempfile.TemporaryDirectory() as tmp:
     # Exact backend cap includes final HTML response; supervisor drains it.
     source=project/"server.tern";source.write_text(source.read_text().replace(",100,",",2,"))
     refresh(project)
-    with running([CLI,"dev",project,"--port",str(dev)],env,root/"cap.log",origin) as proc:
+    with running([CLI,"dev",project,"--port",str(dev),"--bounded"],env,root/"cap.log",origin) as proc:
         check(req(dev,"/version/0")[0]==200)
         check("Dev: Unicode" in html(*req(dev,"/page/42"),"Saved note #42"))
         check(proc.wait(timeout=8)==0,(root/"cap.log").read_text())

@@ -671,7 +671,7 @@ pub(super) fn serve_loop(
     handler: impl Fn(Request) -> (u16, Vec<u8>, bool),
 ) -> i64 {
     let allow = if post { "POST" } else { "GET" };
-    serve_loop_response(addr, max, IDLE, post, Authentication::Open, None, |req| {
+    serve_loop_response(addr, max, Some(IDLE), post, Authentication::Open, None, |req| {
         let (status, body, json) = handler(req);
         (status, Cow::Owned(body), json.into(), allow)
     })
@@ -748,7 +748,7 @@ enum WorkerEvent {
 fn parallel_connections(
     listener: TcpListener,
     max: i64,
-    idle: Duration,
+    idle: Option<Duration>,
     workers: usize,
     policy: ConnectionPolicy<'_>,
     graceful: Option<&Graceful>,
@@ -798,7 +798,7 @@ fn parallel_connections(
         let mut listener = Some(listener);
         let mut accepted = 0;
         let mut active = 0;
-        let mut idle_until = Instant::now() + idle;
+        let mut idle_until = idle.map(|duration| Instant::now() + duration);
         let mut result = 0;
         let mut pending_event = None;
         loop {
@@ -828,7 +828,7 @@ fn parallel_connections(
                         slots[slot].1 = false;
                         active -= 1;
                         if active == 0 {
-                            idle_until = Instant::now() + idle;
+                            idle_until = idle.map(|duration| Instant::now() + duration);
                         }
                     }
                     Err(mpsc::TryRecvError::Empty) => break,
@@ -844,7 +844,7 @@ fn parallel_connections(
                 && (listener.is_none()
                     || accepted == max
                     || result != 0
-                    || Instant::now() >= idle_until)
+                    || idle_until.is_some_and(|deadline| Instant::now() >= deadline))
             {
                 break;
             }
@@ -903,7 +903,7 @@ fn parallel_connections(
 fn serve_loop_response(
     addr: &str,
     max: i64,
-    idle: Duration,
+    idle: Option<Duration>,
     require_post_json: bool,
     authentication: Authentication<'_>,
     tls: Option<&Arc<rustls::ServerConfig>>,
@@ -962,7 +962,11 @@ fn serve_loop_response(
     if listener.set_nonblocking(true).is_err() {
         return 69;
     }
-    eprintln!("TernWeb typed JSON listening on {addr}; max {max} connections; workers {workers}");
+    if idle.is_none() {
+        eprintln!("TernWeb typed JSON listening on {addr}; persistent local dev session; workers {workers}");
+    } else {
+        eprintln!("TernWeb typed JSON listening on {addr}; max {max} connections; workers {workers}");
+    }
     let policy = ConnectionPolicy {
         require_post_json,
         authentication,
@@ -991,13 +995,13 @@ fn serve_loop_response(
 fn serial_connections(
     listener: TcpListener,
     max: i64,
-    idle: Duration,
+    idle: Option<Duration>,
     policy: ConnectionPolicy<'_>,
     graceful: Option<&Graceful>,
     handler: impl Fn(Request) -> RouteReply,
 ) -> i64 {
     for sequence in 1..=max {
-        let wait = Instant::now() + idle;
+        let wait = idle.map(|duration| Instant::now() + duration);
         let socket = loop {
             if shutdown::requested(graceful) {
                 eprintln!(
@@ -1008,7 +1012,7 @@ fn serial_connections(
             match listener.accept() {
                 Ok((stream, _)) => break stream,
                 Err(e) if e.kind() == io::ErrorKind::WouldBlock => {
-                    if Instant::now() >= wait {
+                    if wait.is_some_and(|deadline| Instant::now() >= deadline) {
                         return 0;
                     }
                     #[cfg(unix)]
@@ -1485,6 +1489,16 @@ unsafe fn serve_route_table(
             (None, Some(u)) => Authentication::Users(u),
             (None, None) if !authenticated => Authentication::Open,
             _ => return 77,
+        };
+        // Only the explicitly scoped local development invocation can bypass
+        // the lifetime budget. Authentication, request deadlines, workers,
+        // fuel and other admission limits remain unchanged.
+        let persistent_dev = !authenticated && !encrypted && !scoped
+            && std::env::var("TERN_HTTP_DEV_SESSION").as_deref() == Ok(addr.as_str());
+        let (max, idle) = if persistent_dev {
+            (i64::MAX, None)
+        } else {
+            (max, Some(idle))
         };
         serve_loop_response(&addr, max, idle, true, authentication, tls.as_ref(), |req| {
             dispatch_routes(req, &routes)

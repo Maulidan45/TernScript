@@ -80,7 +80,8 @@ ternscript check ui/main.tern --target wasm
 
 The native backend port is {port}. Select a different backend port at
 scaffolding using `--backend-port PORT`; the dev port must differ.
-The example accepts at most 100 backend connections per run.
+The dev session remains active until stopped (Ctrl+C). Use --bounded to
+retain the example's 100-connection and idle limits for a finite test run.
 Do not expose either loopback port publicly. Protect the private store and
 do not commit it. No database or listening socket is created by scaffolding.
 "#
