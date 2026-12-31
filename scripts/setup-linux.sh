@@ -4,6 +4,23 @@
 set -euo pipefail
 archive=${1:?trusted release archive required}
 digest=${2:?trusted release SHA256 required}
+editor_digest=${3:-}
+editor_choice=ask
+if (( $# >= 3 )); then shift 3; else shift 2; fi
+for option in "$@"; do
+    case "$option" in
+        --editor-integration) editor_choice=yes ;;
+        --no-editor-integration) editor_choice=no ;;
+        *) printf 'Unknown setup option: %s\n' "$option" >&2; exit 2 ;;
+    esac
+done
+if [[ "$editor_choice" == ask ]]; then
+    editor_choice=no
+    if [[ -n "$editor_digest" && -t 0 ]]; then
+        read -r -p 'Automatically install TernScript language extension and icon in detected compatible editors? [Y/n] ' reply || reply=n
+        case "$reply" in ""|y|Y|yes|YES|Yes) editor_choice=yes;; esac
+    fi
+fi
 root="${HOME:?}/.local/share/TernScript"
 versions="$root/versions"
 bin="$HOME/.local/bin"
@@ -121,6 +138,11 @@ if [[ ":$PATH:" != *":$bin:"* ]]; then
     fi
 fi
 echo 'Native, WebAssembly and project-creation smoke tests passed.'
+if [[ "$editor_choice" == yes ]]; then
+    if ! python3 -I -B "$here/install-editors.py" "$here/ternscript-editor.vsix" "$editor_digest"; then
+        echo "Optional editor integration did not complete. TernScript compiler remains installed." >&2
+    fi
+fi
 echo 'Open a new login terminal or restart your IDE.'
 echo 'ternscript new myweb --template fullstack'
 echo 'cd myweb'

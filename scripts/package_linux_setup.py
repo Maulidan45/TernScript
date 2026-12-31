@@ -1,11 +1,20 @@
 #!/usr/bin/env python3
 """Bundle a trusted Linux all-compact profile with one-command local setup."""
-import argparse,hashlib,json,pathlib,stat,zipfile
+import argparse,hashlib,json,pathlib,stat,subprocess,sys,zipfile
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument("profile",type=pathlib.Path)
 p.add_argument("output",type=pathlib.Path)
+p.add_argument("--editor-vsix",type=pathlib.Path,help="Exact built TernScript editor extension VSIX (default: build from source)")
 a=p.parse_args()
+if a.editor_vsix is None:
+    subprocess.run([sys.executable,str(ROOT/"scripts/build_vsix.py")],check=True)
+    a.editor_vsix=ROOT/"dist/ternscript-0.1.83.vsix"
+vsix=a.editor_vsix.read_bytes()
+vsix_hash=hashlib.sha256(vsix).hexdigest()
+with zipfile.ZipFile(a.editor_vsix) as z:
+    editor=json.loads(z.read("extension/package.json"))
+    assert z.testzip() is None and editor["publisher"]=="akalira" and editor["name"]=="ternscript" and editor["version"]=="0.1.83"
 zipdata=a.profile.read_bytes()
 sha=hashlib.sha256(zipdata).hexdigest()
 with zipfile.ZipFile(a.profile) as z:
@@ -14,12 +23,12 @@ with zipfile.ZipFile(a.profile) as z:
     checks={n:h for h,n in (line.split("  ",1) for line in z.read("SHA256SUMS").decode().splitlines())}
     assert set(checks)==set(z.namelist())-{"SHA256SUMS"} and all(hashlib.sha256(z.read(n)).hexdigest()==h for n,h in checks.items())
 name="TernScript-1.0.0-linux-x86_64.zip"
-wrapper='#!/usr/bin/env bash\nset -euo pipefail\nDIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"\nexec bash "$DIR/setup-linux.sh" "$DIR/'+name+'" "'+sha+'"\n'
-files={name:(zipdata,0o644),"setup.sh":(wrapper.encode(),0o755)}
-for path,source in [("setup-linux.sh","scripts/setup-linux.sh"),("install_local.py","scripts/install_local.py"),
+wrapper='#!/usr/bin/env bash\nset -euo pipefail\nDIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"\nexec bash "$DIR/setup-linux.sh" "$DIR/'+name+'" "'+sha+'" "'+vsix_hash+'" "$@"\n'
+files={name:(zipdata,0o644),"setup.sh":(wrapper.encode(),0o755),"ternscript-editor.vsix":(vsix,0o644)}
+for path,source in [("install-editors.py","scripts/install-editors.py"),("setup-linux.sh","scripts/setup-linux.sh"),("install_local.py","scripts/install_local.py"),
                     ("targets/wasm/run.mjs","targets/wasm/run.mjs"),("targets/wasm/tern-host.mjs","targets/wasm/tern-host.mjs")]:
     files[path]=((ROOT/source).read_bytes(),0o644)
-files["README.txt"]=(b"TernScript 1.0.0 Linux x86-64 setup\nVerify the trusted bundle SHA256; extract then run bash setup.sh once.\nSupported automatic setup uses Debian/Ubuntu apt with LLVM19 available.\nNo Git or per-project installation. Reopen terminal, then use ternscript new myweb --template fullstack.\n",0o644)
+files["README.txt"]=(b"TernScript 1.0.0 Linux x86-64 setup\nVerify the trusted bundle SHA256; extract then run bash setup.sh once.\nSupported automatic setup uses Debian/Ubuntu apt with LLVM19 available.\nOptional editor integration: default offer in interactive setup, --editor-integration for unattended opt-in, --no-editor-integration to skip. No marketplace downloads.\nNo Git or per-project installation. Reopen terminal, then use ternscript new myweb --template fullstack.\n",0o644)
 out=a.output.resolve()
 assert not out.exists() and not out.is_relative_to(ROOT)
 with zipfile.ZipFile(out,"x",compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
