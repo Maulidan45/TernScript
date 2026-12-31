@@ -29,6 +29,9 @@ case "$(uname -s):$(uname -m)" in Linux:x86_64) ;; *) echo "Linux x86-64 require
 [[ "$digest" =~ ^[0-9a-fA-F]{64}$ ]] || { echo "Invalid release SHA256" >&2; exit 1; }
 archive="$(realpath "$archive")"
 printf '%s  %s\n' "$digest" "$archive" | sha256sum -c -
+# Same-version verified updates can coexist. Never replace a package directory
+# that an existing process may still be using.
+versions="$versions/${digest,,}"
 umask 077
 for dir in "$root" "$versions" "$tools" "$bin"; do
     [[ "$(realpath -m "$dir")" = "$(realpath -ms "$dir")" ]] || { echo "Setup path traverses a symlink: $dir" >&2; exit 1; }
