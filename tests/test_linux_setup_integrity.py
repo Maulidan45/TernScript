@@ -18,7 +18,7 @@ with tempfile.TemporaryDirectory(prefix="tern-setup-integrity-") as raw:
     install = root / "bundle"
     install.mkdir()
     with zipfile.ZipFile(bundle) as z:
-        require(all(n in {"TernScript-1.0.0-linux-x86_64.zip", "setup.sh", "setup-linux.sh", "install_local.py", "targets/wasm/run.mjs", "targets/wasm/tern-host.mjs", "README.txt"} for n in z.namelist()), "unexpected bundle member")
+        require(all(n in {"TernScript-1.0.0-linux-x86_64.zip", "setup.sh", "setup-linux.sh", "install_local.py", "targets/wasm/run.mjs", "targets/wasm/tern-host.mjs", "README.txt", "install-editors.py", "ternscript-editor.vsix"} for n in z.namelist()), "unexpected bundle member")
         z.extractall(install)
     home = root / "home"
     home.mkdir()
