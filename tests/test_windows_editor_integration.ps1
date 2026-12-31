@@ -41,5 +41,10 @@ try {
     $found=@(Get-EditorCandidates)
     Verify ($found.Count -eq 1 -and $found[0].Name -eq 'code' -and $found[0].Path -eq $foundPath) 'known layout detection'
     Verify (@(Get-EditorCandidates | Where-Object Name -eq 'antigravity').Count -eq 0) 'absent editor detection'
+    $ag=Join-Path $root 'Programs/Antigravity IDE/bin/antigravity-ide.cmd'
+    [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($ag))
+    [IO.File]::WriteAllText($ag,'fixture')
+    $found=@(Get-EditorCandidates | Where-Object Name -eq 'antigravity')
+    Verify ($found.Count -eq 1 -and $found[0].Path -eq $ag) 'Antigravity IDE v2 layout detection'
 } finally { [IO.Directory]::Delete($root,$true) }
-Write-Host 'PASS 12 PowerShell editor model checks; native Windows GUI not tested.' 
+Write-Host 'PASS 13 PowerShell editor model checks; native Windows GUI not tested.' 
