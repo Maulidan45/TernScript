@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Optional, user-approved editor integration. No downloads, no force, no project edits."""
 import argparse, hashlib, pathlib, os, re, shutil, subprocess, sys
-EDITORS = ("code", "code-insiders", "codium", "cursor", "windsurf", "antigravity")
+EDITORS = ("code", "code-insiders", "codium", "cursor", "windsurf", "antigravity-ide", "antigravity")
 ID = "akalira.ternscript"
 VERSION = (0, 1, 83)
 
