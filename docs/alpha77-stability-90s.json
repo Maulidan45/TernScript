@@ -1,0 +1,80 @@
+{
+  "scope": "local synthetic Todo lifecycle/durability measurement; not production certification",
+  "mode": "sustained-load-rehearsal",
+  "clients": 16,
+  "burst": 64,
+  "server_cpu_seconds": 10.569999999999999,
+  "runtime_archive_sha256": "985acddd544243015ad1c10eefcbb115be9d6da13a59fad8fcd53541c689cb30",
+  "wake_poll": false,
+  "candidate": "alpha77-local-rehearsal",
+  "cli": "ternscript 0.1.0-alpha.77",
+  "cli_sha256": "e3d851976c3c7cd8d60f9143abedba5ba3a471eb178cea091c2200a4bc396e8f",
+  "todo_source_sha256": "78c93d83d8f42242bb349308515ba6604a06b1810c76a707f46564985e1817d4",
+  "duration_requested_seconds": 90,
+  "restart_every_seconds": 20,
+  "cycle_interval_seconds": 0.05,
+  "started_utc": "2026-12-30T02:50:36.143369+00:00",
+  "requests": 59675,
+  "errors": 0,
+  "cycles": 886,
+  "successful_restarts": 7,
+  "peak_server_rss_bytes": 7585792,
+  "peak_store_bytes": 12328,
+  "samples": [
+    {
+      "elapsed_seconds": 20.02,
+      "interval_requests": 13138,
+      "p50_ms": 4.4682,
+      "p95_ms": 10.3004,
+      "p99_ms": 15.4369,
+      "requests": 13138,
+      "peak_server_rss_bytes": 7512064,
+      "peak_store_bytes": 12328
+    },
+    {
+      "elapsed_seconds": 40.064,
+      "interval_requests": 13053,
+      "p50_ms": 4.6001,
+      "p95_ms": 11.2646,
+      "p99_ms": 16.6275,
+      "requests": 26191,
+      "peak_server_rss_bytes": 7524352,
+      "peak_store_bytes": 12328
+    },
+    {
+      "elapsed_seconds": 60.149,
+      "interval_requests": 13273,
+      "p50_ms": 4.4751,
+      "p95_ms": 10.5944,
+      "p99_ms": 17.6054,
+      "requests": 39464,
+      "peak_server_rss_bytes": 7585792,
+      "peak_store_bytes": 12328
+    },
+    {
+      "elapsed_seconds": 80.231,
+      "interval_requests": 13726,
+      "p50_ms": 4.4336,
+      "p95_ms": 10.146,
+      "p99_ms": 13.9688,
+      "requests": 53190,
+      "peak_server_rss_bytes": 7585792,
+      "peak_store_bytes": 12328
+    },
+    {
+      "elapsed_seconds": 90.096,
+      "interval_requests": 6485,
+      "p50_ms": 4.7638,
+      "p95_ms": 10.9183,
+      "p99_ms": 18.8681,
+      "requests": 59675,
+      "peak_server_rss_bytes": 7585792,
+      "peak_store_bytes": 12328
+    }
+  ],
+  "status": "pass",
+  "test_executable_sha256": "a94fd57ecc51302f10db4ab8fb2b74f8fb857b193754d2c482f37b2f139c7651",
+  "exact_final_snapshot": true,
+  "elapsed_seconds": 90.095,
+  "finished_utc": "2026-12-30T02:52:06.805985+00:00"
+}

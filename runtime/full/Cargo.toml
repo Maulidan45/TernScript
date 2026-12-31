@@ -1,0 +1,26 @@
+[package]
+name = "tern-full"
+version = "1.0.0"
+edition = "2021"
+license = "Apache-2.0"
+[lib]
+name = "tern_full"
+crate-type = ["staticlib"]
+[dependencies]
+tern-pem-policy = { path = "../pem", version = "=1.0.0" }
+rusqlite = {version = "=0.41.0", features = ["bundled","hooks","limits","extra_check","serialize"]}
+serde_json = {version = "=1.0.157", features = ["float_roundtrip"]}
+serde = "=1.0.230"
+libc = "=0.2.192"
+sha2 = "=0.10.9"
+
+subtle = "=2.6.1"
+rustls = { version = "=0.23.49", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-pki-types = "=1.16.0"
+zeroize = "=1.9.2"
+
+tern-json-core = { path = "../json", version = "=1.0.0" }
+
+[target.'cfg(windows)'.dependencies]
+tern-win-private = { path = "../win_private", version = "=1.0.0" }
+windows-sys = { version = "=0.52.0", features = ["Win32_Foundation", "Win32_System_Console", "Win32_Networking_WinSock", "Win32_System_Threading"] }

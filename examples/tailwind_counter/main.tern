@@ -1,0 +1,21 @@
+use std.ui
+
+fn tambah() {
+    ui.set_state("counter", ui.read_state("counter") + 1)
+    ui.set_classes("note", "text-sm text-emerald-300")
+    ui.set_text("note", "Nilai berhasil diperbarui")
+}
+
+ui.create("root", "article", "card", "")
+ui.set_classes("card", "rounded-2xl bg-slate-900 p-4 sm:p-8 space-y-4")
+ui.create("card", "h1", "title", "TernScript + Tailwind")
+ui.set_classes("title", "text-2xl font-bold")
+ui.create("card", "output", "value", "")
+ui.set_classes("value", "block text-4xl font-bold text-emerald-300")
+ui.state_int("counter", 0)
+ui.bind_int("value", "counter")
+ui.create("card", "button", "increment", "Tambah")
+ui.set_classes("increment", "w-full rounded-lg bg-blue-600 hover:bg-blue-500 px-4 py-2 text-white font-semibold")
+ui.on_click("increment", tambah)
+ui.create("card", "p", "note", "Siap")
+ui.set_classes("note", "text-sm text-slate-300")

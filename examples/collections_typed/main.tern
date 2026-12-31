@@ -1,0 +1,11 @@
+use std.collections
+var prices:List<Float> = collections.floats(1.25,2.5,3.75)
+var available:List<Bool> = collections.bools(true,false,true)
+prices[1]=5.5
+available[1]=true
+print(prices[1])
+print(available[1])
+match collections.try_get(prices,9) {
+    Some(price)=>print(price)
+    None=>print("No price")
+}

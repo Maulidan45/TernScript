@@ -1,0 +1,19 @@
+[package]
+name = "tern-mariadb"
+version = "1.0.0"
+edition = "2021"
+license = "Apache-2.0"
+[lib]
+name = "tern_mariadb"
+crate-type = ["staticlib"]
+[dependencies]
+tern-pem-policy = { path = "../pem", version = "=1.0.0" }
+libc = "=0.2.192"
+zeroize = "=1.9.2"
+rustls = { version = "=0.23.49", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-pki-types = "=1.16.0"
+sha2 = "=0.10.9"
+
+[target.'cfg(windows)'.dependencies]
+tern-win-private = {path="../win_private",version="=1.0.0"}
+windows-sys = {version="=0.52.0",features=["Win32_Foundation","Win32_Networking_WinSock"]}

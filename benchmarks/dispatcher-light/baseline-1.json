@@ -1,0 +1,47 @@
+{
+  "scope": "local loopback HTTP/1.1 typed response, bounded transport workers, serial application callbacks, no TLS/DB; not production load or soak evidence",
+  "results": [
+    {
+      "transport_workers": 1,
+      "clients": 1,
+      "requests": 128,
+      "ok": 128,
+      "errors": 0,
+      "drained_exact_cap": true,
+      "elapsed_s": 0.2905,
+      "successful_requests_per_sec": 440.65,
+      "p50_ms": 2.156,
+      "p95_ms": 2.501,
+      "p99_ms": 3.176,
+      "executable_bytes": 1817096
+    },
+    {
+      "transport_workers": 4,
+      "clients": 1,
+      "requests": 128,
+      "ok": 128,
+      "errors": 0,
+      "drained_exact_cap": true,
+      "elapsed_s": 0.5518,
+      "successful_requests_per_sec": 231.99,
+      "p50_ms": 4.239,
+      "p95_ms": 4.925,
+      "p99_ms": 5.51,
+      "executable_bytes": 1817096
+    },
+    {
+      "transport_workers": 8,
+      "clients": 1,
+      "requests": 128,
+      "ok": 128,
+      "errors": 0,
+      "drained_exact_cap": true,
+      "elapsed_s": 0.5555,
+      "successful_requests_per_sec": 230.42,
+      "p50_ms": 4.228,
+      "p95_ms": 5.18,
+      "p99_ms": 6.349,
+      "executable_bytes": 1817096
+    }
+  ]
+}

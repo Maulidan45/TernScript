@@ -1,0 +1,2 @@
+# Alpha.78 lockfile audit
+Fresh official RustSec advisory-db HEAD 55fbfd28e673c42dbf029e5ad0271f8b8c68d22f (2026-12-29T23:50:06+01:00) cloned read-only 10.04 WIB. 82 dependency records, zero known advisories and zero informational warnings. Cargo.lock SHA256 8cfa58195ee1b720c7717c8a514e1f0fef7592d36f4a3a32f387c44af1651341. Yanked status not checked offline; internal dependency scan, not external application audit.

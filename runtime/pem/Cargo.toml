@@ -1,0 +1,10 @@
+[package]
+name = "tern-pem-policy"
+version = "1.0.0"
+edition = "2021"
+license = "Apache-2.0"
+[lib]
+path = "../http/src/pem_policy.rs"
+[dependencies]
+rustls-pki-types = "=1.16.0"
+zeroize = "=1.9.2"

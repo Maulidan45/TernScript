@@ -1,0 +1,7 @@
+use std.db
+
+db.maria_open("ledger")
+db.maria_exec("START TRANSACTION")
+print(db.maria_bind_int("INSERT INTO scores VALUES (?)", 31))
+print(db.maria_query_int("SELECT value FROM scores WHERE value = ?", 31))
+db.maria_exec("ROLLBACK")

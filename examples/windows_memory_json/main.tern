@@ -1,0 +1,13 @@
+use std.text
+use std.json
+fn report() {
+    let doc=text.new("{\"user\":{\"name\":\"Dana\",\"id\":42},\"active\":true,\"tags\":[1,2]}")
+    assert(json.valid(doc))
+    let name=json.get_text(doc,"/user/name")
+    text.print(name)
+    print(json.get_int(doc,"/user/id"))
+    print(json.get_bool(doc,"/active"))
+    print(json.size(doc,"/tags"))
+}
+report()
+assert(text.live()==0)

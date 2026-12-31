@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "packages": [
+    {
+      "manifest_sha256": "bb4150cba7c2ef8463e61ee3e8ac804161f04ce26166906d9b6dfa84ebb181c2",
+      "name": "mathkit",
+      "path": "packages/mathkit",
+      "source_sha256": "5894466989b47034b81e774ea833541db95a39754d820f5b34524a1abe072b55",
+      "version": "1.0.0"
+    }
+  ]
+}

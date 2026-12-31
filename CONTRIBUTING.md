@@ -1,0 +1,2 @@
+# Contributing
+Read language specification and architecture before changing syntax or semantics. Add positive and negative conformance tests. Run cargo fmt --all --check, cargo clippy --workspace --all-targets --offline -- -D warnings, cargo test --workspace --offline and Python Wasm differential cases. Keep native/Wasm behavior aligned. Do not add network capabilities before effect/permission semantics are implemented. Never include secrets, compiled dependencies or fabricated benchmark claims.

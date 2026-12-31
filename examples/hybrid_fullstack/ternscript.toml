@@ -1,0 +1,6 @@
+[project]
+name="hybrid_fullstack"
+version="0.1.0"
+[permissions]
+database_store="notes"
+network_listen=["127.0.0.1:8115"]

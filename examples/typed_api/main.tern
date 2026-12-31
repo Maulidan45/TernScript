@@ -1,0 +1,6 @@
+use std.http
+fn item(id:Int)->Response {
+    if id==0 {return http.json(404,"\"not found\"")}
+    return http.json_object_int(200,"id",id)
+}
+print(http.serve_api(8090,"/items",item,5))

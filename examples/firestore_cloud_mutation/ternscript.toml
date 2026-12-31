@@ -1,0 +1,9 @@
+[project]
+name = "firestore-cloud-mutation-example"
+version = "0.1.0"
+
+[permissions]
+database_firestore_cloud = "your-project-id"
+database_firestore_cloud_auth = "iam_oauth"
+database_firestore_cloud_write = true
+database_firestore_cloud_delete = true

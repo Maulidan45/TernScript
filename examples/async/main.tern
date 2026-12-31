@@ -1,0 +1,14 @@
+use std.task
+async fn first(){
+    var x=10
+    print("A start")
+    await task.sleep(30)
+    x+=1
+    print(x)
+}
+async fn second(){
+    print("B start")
+    await task.sleep(5)
+    print("B done")
+}
+print(task.run(first,second))

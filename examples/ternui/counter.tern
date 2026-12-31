@@ -1,0 +1,13 @@
+use std.ui
+fn increment() {
+    let n = ui.get_int("count")
+    ui.set_int("count", n + 1)
+}
+fn decrement() {
+    let n = ui.get_int("count")
+    ui.set_int("count", n - 1)
+}
+ui.set_int("count", 0)
+ui.set_text("title", "TernScript counter")
+ui.on_click("increment", increment)
+ui.on_click("decrement", decrement)

@@ -1,0 +1,5 @@
+use std.db
+
+db.mongo_open("ledger")
+print(db.mongo_insert_int("scores", "newrecord", 31))
+print(db.mongo_get_int("scores", "newrecord"))

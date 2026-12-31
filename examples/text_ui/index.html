@@ -1,0 +1,8 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TernScript Text</title><style>
+:root{color-scheme:dark;background:#101922;color:#d5e9ed;font-family:system-ui}main{max-width:36rem;margin:4rem auto;padding:2rem;border:1px solid #405762;border-radius:1rem;background:#192931}input,button{font:inherit;padding:.7rem;border-radius:.4rem;border:1px solid #5d868c}input{width:65%;background:#101922;color:white}button{margin-left:.6rem;background:#84e2ce;color:#122c2a;cursor:pointer}#output{overflow-wrap:anywhere}
+</style></head><body><main><h1>TernScript Text</h1><p>Masukkan teks Unicode dan lihat hasil dari WebAssembly.</p><section id="root"></section></main><script type="module">
+import {instantiateTern} from "./tern-host.mjs"
+const app=await instantiateTern(await (await fetch("./app.wasm")).arrayBuffer(),console.log,document.getElementById("root"),console.error)
+app.run()
+window.addEventListener("pagehide",()=>app.dispose())
+</script></body></html>

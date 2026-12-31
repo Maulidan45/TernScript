@@ -1,0 +1,7 @@
+*
+!Dockerfile
+!app/
+!app/**
+!toolchain.zip
+
+!toolchain.sha256

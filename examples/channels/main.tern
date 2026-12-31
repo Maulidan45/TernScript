@@ -1,0 +1,29 @@
+use std.task
+async fn producer(){
+    await task.send(0,1)
+    await task.send(0,2)
+    await task.send(0,3)
+    await task.send(0,4)
+    await task.send(0,5)
+    await task.send(0,6)
+    await task.send(0,7)
+    await task.send(0,8)
+    await task.send(0,9)
+    print("producer resumed after backpressure")
+    await task.send(0,10)
+}
+async fn consumer(){
+    await task.sleep(10)
+    let a=await task.recv(0)
+    let b=await task.recv(0)
+    let c=await task.recv(0)
+    let d=await task.recv(0)
+    let e=await task.recv(0)
+    let f=await task.recv(0)
+    let g=await task.recv(0)
+    let h=await task.recv(0)
+    let i=await task.recv(0)
+    let j=await task.recv(0)
+    print(a+b+c+d+e+f+g+h+i+j)
+}
+print(task.run(producer,consumer))

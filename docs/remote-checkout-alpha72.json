@@ -1,0 +1,11 @@
+{
+  "schema": "ternscript-checkout-v1",
+  "head": "f903063cdecfc2f71efea4c86540a16f69bd8885",
+  "git_hash": "sha1",
+  "tracked_files": 5663,
+  "vendor_files": 3773,
+  "executable_mode_checked": true,
+  "mismatches": 0,
+  "examples": [],
+  "ok": true
+}

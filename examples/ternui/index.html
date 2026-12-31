@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TernScript UI</title>
+<style>
+:root{font-family:system-ui;background:#f6f8fa;color:#0f172a}main{max-width:24rem;margin:15vh auto;background:white;padding:2rem;border:1px solid #dce4ed;border-radius:1.25rem;text-align:center;box-shadow:0 12px 40px #0f172a10}#count{font-size:4rem;margin:1rem}button{background:#0f172a;color:white;border:0;border-radius:.65rem;padding:.9rem 1.5rem;cursor:pointer;font-size:1.1rem}button:focus-visible{outline:3px solid #3b82f6;outline-offset:3px}
+</style>
+<main id="app"><h1 id="title">Counter</h1><p id="count" aria-live="polite">0</p><button id="decrement" aria-label="Decrement">−</button> <button id="increment" aria-label="Increment">+</button><p id="error" role="alert"></p></main>
+<script type="module">
+import {instantiateTern} from './tern-host.mjs';
+const app=document.getElementById('app');
+const error=document.getElementById('error');
+try {
+ const res=await fetch('./counter.wasm');
+ if(!res.ok)throw new Error('Cannot load counter.wasm');
+ const tern=await instantiateTern(await res.arrayBuffer(),()=>{},app,e=>{error.textContent=String(e)});
+ tern.run();window.addEventListener('pagehide',()=>tern.dispose(),{once:true});
+}catch(e){error.textContent=String(e)}
+</script>
+</html>

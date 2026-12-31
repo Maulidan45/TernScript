@@ -1,0 +1,7 @@
+[project]
+name = "postgres-write-example"
+version = "0.1.0"
+
+[permissions]
+database_postgres = "ledger"
+database_postgres_write = true

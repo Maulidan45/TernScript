@@ -1,0 +1,10 @@
+{
+  "node": "v24.24.0",
+  "stress_sha256": "0d7f62cc6fc653973599201611c3d0a64eb460d79b7314c7d9fdd889f6d8567d",
+  "attempts": 100,
+  "correct_exit_and_output": 100,
+  "max_seconds": 0.4767,
+  "mean_seconds": 0.1886,
+  "default_engine": true,
+  "other_cases": 6
+}

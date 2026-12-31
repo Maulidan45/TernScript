@@ -1,0 +1,20 @@
+use std.task
+async fn worker(n:Int) {
+    var sum=0
+    for i in 0..n {
+        match Some(i) {
+            Some(k)=>{
+                if k<3 { await task.sleep(0) }
+                sum+=k
+            }
+            None=>print(999)
+        }
+    }
+    var j=0
+    while j<2 {
+        sum+=j
+        j+=1
+    }
+    print(sum)
+}
+print(task.run_int(worker,10))

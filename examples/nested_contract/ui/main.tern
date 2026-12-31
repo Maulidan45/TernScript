@@ -1,0 +1,40 @@
+use std.api
+struct Point { x:Int,active:Bool }
+struct ErrorDetail { weight:Float,retry:Bool }
+struct Packet {
+    points:Array<Point,2>
+    selected:Option<Point>
+    outcome:Result<Point,ErrorDetail>
+    empty:Array<Int,0>
+}
+struct Reply { id:Int,packet:Packet }
+fn second(status:Int,response:Reply) {
+    assert(status==0)
+    print(response.id)
+    match response.packet.selected {
+        Some(p)=>print(p.x)
+        None=>print(-1)
+    }
+    match response.packet.outcome {
+        Ok(p)=>print(p.active)
+        Err(e)=>print(e.retry)
+    }
+    print(len(response.packet.empty))
+}
+fn first(status:Int,response:Reply) {
+    assert(status==0)
+    print(response.id)
+    print(response.packet.points[1].x)
+    match response.packet.selected {
+        Some(p)=>print(p.x)
+        None=>print("none")
+    }
+    match response.packet.outcome {
+        Ok(p)=>print(p.x)
+        Err(e)=>print(e.weight)
+    }
+    let request=Packet(points:[Point(x:3,active:true),Point(x:4,active:false)],selected:Some(Point(x:9,active:true)),outcome:Ok(Point(x:10,active:true)),empty:[])
+    print(api.post("nested",43,request,second))
+}
+let request=Packet(points:[Point(x:-5,active:false),Point(x:6,active:true)],selected:None(),outcome:Err(ErrorDetail(weight:1.25,retry:false)),empty:[])
+print(api.post("nested",42,request,first))

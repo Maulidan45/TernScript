@@ -1,0 +1,2 @@
+# Alpha.74 integrated gate 1 lockfile audit
+Fresh local cargo-audit 0.23.0 against pinned RustSec advisory DB 68db7fdd9c65f5d46021dca513da4ed7bc3771a7 (1709 advisories); 82 dependencies, zero known vulnerability advisories and zero informational warnings. Exact Cargo.lock unchanged from checkpoint 1: a90613b5ea11227dff135fb7cb57c2ab7a9e29c5756adce956c4b3731a9e1306. Yank status not checked offline. Not an independent application security audit.

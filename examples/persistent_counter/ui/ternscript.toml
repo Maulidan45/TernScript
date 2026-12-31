@@ -1,0 +1,5 @@
+[permissions]
+ui_dom=true
+[permissions.api_contracts.counter]
+contract="contracts.json"
+endpoint=0

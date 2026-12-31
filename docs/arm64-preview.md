@@ -1,0 +1,2 @@
+# Linux ARM64 developer preview (alpha.66)
+Cross-built Rust 1.89; nine scalar and nine runtime AArch64 Linux ELF examples executed under QEMU userspace including heap loan/reborrow and cooperative async. Signed package install verified. Actual physical ARM hardware and full HTTP/DB runtime not certified. Requires compatible LLVM19 and linker; set absolute TERN_TEXT_LIB and TERN_TASK_LIB paths to the supplied ARM64 preview archives. See arm64-qemu-alpha66.json and arm64-runtime-qemu-alpha66.json.

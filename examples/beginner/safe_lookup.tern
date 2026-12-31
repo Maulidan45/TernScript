@@ -1,0 +1,6 @@
+use std.collections
+let data = collections.list(10, 20, 30)
+match collections.try_get(data, 5) {
+    Some(nilai) => print(nilai)
+    None => print("Data tidak ditemukan")
+}

@@ -1,0 +1,5 @@
+use std.db
+
+db.firestore_cloud_open("your-project-id", "firebase_id")
+print(db.firestore_cloud_get_int("scores", "probe"))
+print(db.firestore_cloud_exists("scores", "missing"))

@@ -1,0 +1,5 @@
+[project]
+name = "terndb-example"
+version = "0.1.0"
+[permissions]
+database_memory = true

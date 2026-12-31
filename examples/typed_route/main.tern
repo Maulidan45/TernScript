@@ -1,0 +1,7 @@
+use std.http
+use std.db
+fn page()->String{
+    if db.query("SELECT 42")==42 {return "TernScript and SQLite"}
+    return "Unexpected result"
+}
+print(http.serve_route(8089,"/page",page,3))

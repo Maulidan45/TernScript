@@ -1,0 +1,10 @@
+{
+  "ternscript-linux-x86_64": 2415016,
+  "hello-linux-x86_64": 14376,
+  "terndb-linux-x86_64": 2380400,
+  "hybrid-server-linux-x86_64": 3941040,
+  "hybrid-ui.wasm": 2227,
+  "todo-server-linux-x86_64": 3941040,
+  "todo-ui.wasm": 8530,
+  "postgres-linux-x86_64": 362976
+}

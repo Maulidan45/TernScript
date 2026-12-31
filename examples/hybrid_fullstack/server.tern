@@ -1,0 +1,51 @@
+use std.db
+use std.http
+use std.text
+use std.json
+
+fn save(id:Int, body:Text)->Text {
+    assert(text.live()==1)
+    assert(db.bind_int_text("INSERT INTO notes(id,body) VALUES (?1,?2) ON CONFLICT(id) DO UPDATE SET body=excluded.body",id,body)==1)
+    return db.query_text_int("SELECT body FROM notes WHERE id=?1",id)
+}
+fn load(id:Int)->Text {
+    assert(text.live()==0)
+    if db.query_int("SELECT count(*) FROM notes WHERE id=?1",id)==0 {
+        return text.new("")
+    }
+    return db.query_text_int("SELECT body FROM notes WHERE id=?1",id)
+}
+// Render the saved note as literal page data for native browser navigation.
+fn page(id:Int)->Text {
+    assert(text.live()==0)
+    var note=load(id)
+    let number=text.from_int(id)
+    var heading=text.new("Saved note #")
+    text.append_text(heading,number)
+    let title=json.quote(heading)
+    if text.bytes(note)==0 {
+        note=text.new("No note saved yet.")
+    }
+    let shortened=text.bytes(note)>4096
+    if shortened {
+        note=text.slice(note,0,1024)
+    }
+    let body=json.quote(note)
+    var doc=text.new("{\"title\":")
+    text.append_text(doc,title)
+    text.append(doc,",\"heading\":")
+    text.append_text(doc,title)
+    text.append(doc,",\"paragraphs\":[")
+    text.append_text(doc,body)
+    if shortened {
+        text.append(doc,",\"Showing the first 1024 Unicode scalars of this note.\"]}")
+    } else {
+        text.append(doc,",\"Rendered by native TernScript on this request.\"]}")
+    }
+    return move(doc)
+}
+fn version(id:Int)->Int=db.version()
+assert(db.open_store("notes")==0)
+let migrated=db.migrate(1,"CREATE TABLE notes(id INTEGER PRIMARY KEY, body TEXT NOT NULL CHECK(typeof(body)='text'))")
+print(http.serve_routes(8115,100,"POST_TEXT","/notes",save,"GET_TEXT","/notes",load,"GET","/version",version,"GET_PAGE","/page",page))
+assert(text.live()==0)

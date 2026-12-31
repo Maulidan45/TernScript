@@ -1,0 +1,19 @@
+[package]
+name = "tern-firestore-web"
+version = "1.0.0"
+edition = "2021"
+license = "Apache-2.0"
+[lib]
+name = "tern_firestore_web"
+crate-type = ["staticlib"]
+test = false
+[dependencies]
+tern-pem-policy = { path = "../pem", version = "=1.0.0" }
+libc = "=0.2.192"
+zeroize = "=1.9.2"
+tern-json-core = { path = "../json", version = "=1.0.0" }
+serde_json = { version = "=1.0.157", features = ["float_roundtrip"] }
+serde = "=1.0.230"
+subtle = "=2.6.1"
+rustls = { version = "=0.23.49", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-pki-types = "=1.16.0"

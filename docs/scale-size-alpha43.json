@@ -1,0 +1,29 @@
+{
+  "reference": [
+    {
+      "routes_and_panels": 1,
+      "native_source_bytes": 104,
+      "native_binary_bytes": 1858056,
+      "live_routes_verified": 1,
+      "ui_source_bytes": 234,
+      "ui_wasm_bytes": 499
+    },
+    {
+      "routes_and_panels": 4,
+      "native_source_bytes": 269,
+      "native_binary_bytes": 1858056,
+      "live_routes_verified": 4,
+      "ui_source_bytes": 903,
+      "ui_wasm_bytes": 1004
+    },
+    {
+      "routes_and_panels": 16,
+      "native_source_bytes": 953,
+      "native_binary_bytes": 1858056,
+      "live_routes_verified": 16,
+      "ui_source_bytes": 3639,
+      "ui_wasm_bytes": 2992
+    }
+  ],
+  "limits": "Synthetic scalar typed routes tested through loopback HTTP; compiled UI panel sizes only (no new browser interaction test for panels). No database/data/layout/media or production-scale claim."
+}

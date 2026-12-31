@@ -1,0 +1,6 @@
+[permissions]
+network_listen=["127.0.0.1:8161"]
+network_bearer=true
+network_tls=true
+network_users=true
+database_store="workspace"

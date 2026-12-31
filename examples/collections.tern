@@ -1,0 +1,27 @@
+struct User {
+    name: String
+    age: Int
+}
+fn older(u: User) -> User {
+    var copy = u
+    copy.age = copy.age + 1
+    return copy
+}
+fn total(a: Array<Int, 3>) -> Int {
+    var sum = 0
+    for v in a {
+        sum += v
+    }
+    return sum
+}
+var numbers = [10, 20, 30]
+let snapshot = numbers
+numbers[1] = 4
+print(total(numbers))
+print(total(snapshot))
+print(len(numbers))
+let u = User(age: 20, name: "Dana")
+let next = older(u)
+print(u.age)
+print(next.age)
+print(next.name)

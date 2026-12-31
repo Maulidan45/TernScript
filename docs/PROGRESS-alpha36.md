@@ -1,0 +1,19 @@
+# Progress log — 0.1.0-alpha.36
+Date: 2026-12-29 WIB. Alpha.1–35 remain separate checkpoints.
+
+## Implemented
+- `ternscript new DIR --template fullstack [--backend-port PORT]` bundles actual persistent notes reference app: native typed TernScript routes and TernDB migrations/parameters, real TernUI/Wasm source, authored HTML/CSS and thin JS bridge. Compiler generates exact contract from bundled backend at scaffold time, validates three known typed route/port pairs, writes UI grant metadata, never executes the app or downloads dependencies.
+- Explicit canonical 1024..65535 static backend port, default8097, generated README selects separate dev port8098 (8099 when backend8098), project name uses valid identifier or app. New private root/UI directory and exclusive fixed filenames, invalid options before creation, existing paths and links never adopted, no store/compiled application/listener/runtime grant at creation. No recursive deletion on partial failure; inspect manually.
+- Prior basic `new DIR` and `init` retained. README exact operator-granted listener/private database + dev command, generated .gitignore for store and managed build output. Source-only local scaffold, not SSR/SSG/hydration or public deployment.
+- Dev integration suite now starts from an actual newly generated project; optional Chrome test uses untouched generated assets, actual browser click/Unicode/literal HTML output, strict CSP and durable restart.
+- Prior server graceful shutdown/dispatcher performance/managed clean and full compiler/runtime preserved.
+
+## Stable-release blockers
+Generalized types/heap/lifetimes/MIR, standard library breadth, actual Windows/macOS/ARM, broader browser/mobile, frontend routing/SSR/SSG/hydration, general async/public networking/multiuser authorization/quotas/CPU isolation, remote DB/registry/signing, remote CI/independent security audit and representative72h soak. Full 1.0 not ready.
+
+## Verification alpha.36
+- Rustfmt/Clippy -D warnings,165 Rust tests and pinned offline release PASS.
+- 100 actual scaffold checks PASS: invalid options/ports preflight, existing dir/file/symlink/dangling link refusal, basic/init unchanged, exact fullstack source and private modes, no store/app execution, generated compiler contract bytes and endpoint types/ports, native/Wasm compile, missing runtime grant denial, user/source preservation, invalid project name fallback, distinct dev/backend port choice and lower/upper port bounds. Dist reran all 100 checks PASS.
+- Full previous regression PASS first run: 52 unified-dev checks now use actual fresh scaffold, compiled Wasm proxy POST/read after restart, source unchanged, deny missing grants, exact contract and CSP/no source exposure. 251 graceful,289 worker,111 admission/fuel,86 FS,111 IO,464 native/Wasm JSON,27 forged JSON,150 native JSON,99 Todo,117 developer CLI,197 managed,55 TLS,95 auth,62 transaction,52 route,18 Text API,31 WasmText+1500 UI,49 DBText,68 Text,48 HTTPText,22 nested wire,56 nested,15 numeric ABI,101 store,95 HTTP,36 Wasm,24 tasks,5 language,102 List+33 forged+75 ergonomics+67 typed+21 forged+1500 UI,typed List Option API,DB/full-stack/contracts/packages/LSP PASS. 87 unsigned SBOM components, VSIX and dist hash verification PASS.
+- Actual sandbox-enabled Chrome for Testing 159.0.8154.112, Playwright1.62.0, 17 generated full-stack browser assertions PASS with bundled compiler: two distinct process/browser launches with untouched authored JS and UI, actual typed note Save/Load Unicode/literal HTML after database restart, CSP, no source/store exposure, sources unchanged. Not physical mobile/multibrowser or public production test.
+- Quick loopback256/256 verified,16 clients/4 workers,1623.55 req/s p95 14.937ms, exact cap/zero errors. Prior alpha34 repeated benchmark remains separate evidence.

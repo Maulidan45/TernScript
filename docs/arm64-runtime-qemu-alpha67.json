@@ -1,0 +1,75 @@
+{
+  "scope": "Actual ARM64 Linux runtime under QEMU only (not native hardware)",
+  "cases": [
+    {
+      "source": "examples/text/main.tern",
+      "bytes": 332384,
+      "sha256": "91acac8f3c7d75a8613440bebd7dcc7d5d6bfe0f205eb33aaf3ffbb2ed55d814",
+      "exact_stdout": true,
+      "denial_checked": false
+    },
+    {
+      "source": "examples/collections_dynamic/main.tern",
+      "bytes": 332384,
+      "sha256": "fcaa0874b665e3c0dac7d6041979a6f0fb1ddcc252d72f55708af8c4baa41986",
+      "exact_stdout": true,
+      "denial_checked": false
+    },
+    {
+      "source": "examples/collections_typed/main.tern",
+      "bytes": 332384,
+      "sha256": "96fa31426fdba2627a4e073fa5c67c735656bb932bd9a421b8de87f2f012538e",
+      "exact_stdout": true,
+      "denial_checked": false
+    },
+    {
+      "source": "examples/windows_memory_json/main.tern",
+      "bytes": 332384,
+      "sha256": "fe6676fa72879382db25881c9f06be6ae6f56aa3d233838454d5954f6c36fd5e",
+      "exact_stdout": true,
+      "denial_checked": false
+    },
+    {
+      "source": "examples/cli/main.tern",
+      "bytes": 332384,
+      "sha256": "303cdc9d9424e7fb12b4a75f4725582693211e37a72145f14b68491fcf333498",
+      "exact_stdout": true,
+      "denial_checked": true
+    },
+    {
+      "source": "examples/cli/stdin/main.tern",
+      "bytes": 332384,
+      "sha256": "88d161aaa7aa1eef870d3f81f33d8cce5f991a7778d77a949500cf0a0a89964e",
+      "exact_stdout": true,
+      "denial_checked": true
+    },
+    {
+      "source": "examples/context_tasks/main.tern",
+      "bytes": 332384,
+      "sha256": "7bfc3d1cb54934f3e265d3d21ead6cf2f45854e77a5d9e39f7ce0dc38cb97feb",
+      "exact_stdout": true,
+      "denial_checked": false
+    },
+    {
+      "source": "tests/fixtures/async_control/main.tern",
+      "bytes": 332384,
+      "sha256": "03bcc72fae5d13504add12854a28a0bceade355745d0ff35433281388e8bfd4e",
+      "exact_stdout": true,
+      "denial_checked": false
+    },
+    {
+      "source": "tests/fixtures/heap_loans/main.tern",
+      "bytes": 332384,
+      "sha256": "b94ec7fc769533c73811c6b941d2f9da334c3efe7d5d5ff5fa0d0a696705882b",
+      "exact_stdout": true,
+      "denial_checked": false
+    },
+    {
+      "source": "tests/fixtures/affine_option/main.tern",
+      "bytes": 332384,
+      "sha256": "b44403c3bb08e4800fd544f50592d90ab289f1d5e745927c91f9726436177125",
+      "exact_stdout": true,
+      "denial_checked": false
+    }
+  ]
+}

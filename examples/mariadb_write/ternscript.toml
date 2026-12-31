@@ -1,0 +1,7 @@
+[project]
+name = "mariadb-write-example"
+version = "0.1.0"
+
+[permissions]
+database_mariadb = "ledger"
+database_mariadb_write = true

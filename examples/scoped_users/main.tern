@@ -1,0 +1,21 @@
+use std.db
+use std.http
+use std.text
+
+struct Identity {user:Int, path:Int}
+struct Write {claimed:Int}
+fn identity(user:Int, id:Int)->Identity = Identity(user:user,path:id)
+fn write_note(user:Int, id:Int, body:Write)->Identity {
+    assert(db.bind2_int("INSERT INTO notes(owner,id) VALUES (?1,?2) ON CONFLICT(owner,id) DO NOTHING",user,id)>=0)
+    return Identity(user:user,path:id)
+}
+fn count(user:Int,id:Int)->Int = db.query_int("SELECT count(*) FROM notes WHERE owner=?1",user)
+fn profile(user:Int,id:Int)->Text = text.from_int(user)
+fn memo(user:Int,id:Int,body:Text)->Text {
+    assert(db.bind_int_text("INSERT INTO memos(owner,body) VALUES (?1,?2) ON CONFLICT(owner) DO UPDATE SET body=excluded.body",user,body)==1)
+    return db.query_text_int("SELECT body FROM memos WHERE owner=?1",user)
+}
+assert(db.open_store("users")==0)
+let schema=db.migrate(1,"CREATE TABLE notes(owner INTEGER NOT NULL,id INTEGER NOT NULL,PRIMARY KEY(owner,id)); CREATE TABLE memos(owner INTEGER PRIMARY KEY,body TEXT NOT NULL)")
+print(http.serve_routes_tls_users(8140,100,"GET","/identity",identity,"POST","/write",write_note,"GET","/count",count,"GET_TEXT","/profile",profile,"POST_TEXT","/memo",memo))
+assert(text.live()==0)

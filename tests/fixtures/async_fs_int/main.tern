@@ -1,0 +1,10 @@
+use std.task
+use std.fs
+async fn worker(){
+ let value=await fs.read_int_for("input.txt",1000)
+ match value {
+  Some(n)=>print(n)
+  None=>print("none")
+ }
+}
+print(task.run(worker))

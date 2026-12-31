@@ -1,0 +1,21 @@
+use std.collections
+use std.ui
+fn select_value() {
+    assert(collections.live()==0)
+    var values=collections.list((-9223372036854775807-1),42,9223372036854775807)
+    let snapshot=collections.clone(values)
+    borrow mut values as edit {
+        edit[1]=7
+    }
+    let index=ui.input_int("index")
+    ui.set_int("output",snapshot[index])
+    assert(values[1]==7)
+}
+fn mount() {
+    ui.create("root","p","label","Choose list index 0, 1 or 2.")
+    ui.input("root","index",1)
+    ui.create("root","button","select","Read value")
+    ui.create("root","output","output","42")
+    ui.on_click("select",select_value)
+}
+mount()

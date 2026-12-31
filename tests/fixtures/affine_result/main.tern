@@ -1,0 +1,37 @@
+use std.text
+use std.collections
+fn create(ok:Bool)->Result<Text,Int>{
+ if ok {return Ok(text.new("Halo🌊"))}
+ return Err(42)
+}
+fn show(value:Result<Text,Int>){
+ match move(value){
+  Ok(t)=>{text.print(t)}
+  Err(e)=>{print(e)}
+ }
+}
+fn both(ok:Bool)->Result<List<Int>,List<Float>>{
+ if ok{return Ok(collections.list(19,23))}
+ return Err(collections.floats(5.5))
+}
+fn work(){
+ var item:Result<Text,Int> = create(true)
+ show(move(item))
+ item=Err(42)
+ show(move(item))
+ let a:Result<List<Int>,List<Float>> = both(true)
+ match move(a) {Ok(v)=>{print(v[0]+v[1])}
+ Err(v)=>{print(v[0])}}
+ let b:Result<List<Int>,List<Float>> = both(false)
+ match move(b){Ok(v)=>{print(v[0])}
+ Err(v)=>{print(v[0])}}
+ let c:Result<Text,Text> = Err(text.new("discard"))
+ match move(c){Ok(_)=>{print(0)}
+ Err(_)=>{print("discarded")}}
+ let e:Result<Bool,List<Bool>> = Err(collections.bools(true))
+ match move(e){Ok(v)=>{print(v)}
+ Err(v)=>{print(v[0])}}
+}
+work()
+assert(text.live()==0)
+assert(collections.live()==0)

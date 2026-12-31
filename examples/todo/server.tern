@@ -1,0 +1,67 @@
+use std.db
+use std.http
+use std.text
+
+struct Action {
+    action:Int
+}
+
+struct Dashboard {
+    total:Int
+    pending:Int
+    completed:Int
+    states:Array<Int,8>
+}
+
+fn valid_id(id:Int)->Bool=id>=1 && id<=8
+
+fn slot_state(id:Int)->Int {
+    if !valid_id(id) {return -1}
+    return db.query_int("SELECT coalesce((SELECT done+1 FROM todos WHERE id=?1),0)",id)
+}
+
+fn save(id:Int,title:Text)->Text {
+    if !valid_id(id) || text.bytes(title)==0 || text.bytes(title)>512 || text.contains(title,"\n") || text.contains(title,"\r") {
+        return text.new("")
+    }
+    db.bind_int_text("INSERT INTO todos(id,title,done) VALUES (?1,?2,0) ON CONFLICT(id) DO UPDATE SET title=excluded.title",id,title)
+    return db.query_text_int("SELECT title FROM todos WHERE id=?1",id)
+}
+
+fn load(id:Int)->Text {
+    if !valid_id(id) || slot_state(id)==0 {return text.new("")}
+    return db.query_text_int("SELECT title FROM todos WHERE id=?1",id)
+}
+
+fn command(id:Int,body:Action)->Int {
+    if !valid_id(id) || body.action<1 || body.action>3 {return -1}
+    if body.action==1 {
+        db.bind_int("UPDATE todos SET done=1 WHERE id=?1",id)
+    } else {
+        if body.action==2 {
+            db.bind_int("UPDATE todos SET done=0 WHERE id=?1",id)
+        } else {
+            db.bind_int("DELETE FROM todos WHERE id=?1",id)
+        }
+    }
+    return slot_state(id)
+}
+
+fn dashboard(id:Int)->Dashboard {
+    var states=[0,0,0,0,0,0,0,0]
+    if id!=0 {return Dashboard(total:-1,pending:-1,completed:-1,states:states)}
+    var pending=0
+    var completed=0
+    for i in 0..8 {
+        let slot_status=slot_state(i+1)
+        states[i]=slot_status
+        if slot_status==1 {pending+=1}
+        if slot_status==2 {completed+=1}
+    }
+    return Dashboard(total:pending+completed,pending:pending,completed:completed,states:states)
+}
+
+assert(db.open_store("todos")==0)
+let migrated=db.migrate(1,"CREATE TABLE todos(id INTEGER PRIMARY KEY CHECK(id BETWEEN 1 AND 8), title TEXT NOT NULL CHECK(typeof(title)='text' AND length(CAST(title AS BLOB)) BETWEEN 1 AND 512), done INTEGER NOT NULL CHECK(typeof(done)='integer' AND done IN (0,1)))")
+print(http.serve_routes(8110,1000,"POST_TEXT","/todo",save,"GET_TEXT","/todo",load,"GET","/state",slot_state,"POST","/state",command,"GET","/summary",dashboard))
+assert(text.live()==0)

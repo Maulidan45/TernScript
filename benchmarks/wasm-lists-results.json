@@ -1,0 +1,7 @@
+{
+  "scope": "Node actual Wasm size profile; 100000 pushes and indexed reads, checked sum and clear; app.run only (excludes compile, instantiate, Node startup and dispose)",
+  "wasm_bytes": 503,
+  "samples": 30,
+  "median_ms": 27.929,
+  "p95_ms": 36.074
+}

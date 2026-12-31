@@ -1,0 +1,29 @@
+use std.ui
+use std.text
+use std.json
+
+fn inspect_document() {
+    assert(text.live()==0)
+    let doc=ui.read_text("entry")
+    if !json.valid(doc) {
+        ui.set_text("output","JSON tidak valid")
+        return
+    }
+    if !json.exists(doc,"/name") {
+        ui.set_text("output","Properti name belum tersedia")
+        return
+    }
+    if json.is_null(doc,"/name") {
+        ui.set_text("output","name bernilai null")
+        return
+    }
+    let name=json.get_text(doc,"/name")
+    let quoted=json.quote(name)
+    ui.set_text_owned("output",quoted)
+}
+ui.input_text("root","entry","{\"name\":\"Halo 🌊\"}")
+ui.create("root","button","inspect","Periksa")
+ui.create("root","p","output","")
+ui.on_click("inspect",inspect_document)
+inspect_document()
+assert(text.live()==0)

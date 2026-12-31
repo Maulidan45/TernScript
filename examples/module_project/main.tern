@@ -1,0 +1,7 @@
+use util as u
+use std.math
+let result=u.total([1,2,3])
+print(result)
+print(math.sqrt(100))
+print(math.abs(-5))
+print(math.min(8,2))

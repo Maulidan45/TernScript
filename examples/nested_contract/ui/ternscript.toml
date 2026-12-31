@@ -1,0 +1,3 @@
+[permissions.api_contracts.nested]
+contract="contracts.json"
+endpoint=0

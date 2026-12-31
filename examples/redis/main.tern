@@ -1,0 +1,6 @@
+use std.db
+
+db.redis_open("cache")
+db.redis_set_int("score", 42)
+print(db.redis_get_int("score"))
+print(db.redis_exists("score"))

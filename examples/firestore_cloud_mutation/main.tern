@@ -1,0 +1,13 @@
+use std.db
+
+db.firestore_cloud_open("your-project-id", "iam_oauth")
+let created = db.firestore_cloud_insert_int("scores", "casdemo", 10)
+print(created)
+print(db.firestore_cloud_update_int("scores", "casdemo", 10, 20))
+print(db.firestore_cloud_get_int("scores", "casdemo"))
+print(db.firestore_cloud_delete_int("scores", "casdemo", 20))
+
+print(db.firestore_cloud_insert_bool("scores", "flagdemo", true))
+print(db.firestore_cloud_get_bool("scores", "flagdemo"))
+print(db.firestore_cloud_update_bool("scores", "flagdemo", true, false))
+print(db.firestore_cloud_delete_bool("scores", "flagdemo", false))

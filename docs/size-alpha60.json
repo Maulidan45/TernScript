@@ -1,0 +1,159 @@
+{
+  "artifact_bytes": {
+    "ternscript-linux-x86_64": 2472432,
+    "hello-linux-x86_64": 14376,
+    "terndb-linux-x86_64": 2380400,
+    "hybrid-server-linux-x86_64": 3953328,
+    "hybrid-ui.wasm": 2227,
+    "todo-server-linux-x86_64": 3957424,
+    "todo-ui.wasm": 8530,
+    "postgres-linux-x86_64": 367072,
+    "redis-linux-x86_64": 1731056,
+    "tailwind-counter.wasm": 1094,
+    "mariadb-linux-x86_64": 1194480,
+    "mariadb-write-linux-x86_64": 1194480,
+    "mongodb-linux-x86_64": 408040,
+    "mongodb-write-linux-x86_64": 412136,
+    "firestore-linux-x86_64": 473584,
+    "firestore-write-linux-x86_64": 473584,
+    "firestore-cloud-linux-x86_64": 473584,
+    "firestore-cloud-write-linux-x86_64": 477680,
+    "mongodb-mutation-linux-x86_64": 432616,
+    "firestore-mutation-linux-x86_64": 481776,
+    "firestore-cloud-mutation-linux-x86_64": 485872,
+    "firestore-api-linux-x86_64": 1919496,
+    "nested-types-linux-x86_64": 14376,
+    "nested-types.wasm": 292,
+    "components.wasm": 1477,
+    "hydrated-server-linux-x86_64": 1899016,
+    "hydrated-ui.wasm": 543,
+    "context-tasks-linux-x86_64": 334216,
+    "scoped-users-linux-x86_64": 3949232
+  },
+  "delta_vs_alpha55_bytes": {
+    "ternscript-linux-x86_64": -36864,
+    "hello-linux-x86_64": 0,
+    "terndb-linux-x86_64": 0,
+    "hybrid-server-linux-x86_64": 0,
+    "hybrid-ui.wasm": 0,
+    "todo-server-linux-x86_64": 0,
+    "todo-ui.wasm": 0,
+    "postgres-linux-x86_64": 0,
+    "redis-linux-x86_64": 0,
+    "tailwind-counter.wasm": 0,
+    "mariadb-linux-x86_64": 0,
+    "mariadb-write-linux-x86_64": 0,
+    "mongodb-linux-x86_64": 0,
+    "mongodb-write-linux-x86_64": 0,
+    "firestore-linux-x86_64": 0,
+    "firestore-write-linux-x86_64": 0,
+    "firestore-cloud-linux-x86_64": 0,
+    "firestore-cloud-write-linux-x86_64": 0,
+    "mongodb-mutation-linux-x86_64": 0,
+    "firestore-mutation-linux-x86_64": 0,
+    "firestore-cloud-mutation-linux-x86_64": 0,
+    "firestore-api-linux-x86_64": 0,
+    "nested-types-linux-x86_64": 0,
+    "nested-types.wasm": 0,
+    "components.wasm": 0,
+    "hydrated-server-linux-x86_64": 0,
+    "hydrated-ui.wasm": 0,
+    "context-tasks-linux-x86_64": 0,
+    "scoped-users-linux-x86_64": 0
+  },
+  "compiler_shared_link_closure": {
+    "unique_system_libraries": 16,
+    "system_library_bytes": 166885336,
+    "libpq_linked": false
+  },
+  "sqlite_server_shared_link_closure": {
+    "unique_system_libraries": 4,
+    "system_library_bytes": 3380856,
+    "libpq_linked": false
+  },
+  "postgres_app_shared_link_closure": {
+    "unique_system_libraries": 4,
+    "system_library_bytes": 3380856,
+    "libpq_linked": false
+  },
+  "redis_app_shared_link_closure": {
+    "unique_system_libraries": 3,
+    "system_library_bytes": 2403744,
+    "libpq_linked": false
+  },
+  "mariadb_app_shared_link_closure": {
+    "unique_system_libraries": 3,
+    "system_library_bytes": 2403744,
+    "libpq_linked": false
+  },
+  "developer_prebuilt_files_bytes": 135748098,
+  "developer_profile_core_bytes": 2472432,
+  "developer_profile_redis_bytes": 16520018,
+  "mongodb_app_shared_link_closure": {
+    "unique_system_libraries": 3,
+    "system_library_bytes": 2403744,
+    "libpq_linked": false
+  },
+  "firestore_app_shared_link_closure": {
+    "unique_system_libraries": 3,
+    "system_library_bytes": 2403744,
+    "libpq_linked": false
+  },
+  "developer_profile_firestore_web_bytes": 17343900,
+  "developer_profile_firestore_bytes": 9570152,
+  "developer_profile_mongodb_bytes": 9578816,
+  "developer_profile_mariadb_bytes": 15258760,
+  "developer_profile_sqlite_bytes": 12997240,
+  "frontend_hydration": {
+    "raw_bytes": 48158,
+    "simulated_per_asset_gzip_bytes": 14702,
+    "assets": 5
+  },
+  "frontend_components": {
+    "raw_bytes": 49476,
+    "simulated_per_asset_gzip_bytes": 15282,
+    "assets": 5
+  },
+  "frontend_hybrid": {
+    "assets": 7,
+    "raw_bytes": 59839,
+    "simulated_per_asset_gzip_bytes": 19024,
+    "asset_sizes": {
+      "index.html": 425,
+      "style.css": 730,
+      "app.mjs": 853,
+      "contracts.json": 1240,
+      "tern-host.mjs": 45323,
+      "contract-client.mjs": 9041,
+      "hybrid-ui.wasm": 2227
+    }
+  },
+  "frontend_todo": {
+    "assets": 7,
+    "raw_bytes": 68658,
+    "simulated_per_asset_gzip_bytes": 21161,
+    "asset_sizes": {
+      "index.html": 295,
+      "style.css": 2481,
+      "app.mjs": 646,
+      "contracts.json": 2342,
+      "tern-host.mjs": 45323,
+      "contract-client.mjs": 9041,
+      "todo-ui.wasm": 8530
+    }
+  },
+  "tailwind_counter_browser": {
+    "checks": 29,
+    "tailwind_version": "4.3.5",
+    "chrome": "Google Chrome for Testing 159.0.8154.112",
+    "css_bytes": 6693,
+    "css_gzip_bytes": 2202,
+    "wasm_bytes": 1094,
+    "all_assets_bytes": 50635,
+    "all_assets_estimated_gzip_bytes": 15545,
+    "cold_transfer_bytes": 52135,
+    "reload_transfer_bytes": 52135,
+    "limits": "Actual loopback Chrome, no-store/no compression. gzip per-file estimate, not a production transfer claim. No CDN or Tailwind/Node runtime; static CSS plus standard Wasm host."
+  },
+  "limits": "Raw and gzip estimate for static frontend assets, excluding HTTP headers, API data and DB/logs. Dev HTTP currently uses no-store. Compiler shared closure excludes linker, headers, and tools; full clean installation/build-cache budget and production compressed/cached network measurements remain outstanding; see browser-size-alpha55.json for real local cold/reload transfer. PostgreSQL libpq dynamically loaded when used; runtime closure above excludes operator-installed libpq itself. Redis embeds Rustls and requires independently installed Redis server; MariaDB, MongoDB and Firestore connectors are lazy and require independently installed system libraries; see mongodb-dependency-size-alpha46.json for actual driver shared closure."
+}

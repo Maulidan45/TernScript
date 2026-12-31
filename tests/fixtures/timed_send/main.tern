@@ -1,0 +1,13 @@
+use std.task
+async fn sender() {
+ let ok=await task.send_for(0,42,1000)
+ assert(ok)
+}
+async fn receiver() {
+ let value=await task.recv_for(0,1000)
+ match value {
+  Some(v)=>print(v)
+  None=>assert(false)
+ }
+}
+print(task.run(receiver,sender))

@@ -1,0 +1,376 @@
+{
+  "scope": "Windows native Unicode output, IO/task cross-link proof, not actual Windows execution",
+  "archives": {
+    "libtern_win_core.a": {
+      "bytes": 7388986,
+      "sha256": "bb1828bc15a3de0a4772ff5250d940947d48d9fab567ed46fb588ff6ea4c2fbf"
+    }
+  },
+  "examples": [
+    {
+      "source": "examples/windows_unicode_scalar/main.tern",
+      "exe": "examples-windows_unicode_scalar-main.exe",
+      "bytes": 12800,
+      "dll_imports": [
+        "KERNEL32.dll",
+        "msvcrt.dll"
+      ],
+      "sha256": "59865c31c0c93f89c6e72385ea364e16336a686fb8f4d895d6075cc35ecaa49f",
+      "archives": []
+    },
+    {
+      "source": "examples/hello.tern",
+      "exe": "examples-hello.exe",
+      "bytes": 12800,
+      "dll_imports": [
+        "KERNEL32.dll",
+        "msvcrt.dll"
+      ],
+      "sha256": "2a3ac0dff9deb734cdcddf823a754056b0cd61094178c257f196dec703399b44",
+      "archives": []
+    },
+    {
+      "source": "examples/calculator.tern",
+      "exe": "examples-calculator.exe",
+      "bytes": 12800,
+      "dll_imports": [
+        "KERNEL32.dll",
+        "msvcrt.dll"
+      ],
+      "sha256": "5ae9c12effdbf35045826355125ddf1c47d5c7f5f26f466428dcde8a78278a09",
+      "archives": []
+    },
+    {
+      "source": "examples/control.tern",
+      "exe": "examples-control.exe",
+      "bytes": 13312,
+      "dll_imports": [
+        "KERNEL32.dll",
+        "msvcrt.dll"
+      ],
+      "sha256": "816bad8e580f7714d155e1b3c26408450383be49dadd4fceb3272f61a0165581",
+      "archives": []
+    },
+    {
+      "source": "examples/module_project/main.tern",
+      "exe": "examples-module_project-main.exe",
+      "bytes": 12288,
+      "dll_imports": [
+        "KERNEL32.dll",
+        "msvcrt.dll"
+      ],
+      "sha256": "3e8bc7dfb292e65077aeccb8580500a2e6314fd251ee1fae4fdb731e96e26f95",
+      "archives": []
+    },
+    {
+      "source": "tests/fixtures/imported_records/main.tern",
+      "exe": "tests-fixtures-imported_records-main.exe",
+      "bytes": 11776,
+      "dll_imports": [
+        "KERNEL32.dll",
+        "msvcrt.dll"
+      ],
+      "sha256": "1be59bc983a5dee860ab20fc26bb84815ad12b1cf9c9466b302a96399856c8a2",
+      "archives": []
+    },
+    {
+      "source": "tests/language/arithmetic.tern",
+      "exe": "tests-language-arithmetic.exe",
+      "bytes": 11776,
+      "dll_imports": [
+        "KERNEL32.dll",
+        "msvcrt.dll"
+      ],
+      "sha256": "a26b4a2e7d9ded99aa18ec01b1b3a926bf9cfbe10dc4de20c97a073a0fdf879c",
+      "archives": []
+    },
+    {
+      "source": "tests/language/nested.tern",
+      "exe": "tests-language-nested.exe",
+      "bytes": 12800,
+      "dll_imports": [
+        "KERNEL32.dll",
+        "msvcrt.dll"
+      ],
+      "sha256": "0d3aff221db948f0578ea9b30b9dd5de450b342606296b09ddd860df5ae33d8c",
+      "archives": []
+    },
+    {
+      "source": "tests/language/ownership.tern",
+      "exe": "tests-language-ownership.exe",
+      "bytes": 11776,
+      "dll_imports": [
+        "KERNEL32.dll",
+        "msvcrt.dll"
+      ],
+      "sha256": "437db872819f0ab9d178ef65f52c86429bcc73f6471fd92f9902080ee873f3fc",
+      "archives": []
+    },
+    {
+      "source": "tests/language/variants.tern",
+      "exe": "tests-language-variants.exe",
+      "bytes": 11776,
+      "dll_imports": [
+        "KERNEL32.dll",
+        "msvcrt.dll"
+      ],
+      "sha256": "437db872819f0ab9d178ef65f52c86429bcc73f6471fd92f9902080ee873f3fc",
+      "archives": []
+    },
+    {
+      "source": "examples/windows_unicode/main.tern",
+      "exe": "examples-windows_unicode-main.exe",
+      "bytes": 399360,
+      "dll_imports": [
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "ntdll.dll"
+      ],
+      "sha256": "7cf64d6950ec064afbbaac255cc817a20c3bcb4c8abfad66d7175c51e1457073",
+      "archives": [
+        "libtern_win_core.a"
+      ]
+    },
+    {
+      "source": "tests/language/text.tern",
+      "exe": "tests-language-text.exe",
+      "bytes": 398848,
+      "dll_imports": [
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "ntdll.dll"
+      ],
+      "sha256": "9dc10379a3492d57417ff1d4f3b46b2d92d55da06a03a402bd8c6bac2b09af39",
+      "archives": [
+        "libtern_win_core.a"
+      ]
+    },
+    {
+      "source": "examples/text/main.tern",
+      "exe": "examples-text-main.exe",
+      "bytes": 398848,
+      "dll_imports": [
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "ntdll.dll"
+      ],
+      "sha256": "7cf9e474c5f43cc4b50c16c15abdc7a1ef653dc649c427e7597e50388f4be4eb",
+      "archives": [
+        "libtern_win_core.a"
+      ]
+    },
+    {
+      "source": "examples/collections_dynamic/main.tern",
+      "exe": "examples-collections_dynamic-main.exe",
+      "bytes": 398848,
+      "dll_imports": [
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "ntdll.dll"
+      ],
+      "sha256": "6877da4e2f7be97fed700e339baaa8dc2fe8c1ac34b7d9c5535230e233ac220a",
+      "archives": [
+        "libtern_win_core.a"
+      ]
+    },
+    {
+      "source": "examples/collections_typed/main.tern",
+      "exe": "examples-collections_typed-main.exe",
+      "bytes": 399360,
+      "dll_imports": [
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "ntdll.dll"
+      ],
+      "sha256": "e201ba50dcc43c40844846ae8078fe3dc974e2cf0d15653308c3a58db1e30516",
+      "archives": [
+        "libtern_win_core.a"
+      ]
+    },
+    {
+      "source": "examples/windows_memory_json/main.tern",
+      "exe": "examples-windows_memory_json-main.exe",
+      "bytes": 398848,
+      "dll_imports": [
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "ntdll.dll"
+      ],
+      "sha256": "d4df2f9af55b40c70e8bfca87de90abfcb73437f7568acd4b3bae9aed92d4ec4",
+      "archives": [
+        "libtern_win_core.a"
+      ]
+    },
+    {
+      "source": "examples/cli/main.tern",
+      "exe": "examples-cli-main.exe",
+      "bytes": 398848,
+      "dll_imports": [
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "ntdll.dll"
+      ],
+      "sha256": "11753018f987f122ce0b2994a4021cbe2a6829ad2cc2b50d05146805df82dd66",
+      "archives": [
+        "libtern_win_core.a"
+      ]
+    },
+    {
+      "source": "examples/cli/stdin/main.tern",
+      "exe": "examples-cli-stdin-main.exe",
+      "bytes": 398848,
+      "dll_imports": [
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "ntdll.dll"
+      ],
+      "sha256": "6a284e7b43682a94270edf40831f6e5fee53f99df54e8f0befee90c0ddea282e",
+      "archives": [
+        "libtern_win_core.a"
+      ]
+    },
+    {
+      "source": "examples/json_parser/main.tern",
+      "exe": "examples-json_parser-main.exe",
+      "bytes": 399360,
+      "dll_imports": [
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "ntdll.dll"
+      ],
+      "sha256": "dad1f3b148cd47aca877f65b29d34524994ed56b046f996cb26a13e413ccd963",
+      "archives": [
+        "libtern_win_core.a"
+      ]
+    },
+    {
+      "source": "examples/async/main.tern",
+      "exe": "examples-async-main.exe",
+      "bytes": 399360,
+      "dll_imports": [
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "ntdll.dll"
+      ],
+      "sha256": "136c66cb2bde3ef75732dc36cb634505941f938077cb2836a94f9e1b4b10960e",
+      "archives": [
+        "libtern_win_core.a"
+      ]
+    },
+    {
+      "source": "examples/channels/main.tern",
+      "exe": "examples-channels-main.exe",
+      "bytes": 399872,
+      "dll_imports": [
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "ntdll.dll"
+      ],
+      "sha256": "51adc792030c2d6f399a0d839e43d1d34a208d9b83c288e40dc45537043dca24",
+      "archives": [
+        "libtern_win_core.a"
+      ]
+    },
+    {
+      "source": "examples/context_tasks/main.tern",
+      "exe": "examples-context_tasks-main.exe",
+      "bytes": 398848,
+      "dll_imports": [
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "ntdll.dll"
+      ],
+      "sha256": "50ed930f5b027cfa234e753d4545fdc0df02989c285cc863f1a4baab17a72471",
+      "archives": [
+        "libtern_win_core.a"
+      ]
+    },
+    {
+      "source": "examples/windows_task_text/main.tern",
+      "exe": "examples-windows_task_text-main.exe",
+      "bytes": 398848,
+      "dll_imports": [
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "ntdll.dll"
+      ],
+      "sha256": "db1bca729bf227da4b557688f6c87b7ce7948d61f11e516e1ac1bbb228c59b50",
+      "archives": [
+        "libtern_win_core.a"
+      ]
+    },
+    {
+      "source": "tests/fixtures/async_control/main.tern",
+      "exe": "tests-fixtures-async_control-main.exe",
+      "bytes": 398848,
+      "dll_imports": [
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "ntdll.dll"
+      ],
+      "sha256": "6b7e219ef4870e4ae1c0c24d3f15b37720c30e42974b02dc44bf61fd096f7907",
+      "archives": [
+        "libtern_win_core.a"
+      ]
+    },
+    {
+      "source": "tests/fixtures/heap_loans/main.tern",
+      "exe": "tests-fixtures-heap_loans-main.exe",
+      "bytes": 398848,
+      "dll_imports": [
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "ntdll.dll"
+      ],
+      "sha256": "903bac3074d429b5e86d11aba754cacb9fe1aa0465f784cf0e3760dc2d8e4e9d",
+      "archives": [
+        "libtern_win_core.a"
+      ]
+    },
+    {
+      "source": "tests/fixtures/affine_option/main.tern",
+      "exe": "tests-fixtures-affine_option-main.exe",
+      "bytes": 399872,
+      "dll_imports": [
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "ntdll.dll"
+      ],
+      "sha256": "6358134cdb008417741dc26142c4b5dae154443fa80c1315f29c1ce62d845ab4",
+      "archives": [
+        "libtern_win_core.a"
+      ]
+    },
+    {
+      "source": "tests/fixtures/affine_result/main.tern",
+      "exe": "tests-fixtures-affine_result-main.exe",
+      "bytes": 399872,
+      "dll_imports": [
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "ntdll.dll"
+      ],
+      "sha256": "50612fc63468661af9a63239e2b169a5fcb61046f3172f1ce2d8db82fd724c0c",
+      "archives": [
+        "libtern_win_core.a"
+      ]
+    }
+  ]
+}

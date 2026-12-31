@@ -1,0 +1,13 @@
+{
+  "scope": "loopback typed dynamic JSON HTTP/1.1; 8 local Python clients; no TLS/database; not production load test",
+  "requests": 800,
+  "concurrency": 8,
+  "ok": 800,
+  "errors": 0,
+  "elapsed_s": 2.3002,
+  "successful_requests_per_sec": 347.8,
+  "p50_ms": 15.482,
+  "p95_ms": 53.397,
+  "p99_ms": 89.487,
+  "api_executable_bytes": 1014264
+}

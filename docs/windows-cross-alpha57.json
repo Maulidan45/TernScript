@@ -1,0 +1,62 @@
+{
+  "scope": "Windows x64 PE cross-link only; NOT actual Windows runtime execution",
+  "clang": "clang version 19.1.7 (https://github.com/llvm/llvm-project.git cd708029e0b2869e80abe31ddb175f7c35361f90)",
+  "examples": [
+    {
+      "source": "examples/hello.tern",
+      "exe": "hello.exe",
+      "size": 11776,
+      "sha256": "86e4d27bd5d15e0de6803895a01763d33e706e84c1763700ee83b5d5fe4b8437",
+      "ASLR_DEP_high_entropy": true
+    },
+    {
+      "source": "examples/calculator.tern",
+      "exe": "calculator.exe",
+      "size": 12288,
+      "sha256": "e8bb3b2b48dba5bcb3d1cdaa79ef0d9d0b294b5d3f2ad534ed60c99f965a9531",
+      "ASLR_DEP_high_entropy": true
+    },
+    {
+      "source": "examples/control.tern",
+      "exe": "control.exe",
+      "size": 12288,
+      "sha256": "c75cb9fd9ec0683d19c153379a4c9ca456f4a3d473b21f3836a026cf01af10c8",
+      "ASLR_DEP_high_entropy": true
+    },
+    {
+      "source": "examples/module_project/main.tern",
+      "exe": "main.exe",
+      "size": 12288,
+      "sha256": "4b57f28fa3d5741c422436a2ccadca2d991dbe7cc62ad2431b7f564a22b02f95",
+      "ASLR_DEP_high_entropy": true
+    },
+    {
+      "source": "tests/language/arithmetic.tern",
+      "exe": "arithmetic.exe",
+      "size": 11776,
+      "sha256": "13a9574d68231f550f4adb5cf137d226f2ccf9d2c75f9255960b9a46a9dcfa3c",
+      "ASLR_DEP_high_entropy": true
+    },
+    {
+      "source": "tests/language/nested.tern",
+      "exe": "nested.exe",
+      "size": 12800,
+      "sha256": "15d206eb9c619c9f9caec6a09a755e5d60b87237540259f6bc541ed04a5df7ef",
+      "ASLR_DEP_high_entropy": true
+    },
+    {
+      "source": "tests/language/ownership.tern",
+      "exe": "ownership.exe",
+      "size": 11776,
+      "sha256": "84899b366dd05e8ac978d13fae1538d993d9f33c872b9853ebcabac409709b31",
+      "ASLR_DEP_high_entropy": true
+    },
+    {
+      "source": "tests/language/variants.tern",
+      "exe": "variants.exe",
+      "size": 11776,
+      "sha256": "84899b366dd05e8ac978d13fae1538d993d9f33c872b9853ebcabac409709b31",
+      "ASLR_DEP_high_entropy": true
+    }
+  ]
+}

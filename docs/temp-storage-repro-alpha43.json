@@ -1,0 +1,7 @@
+{
+  "failed_build_exit": 1,
+  "leftover_file_count": 2,
+  "leftover_bytes": 15312,
+  "unmanaged_file_unchanged": true,
+  "scope": "Isolated temporary project; native build --managed after adding an unregistered artifact. Private TMPDIR. CLI correctly denied operation but process::exit bypassed Temp drop. Test directory removed afterward; next checkpoint fix normal/error cleanup without touching other projects."
+}

@@ -1,0 +1,21 @@
+{
+  "application_executed": false,
+  "dependencies": [],
+  "dependency_lock": "not_required",
+  "independent_security_audit": false,
+  "kind": "local_integrity_audit",
+  "manifest": "validated",
+  "network_used": false,
+  "production_certification": false,
+  "required_effects": [
+    "ui.dom",
+    "memory.text",
+    "network.contract"
+  ],
+  "schema": 1,
+  "scope": "local package lock SHA-256 snapshot integrity, manifest capability validation, typed source analysis and frontend contract binding",
+  "status": "pass",
+  "target": "wasm",
+  "verified_dependency_count": 0,
+  "vulnerability_scan": false
+}

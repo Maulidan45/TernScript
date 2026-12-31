@@ -1,0 +1,21 @@
+use std.task
+use std.text
+use std.collections
+async fn job(n:Int) {
+ let t=text.from_int(n)
+ let values=collections.list(n,2)
+ await task.sleep(0)
+ assert(text.bytes(t)>0)
+ print(values[0]+values[1])
+}
+async fn cancel() {
+ let t=text.new("cancel")
+ let values=collections.bools(true)
+ await task.sleep(1000)
+ text.print(t)
+ print(values[0])
+}
+print(task.run_int(job,40))
+print(task.run_for(10,cancel))
+assert(text.live()==0)
+assert(collections.live()==0)

@@ -1,0 +1,32 @@
+use std.http
+use std.text
+use std.json
+
+fn page(id:Int)->Text {
+    assert(text.live()==0)
+    var title=text.new("Native SSR — ")
+    if id==1 { text.append(title,"Home") } else { text.append(title,"About") }
+    let quoted=json.quote(title)
+    let literal=text.new("Literal: <img src=x onerror=alert(1)> & O'Reilly 🌊")
+    let paragraph=json.quote(literal)
+    var doc=text.new("{\"title\":")
+    text.append_text(doc,quoted)
+    text.append(doc,",\"heading\":")
+    text.append_text(doc,quoted)
+    text.append(doc,",\"paragraphs\":[")
+    text.append_text(doc,paragraph)
+    let number=text.from_int(id)
+    var id_caption=text.new("Request ID: ")
+    text.append_text(id_caption,number)
+    let quoted_id=json.quote(id_caption)
+    text.append(doc,",\"Generated natively for this request.\",")
+    text.append_text(doc,quoted_id)
+    text.append(doc,"]}")
+    return move(doc)
+}
+fn metric(id:Int)->Int {
+    assert(text.live()==0)
+    return id
+}
+print(http.serve_routes(8113,100,"GET_PAGE","/page",page,"GET","/metric",metric))
+assert(text.live()==0)

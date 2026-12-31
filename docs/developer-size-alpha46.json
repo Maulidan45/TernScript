@@ -1,0 +1,19 @@
+{
+  "compiler_bytes": 2443760,
+  "wasm_linker_bytes": 5634096,
+  "hello_native_bytes": 14376,
+  "hello_wasm_bytes": 164,
+  "optional_db_archive_bytes": 10524824,
+  "sqlite_app_bytes": 2380400,
+  "postgres_app_bytes": 367072,
+  "optional_redis_archive_bytes": 14047586,
+  "redis_app_bytes": 1731056,
+  "optional_mariadb_archive_bytes": 12786328,
+  "mariadb_app_bytes": 1194480,
+  "optional_mongodb_archive_bytes": 7059666,
+  "mongodb_app_bytes": 408040,
+  "shared_compiler_and_linker_library_count": 16,
+  "shared_compiler_and_linker_library_bytes": 166885336,
+  "no_duplicate_rust_llvm": true,
+  "limits": "Prebuilt files only; existing system libLLVM, C compiler/linker and their system dependencies required. No Rust/Cargo on PATH. Standalone LLVM wasm-ld explicitly selected; compiler and linker share one system LLVM. Not a clean OS install or full compiler-source build. Database server and libpq not included."
+}

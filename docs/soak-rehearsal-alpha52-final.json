@@ -1,0 +1,54 @@
+{
+  "scope": "local synthetic Todo lifecycle/durability measurement; not production certification",
+  "mode": "rehearsal",
+  "candidate": "rehearsal",
+  "cli": "ternscript 0.1.0-alpha.52",
+  "cli_sha256": "ad7cd98ce82f52fa2e8bb58e38809294e4acf300c246251380b339dd9e42c0b0",
+  "todo_source_sha256": "78c93d83d8f42242bb349308515ba6604a06b1810c76a707f46564985e1817d4",
+  "duration_requested_seconds": 30,
+  "restart_every_seconds": 10,
+  "cycle_interval_seconds": 1.0,
+  "started_utc": "2026-12-29T08:22:15.428273+00:00",
+  "requests": 262,
+  "errors": 0,
+  "cycles": 27,
+  "successful_restarts": 3,
+  "peak_server_rss_bytes": 8302592,
+  "peak_store_bytes": 12328,
+  "samples": [
+    {
+      "elapsed_seconds": 11.074,
+      "interval_requests": 106,
+      "p50_ms": 7.4086,
+      "p95_ms": 60.9429,
+      "p99_ms": 88.2944,
+      "requests": 106,
+      "peak_server_rss_bytes": 4067328,
+      "peak_store_bytes": 12328
+    },
+    {
+      "elapsed_seconds": 21.268,
+      "interval_requests": 81,
+      "p50_ms": 7.2151,
+      "p95_ms": 41.2493,
+      "p99_ms": 62.3045,
+      "requests": 187,
+      "peak_server_rss_bytes": 8302592,
+      "peak_store_bytes": 12328
+    },
+    {
+      "elapsed_seconds": 30.161,
+      "interval_requests": 75,
+      "p50_ms": 6.2099,
+      "p95_ms": 28.9979,
+      "p99_ms": 40.4268,
+      "requests": 262,
+      "peak_server_rss_bytes": 8302592,
+      "peak_store_bytes": 12328
+    }
+  ],
+  "status": "pass",
+  "test_executable_sha256": "94c36513f1f07619dbe410b9cbafb65f72f2645b02d88d1a0c451cf9023a00c3",
+  "elapsed_seconds": 30.161,
+  "finished_utc": "2026-12-29T08:22:46.838951+00:00"
+}

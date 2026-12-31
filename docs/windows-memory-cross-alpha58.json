@@ -1,0 +1,69 @@
+{
+  "scope": "Windows native memory runtime PE cross-link proof only; NOT actual Windows execution",
+  "clang": "clang version 19.1.7 (https://github.com/llvm/llvm-project.git cd708029e0b2869e80abe31ddb175f7c35361f90)",
+  "library_bytes": 5282858,
+  "library_sha256": "e8778c822d94b0dd4bf241af2d4897b4fcfb95d6a092448841f8fda5ba2e7035",
+  "examples": [
+    {
+      "source": "examples/text/main.tern",
+      "exe": "text-main.exe",
+      "bytes": 381440,
+      "dll_imports": [
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "ntdll.dll"
+      ],
+      "sha256": "4b4f928640c3dd92d3b79743faac26385610675a8c09c240704489db83d875c7"
+    },
+    {
+      "source": "examples/collections_dynamic/main.tern",
+      "exe": "collections_dynamic-main.exe",
+      "bytes": 381440,
+      "dll_imports": [
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "ntdll.dll"
+      ],
+      "sha256": "4d78129bac607997f20b75f14c97e6ed7179aef4100ea7a5c6ed318bd3bb5211"
+    },
+    {
+      "source": "examples/collections_typed/main.tern",
+      "exe": "collections_typed-main.exe",
+      "bytes": 381952,
+      "dll_imports": [
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "ntdll.dll"
+      ],
+      "sha256": "d2dec2fe6672902835faa1e05f8594d2ed37cc9c4810e5468bf25f58c6b13602"
+    },
+    {
+      "source": "tests/language/text.tern",
+      "exe": "language-text.exe",
+      "bytes": 381952,
+      "dll_imports": [
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "ntdll.dll"
+      ],
+      "sha256": "46e0130a56a83dcba293d6470ae82d784640500ab4a92010ad8e09647c9b6a99"
+    },
+    {
+      "source": "examples/windows_memory_json/main.tern",
+      "exe": "windows_memory_json-main.exe",
+      "bytes": 381440,
+      "dll_imports": [
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "ntdll.dll"
+      ],
+      "sha256": "be30f7a03824a6b0c11a0f0e2819e07f91c34f133090f5ebb129b3d6d44214d2"
+    }
+  ],
+  "denial_cases": 5
+}

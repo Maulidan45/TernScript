@@ -1,0 +1,18 @@
+{
+  "scope": "observed local synthetic pinned CPU matrix, not a causal benchmark or production guarantee",
+  "release_size": 4107952,
+  "compact_size": 2679344,
+  "compact_size_reduction_pct": 34.78,
+  "matrix_requests": 49152,
+  "release_median_rss": 8259584.0,
+  "compact_median_rss": 7247872.0,
+  "compact_rss_change_pct": -12.25,
+  "release_median_rps": 2077.7650000000003,
+  "compact_median_rps": 2315.895,
+  "peak_observed_rps": 2674.87,
+  "stability_requests": 59675,
+  "stability_elapsed_seconds": 90.095,
+  "stability_restarts": 7,
+  "stability_peak_rss": 7585792,
+  "stability_peak_store": 12328
+}

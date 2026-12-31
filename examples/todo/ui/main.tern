@@ -1,0 +1,256 @@
+use std.ui
+use std.api
+use std.text
+
+struct Action { action:Int }
+struct Dashboard {
+    total:Int
+    pending:Int
+    completed:Int
+    states:Array<Int,8>
+}
+
+fn busy(flag:Bool) {
+    ui.enabled("title_input",!flag)
+    ui.enabled("slot1",!flag)
+    ui.enabled("slot2",!flag)
+    ui.enabled("slot3",!flag)
+    ui.enabled("slot4",!flag)
+    ui.enabled("slot5",!flag)
+    ui.enabled("slot6",!flag)
+    ui.enabled("slot7",!flag)
+    ui.enabled("slot8",!flag)
+    ui.enabled("save",!flag)
+    ui.enabled("load",!flag)
+    ui.enabled("complete",!flag)
+    ui.enabled("reopen",!flag)
+    ui.enabled("delete",!flag)
+    ui.enabled("refresh",!flag)
+    ui.enabled("cancel",flag)
+}
+
+fn request_started(code:Int) {
+    if code==0 {
+        busy(true)
+        ui.set_text("status","Working…")
+    } else {
+        busy(false)
+        ui.set_text("status","Request refused; refresh")
+    }
+}
+
+fn request_failed(status:Int) {
+    busy(false)
+    if status==2 {
+        ui.set_text("status","Cancelled locally; refresh to verify server")
+    } else {
+        ui.set_text("status","Request failed; refresh to verify server")
+    }
+}
+
+fn show_state(element:String,slot_status:Int) {
+    if slot_status==0 {ui.set_text(element,"Empty")}
+    if slot_status==1 {ui.set_text(element,"Pending")}
+    if slot_status==2 {ui.set_text(element,"Complete")}
+}
+
+fn summary_done(status:Int,body:Dashboard) {
+    if status!=0 {
+        request_failed(status)
+        return
+    }
+    if body.total<0 {
+        busy(false)
+        ui.set_text("status","Dashboard refused")
+        return
+    }
+    ui.set_int("total",body.total)
+    ui.set_int("pending",body.pending)
+    ui.set_int("completed",body.completed)
+    show_state("state1",body.states[0])
+    show_state("state2",body.states[1])
+    show_state("state3",body.states[2])
+    show_state("state4",body.states[3])
+    show_state("state5",body.states[4])
+    show_state("state6",body.states[5])
+    show_state("state7",body.states[6])
+    show_state("state8",body.states[7])
+    show_state("selected_state",body.states[ui.read_state("selected")-1])
+    busy(false)
+    ui.set_text("status","Ready")
+}
+
+fn refresh_summary() {
+    request_started(api.get("summary",0,summary_done))
+}
+
+fn save_done(status:Int,body:Text) {
+    if status!=0 {
+        request_failed(status)
+        return
+    }
+    if text.bytes(body)==0 {
+        ui.set_text("result","Title or slot refused")
+    } else {
+        ui.set_text_owned("loaded_title",body)
+        ui.set_text("result","Saved")
+    }
+    refresh_summary()
+}
+
+fn save() {
+    let title=ui.read_text("title_input")
+    if text.bytes(title)==0 || text.bytes(title)>512 {
+        ui.set_text("result","Enter 1–512 UTF-8 bytes")
+        return
+    }
+    request_started(api.post_text("write",ui.read_state("selected"),title,save_done))
+}
+
+fn load_done(status:Int,body:Text) {
+    if status!=0 {
+        request_failed(status)
+        return
+    }
+    if text.bytes(body)==0 {
+        ui.set_text("loaded_title","")
+        ui.set_text("result","Empty slot")
+    } else {
+        ui.set_text_owned("loaded_title",body)
+        ui.set_text("result","Loaded")
+    }
+    refresh_summary()
+}
+
+fn load() {
+    request_started(api.get_text("read",ui.read_state("selected"),load_done))
+}
+
+fn state_done(status:Int,slot_status:Int) {
+    if status!=0 {
+        request_failed(status)
+        return
+    }
+    show_state("selected_state",slot_status)
+    refresh_summary()
+}
+
+fn select(id:Int) {
+    ui.set_state("selected",id)
+    ui.set_text("loaded_title","")
+    ui.set_text("result","Selected slot; load or save")
+    request_started(api.get("state",id,state_done))
+}
+fn select1(){select(1)}
+fn select2(){select(2)}
+fn select3(){select(3)}
+fn select4(){select(4)}
+fn select5(){select(5)}
+fn select6(){select(6)}
+fn select7(){select(7)}
+fn select8(){select(8)}
+
+fn action_done(status:Int,slot_status:Int) {
+    if status!=0 {
+        request_failed(status)
+        return
+    }
+    if slot_status<0 {
+        ui.set_text("result","Command refused")
+    } else {
+        if slot_status==0 {
+            ui.set_text("loaded_title","")
+            ui.set_text("result","Empty slot")
+        } else {
+            if slot_status==1 {ui.set_text("result","Pending")}
+            if slot_status==2 {ui.set_text("result","Complete")}
+        }
+    }
+    refresh_summary()
+}
+fn action(code:Int) {
+    request_started(api.post("command",ui.read_state("selected"),Action(action:code),action_done))
+}
+fn complete(){action(1)}
+fn reopen(){action(2)}
+fn delete_task(){action(3)}
+fn cancel(){api.cancel()}
+
+fn mount() {
+    ui.create("root","header","header","")
+    ui.create("header","h1","heading","TernScript Tasks")
+    ui.create("header","p","intro","Eight durable slots · Native API · WebAssembly")
+    ui.create("root","section","dashboard","")
+    ui.create("dashboard","section","card_total","")
+    ui.create("card_total","p","label_total","Total tasks")
+    ui.create("card_total","output","total","0")
+    ui.create("dashboard","section","card_pending","")
+    ui.create("card_pending","p","label_pending","Pending")
+    ui.create("card_pending","output","pending","0")
+    ui.create("dashboard","section","card_completed","")
+    ui.create("card_completed","p","label_completed","Completed")
+    ui.create("card_completed","output","completed","0")
+    ui.create("root","section","slots","")
+    ui.create("slots","h2","slots_heading","Choose a task")
+    ui.create("slots","section","slot_grid","")
+    ui.create("slot_grid","section","row1","")
+    ui.create("row1","button","slot1","01")
+    ui.create("row1","p","state1","Empty")
+    ui.create("slot_grid","section","row2","")
+    ui.create("row2","button","slot2","02")
+    ui.create("row2","p","state2","Empty")
+    ui.create("slot_grid","section","row3","")
+    ui.create("row3","button","slot3","03")
+    ui.create("row3","p","state3","Empty")
+    ui.create("slot_grid","section","row4","")
+    ui.create("row4","button","slot4","04")
+    ui.create("row4","p","state4","Empty")
+    ui.create("slot_grid","section","row5","")
+    ui.create("row5","button","slot5","05")
+    ui.create("row5","p","state5","Empty")
+    ui.create("slot_grid","section","row6","")
+    ui.create("row6","button","slot6","06")
+    ui.create("row6","p","state6","Empty")
+    ui.create("slot_grid","section","row7","")
+    ui.create("row7","button","slot7","07")
+    ui.create("row7","p","state7","Empty")
+    ui.create("slot_grid","section","row8","")
+    ui.create("row8","button","slot8","08")
+    ui.create("row8","p","state8","Empty")
+    ui.create("root","section","editor","")
+    ui.create("editor","h2","editor_heading","Selected task")
+    ui.create("editor","output","selected_id","1")
+    ui.create("editor","p","selected_state","Empty")
+    ui.state_int("selected",1)
+    ui.bind_int("selected_id","selected")
+    ui.create("editor","p","loaded_title","")
+    ui.create("editor","label","title_label","Title (1–512 UTF-8 bytes)")
+    ui.input_text("editor","title_input","")
+    ui.create("editor","section","actions","")
+    ui.create("actions","button","save","Save title")
+    ui.create("actions","button","load","Load title")
+    ui.create("actions","button","complete","Complete")
+    ui.create("actions","button","reopen","Reopen")
+    ui.create("actions","button","delete","Delete")
+    ui.create("actions","button","refresh","Refresh")
+    ui.create("actions","button","cancel","Cancel request")
+    ui.create("editor","p","result","Choose a slot")
+    ui.create("editor","p","status","Ready")
+    ui.on_click("slot1",select1)
+    ui.on_click("slot2",select2)
+    ui.on_click("slot3",select3)
+    ui.on_click("slot4",select4)
+    ui.on_click("slot5",select5)
+    ui.on_click("slot6",select6)
+    ui.on_click("slot7",select7)
+    ui.on_click("slot8",select8)
+    ui.on_click("save",save)
+    ui.on_click("load",load)
+    ui.on_click("complete",complete)
+    ui.on_click("reopen",reopen)
+    ui.on_click("delete",delete_task)
+    ui.on_click("refresh",refresh_summary)
+    ui.on_click("cancel",cancel)
+    refresh_summary()
+}
+mount()

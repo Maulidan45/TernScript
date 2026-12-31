@@ -1,0 +1,11 @@
+fn add(a, b) = a + b
+fn factorial(n: Int) -> Int {
+    var result = 1
+    for i in 1..(n + 1) {
+        result *= i
+    }
+    return result
+}
+let answer = add(10, 20)
+print("Answer: {answer}")
+print(factorial(5))

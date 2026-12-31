@@ -1,0 +1,76 @@
+{
+  "artifact_bytes": {
+    "ternscript-linux-x86_64": 2419112,
+    "hello-linux-x86_64": 14376,
+    "terndb-linux-x86_64": 2380400,
+    "hybrid-server-linux-x86_64": 3941040,
+    "hybrid-ui.wasm": 2227,
+    "todo-server-linux-x86_64": 3941040,
+    "todo-ui.wasm": 8530,
+    "postgres-linux-x86_64": 362976,
+    "redis-linux-x86_64": 1731056
+  },
+  "delta_vs_alpha41_bytes": {
+    "ternscript-linux-x86_64": 4096,
+    "hello-linux-x86_64": 0,
+    "terndb-linux-x86_64": 0,
+    "hybrid-server-linux-x86_64": 0,
+    "hybrid-ui.wasm": 0,
+    "todo-server-linux-x86_64": 0,
+    "todo-ui.wasm": 0,
+    "postgres-linux-x86_64": 0
+  },
+  "compiler_shared_link_closure": {
+    "unique_system_libraries": 16,
+    "system_library_bytes": 166885336,
+    "libpq_linked": false
+  },
+  "sqlite_server_shared_link_closure": {
+    "unique_system_libraries": 4,
+    "system_library_bytes": 3380856,
+    "libpq_linked": false
+  },
+  "postgres_app_shared_link_closure": {
+    "unique_system_libraries": 4,
+    "system_library_bytes": 3380856,
+    "libpq_linked": false
+  },
+  "redis_app_shared_link_closure": {
+    "unique_system_libraries": 3,
+    "system_library_bytes": 2403744,
+    "libpq_linked": false
+  },
+  "developer_prebuilt_files_bytes": 73842986,
+  "developer_profile_core_bytes": 2419112,
+  "developer_profile_redis_bytes": 16466690,
+  "developer_profile_sqlite_bytes": 12937524,
+  "frontend_hybrid": {
+    "assets": 7,
+    "raw_bytes": 55477,
+    "simulated_per_asset_gzip_bytes": 17790,
+    "asset_sizes": {
+      "index.html": 425,
+      "style.css": 730,
+      "app.mjs": 853,
+      "contracts.json": 1240,
+      "tern-host.mjs": 40961,
+      "contract-client.mjs": 9041,
+      "hybrid-ui.wasm": 2227
+    }
+  },
+  "frontend_todo": {
+    "assets": 7,
+    "raw_bytes": 64296,
+    "simulated_per_asset_gzip_bytes": 19927,
+    "asset_sizes": {
+      "index.html": 295,
+      "style.css": 2481,
+      "app.mjs": 646,
+      "contracts.json": 2342,
+      "tern-host.mjs": 40961,
+      "contract-client.mjs": 9041,
+      "todo-ui.wasm": 8530
+    }
+  },
+  "limits": "Raw and gzip estimate for static frontend assets, excluding HTTP headers, API data and DB/logs. Dev HTTP currently uses no-store. Compiler shared closure excludes linker, headers, and tools; full clean installation/build-cache budget and production compressed/cached network measurements remain outstanding; see browser-size-alpha42.json for real local cold/reload transfer. PostgreSQL libpq dynamically loaded when used; runtime closure above excludes operator-installed libpq itself. Redis embeds Rustls and requires independently installed Redis server."
+}

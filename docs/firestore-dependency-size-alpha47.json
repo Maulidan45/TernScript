@@ -1,0 +1,8 @@
+{
+  "libcurl_version": "8.14.1",
+  "libcurl_bytes": 983720,
+  "unique_shared_files": 33,
+  "actual_shared_link_closure_bytes": 22505640,
+  "emulator_jar_bytes": 63634791,
+  "note": "Actual installed curl shared closure incl system dependencies, not bundled and not necessarily additional disk. Emulator Java/runtime/storage separate; no production Firebase service claimed."
+}

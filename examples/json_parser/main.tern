@@ -1,0 +1,19 @@
+use std.io
+use std.json
+use std.text
+
+fn report() {
+    let doc=io.read_stdin()
+    if !json.valid(doc) {
+        print("Invalid JSON")
+        return
+    }
+    let name=json.get_text(doc,"/user/name")
+    let quoted=json.quote(name)
+    text.print(quoted)
+    print(json.get_int(doc,"/user/id"))
+    print(json.get_bool(doc,"/active"))
+    print(json.size(doc,"/tags"))
+}
+report()
+assert(text.live()==0)

@@ -1,0 +1,5 @@
+[project]
+name="file_processing"
+version="0.1.0"
+[permissions]
+filesystem_read=["input.txt"]

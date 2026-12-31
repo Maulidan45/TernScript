@@ -1,0 +1,32 @@
+use std.db
+use std.http
+use std.text
+
+struct Transfer {
+    amount:Int
+    destination:Int
+}
+struct Receipt {
+    status:Int
+    total:Int
+    source:Int
+}
+fn transfer(amount:Int,destination:Int)->Int {
+    if amount<=0 || destination==1 {return 1}
+    if db.query_int("SELECT count(*) FROM accounts WHERE id=?1",destination)!=1 {return 2}
+    if db.query_int("SELECT balance FROM accounts WHERE id=?1",1)<amount {return 3}
+    assert(db.bind2_int("UPDATE accounts SET balance=balance-?1 WHERE id=?2",amount,1)==1)
+    assert(db.bind2_int("UPDATE accounts SET balance=balance+?1 WHERE id=?2",amount,destination)==1)
+    let label=text.new("transfer 🌊")
+    assert(db.bind_int_text("INSERT INTO audit(amount,label) VALUES (?1,?2)",amount,label)==1)
+    return 0
+}
+fn handle(id:Int,body:Transfer)->Receipt {
+    let status=db.transaction(body.amount,body.destination,transfer)
+    return Receipt(status:status,total:db.query("SELECT sum(balance) FROM accounts"),source:db.query_int("SELECT balance FROM accounts WHERE id=?1",1))
+}
+fn balance_view(id:Int)->Receipt=Receipt(status:0,total:db.query("SELECT sum(balance) FROM accounts"),source:db.query_int("SELECT balance FROM accounts WHERE id=?1",1))
+assert(db.open_store("ledger")==0)
+let migrated=db.migrate(1,"CREATE TABLE accounts(id INTEGER PRIMARY KEY,balance INTEGER NOT NULL CHECK(typeof(balance)='integer' AND balance>=0)); INSERT INTO accounts VALUES (1,100),(2,0); CREATE TABLE audit(id INTEGER PRIMARY KEY,amount INTEGER NOT NULL,label TEXT NOT NULL)")
+print(http.serve_routes(8099,100,"POST","/transfer",handle,"GET","/balance",balance_view))
+assert(text.live()==0)

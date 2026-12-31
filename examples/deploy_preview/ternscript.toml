@@ -1,0 +1,6 @@
+[project]
+name = "deploy-preview"
+version = "0.1.0"
+[permissions]
+network_listen = ["127.0.0.1:8148"]
+network_bearer = true

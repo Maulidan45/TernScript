@@ -1,0 +1,6 @@
+[project]
+name = "mongodb-example"
+version = "0.1.0"
+
+[permissions]
+database_mongodb = "ledger"

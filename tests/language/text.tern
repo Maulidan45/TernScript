@@ -1,0 +1,29 @@
+use std.text
+fn work(flag:Bool)->Int {
+    var greeting:Text=text.new("Halo")
+    borrow mut greeting as ref {
+        text.append(ref," 🌊")
+    }
+    assert(text.bytes(greeting)==9)
+    assert(text.chars(greeting)==6)
+    let clone=text.clone(greeting)
+    assert(text.equals(clone,"Halo 🌊"))
+    if flag {
+        let moved=move(greeting)
+        assert(text.equals(moved,"Halo 🌊"))
+        return text.chars(moved)
+    }
+    greeting=text.new("baru")
+    assert(text.equals(clone,"Halo 🌊"))
+    return text.bytes(greeting)
+}
+assert(text.live()==0)
+assert(work(true)==6)
+assert(text.live()==0)
+assert(work(false)==4)
+assert(text.live()==0)
+for i in 0..2000 {
+    let t=text.new("iterasi")
+    assert(text.live()==1)
+}
+assert(text.live()==0)

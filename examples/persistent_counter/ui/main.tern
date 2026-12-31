@@ -1,0 +1,54 @@
+use std.ui
+use std.api
+
+struct Change {
+    delta:Int
+}
+struct Counter {
+    id:Int
+    value:Int
+}
+
+fn complete(status:Int,body:Counter) {
+    ui.enabled("submit",true)
+    if status==0 {
+        ui.set_state("counter",body.value)
+        ui.set_text("status","Saved to TernDB")
+    } else {
+        if status==2 {
+            ui.set_text("status","Cancelled locally; check server before retry")
+        } else {
+            ui.set_text("status","Request failed; server result may be uncertain")
+        }
+    }
+}
+
+fn submit() {
+    let code=api.post("counter",42,Change(delta:ui.input_int("delta")),complete)
+    if code==0 {
+        ui.enabled("submit",false)
+        ui.set_text("status","Saving…")
+    } else {
+        ui.set_text("status","Busy or invalid request")
+    }
+}
+
+fn cancel() {
+    api.cancel()
+}
+
+fn mount() {
+    ui.create("root","h1","title","TernScript — Persistent Counter")
+    ui.create("root","p","subtitle","A TernUI frontend, typed native API, and durable TernDB")
+    ui.create("root","output","value","")
+    ui.state_int("counter",0)
+    ui.bind_int("value","counter")
+    ui.create("root","label","label","Change amount")
+    ui.input("root","delta",1)
+    ui.create("root","button","submit","Save change")
+    ui.create("root","button","cancel","Cancel request")
+    ui.create("root","p","status","Enter zero to load the saved value")
+    ui.on_click("submit",submit)
+    ui.on_click("cancel",cancel)
+}
+mount()

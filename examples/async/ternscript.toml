@@ -1,0 +1,5 @@
+[project]
+name="cooperative-timers"
+version="0.1.0"
+[permissions]
+task_schedule=true

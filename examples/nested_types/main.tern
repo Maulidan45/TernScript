@@ -1,0 +1,37 @@
+// Direct nested copyable types: no wrapper structs needed.
+fn choose(ok:Bool)->Result<Option<Array<Int,3>>,Int> {
+    if ok {return Ok(Some([10,20,30]))}
+    return Err(7)
+}
+fn show(answer:Result<Option<Array<Int,3>>,Int>)->Int {
+    match answer {
+        Ok(values)=>{
+            match values {
+                Some(row)=>return row[1]
+                None=>return 0
+            }
+        }
+        Err(code)=>return code
+    }
+}
+let matrix=[[1,2],[3,4]]
+var copied=matrix
+copied[0][1]=99
+print(matrix[0][1])
+print(copied[0][1])
+print(show(choose(true)))
+print(show(choose(false)))
+print(show(Ok(None())))
+let empty:Array<Array<Int,0>,2> = [[],[]]
+print(len(empty))
+print(len(empty[0]))
+let both:Option<Option<Int>> = Some(None())
+match both {
+    Some(inner)=>{
+        match inner {
+            Some(n)=>print(n)
+            None=>print("present but empty")
+        }
+    }
+    None=>print("absent")
+}

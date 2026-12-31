@@ -1,0 +1,738 @@
+{
+  "0": {
+    "command": "target/release/ternscript test tests/language",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 0.37,
+    "log": "000.log",
+    "utc": "2026-12-30T01:23:00.471202+00:00"
+  },
+  "1": {
+    "command": "target/release/ternscript build examples/ternui/counter.tern --target wasm --profile size -o examples/ternui/counter.wasm",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 0.064,
+    "log": "001.log",
+    "utc": "2026-12-30T01:23:00.535639+00:00"
+  },
+  "2": {
+    "command": "python3 tests/test_lsp.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 0.166,
+    "log": "002.log",
+    "utc": "2026-12-30T01:23:00.702227+00:00"
+  },
+  "3": {
+    "command": "node --check editors/vscode/extension.js",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 0.115,
+    "log": "003.log",
+    "utc": "2026-12-30T01:23:00.818143+00:00"
+  },
+  "4": {
+    "command": "python3 scripts/build_vsix.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 0.064,
+    "log": "004.log",
+    "utc": "2026-12-30T01:23:00.882855+00:00"
+  },
+  "5": {
+    "command": "python3 tests/test_wasm.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 6.247,
+    "log": "005.log",
+    "utc": "2026-12-30T01:23:07.129863+00:00"
+  },
+  "6": {
+    "command": "node tests/test_ui.mjs",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 0.117,
+    "log": "006.log",
+    "utc": "2026-12-30T01:23:07.247297+00:00"
+  },
+  "7": {
+    "command": "target/release/ternscript build examples/reactive/main.tern --target wasm --profile size -o examples/reactive/counter.wasm",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 0.064,
+    "log": "007.log",
+    "utc": "2026-12-30T01:23:07.312031+00:00"
+  },
+  "8": {
+    "command": "node tests/test_reactive.mjs",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 0.115,
+    "log": "008.log",
+    "utc": "2026-12-30T01:23:07.426930+00:00"
+  },
+  "9": {
+    "command": "python3 tests/test_async.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 1.929,
+    "log": "009.log",
+    "utc": "2026-12-30T01:23:09.356870+00:00"
+  },
+  "10": {
+    "command": "python3 tests/test_async_branches.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 2.829,
+    "log": "010.log",
+    "utc": "2026-12-30T01:23:12.186096+00:00"
+  },
+  "11": {
+    "command": "python3 tests/test_async_loops.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 2.746,
+    "log": "011.log",
+    "utc": "2026-12-30T01:23:14.933123+00:00"
+  },
+  "12": {
+    "command": "python3 tests/test_async_aggregate_frames.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 5.102,
+    "log": "012.log",
+    "utc": "2026-12-30T01:23:20.036277+00:00"
+  },
+  "13": {
+    "command": "python3 tests/test_async_timed_receive.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 2.635,
+    "log": "013.log",
+    "utc": "2026-12-30T01:23:22.672279+00:00"
+  },
+  "14": {
+    "command": "python3 tests/test_imported_records.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 1.629,
+    "log": "014.log",
+    "utc": "2026-12-30T01:23:24.302457+00:00"
+  },
+  "15": {
+    "command": "python3 tests/test_http.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 0.581,
+    "log": "015.log",
+    "utc": "2026-12-30T01:23:24.884745+00:00"
+  },
+  "16": {
+    "command": "python3 tests/test_db.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 1.076,
+    "log": "016.log",
+    "utc": "2026-12-30T01:23:25.961088+00:00"
+  },
+  "17": {
+    "command": "python3 tests/test_tls.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 7.546,
+    "log": "017.log",
+    "utc": "2026-12-30T01:23:33.507458+00:00"
+  },
+  "18": {
+    "command": "python3 tests/test_auth.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 0.722,
+    "log": "018.log",
+    "utc": "2026-12-30T01:23:34.230511+00:00"
+  },
+  "19": {
+    "command": "python3 tests/test_workers.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 22.586,
+    "log": "019.log",
+    "utc": "2026-12-30T01:23:56.817675+00:00"
+  },
+  "20": {
+    "command": "python3 tests/test_shutdown.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 14.244,
+    "log": "020.log",
+    "utc": "2026-12-30T01:24:11.062420+00:00"
+  },
+  "21": {
+    "command": "python3 tests/test_admission.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 8.61,
+    "log": "021.log",
+    "utc": "2026-12-30T01:24:19.673566+00:00"
+  },
+  "22": {
+    "command": "python3 tests/test_fs_read.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 1.475,
+    "log": "022.log",
+    "utc": "2026-12-30T01:24:21.149935+00:00"
+  },
+  "23": {
+    "command": "python3 tests/test_io.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 1.924,
+    "log": "023.log",
+    "utc": "2026-12-30T01:24:23.074727+00:00"
+  },
+  "24": {
+    "command": "python3 tests/test_json_lib.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 3.044,
+    "log": "024.log",
+    "utc": "2026-12-30T01:24:26.120165+00:00"
+  },
+  "25": {
+    "command": "python3 tests/test_wasm_json.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 6.38,
+    "log": "025.log",
+    "utc": "2026-12-30T01:24:32.500497+00:00"
+  },
+  "26": {
+    "command": "python3 tests/test_text_conversion.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 2.276,
+    "log": "026.log",
+    "utc": "2026-12-30T01:24:34.778019+00:00"
+  },
+  "27": {
+    "command": "node tests/test_wasm_text_conversion_host.mjs",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 0.115,
+    "log": "027.log",
+    "utc": "2026-12-30T01:24:34.893311+00:00"
+  },
+  "28": {
+    "command": "python3 tests/test_text_conversion_api.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 0.465,
+    "log": "028.log",
+    "utc": "2026-12-30T01:24:35.359397+00:00"
+  },
+  "29": {
+    "command": "python3 tests/test_todo.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 1.998,
+    "log": "029.log",
+    "utc": "2026-12-30T01:24:37.357878+00:00"
+  },
+  "30": {
+    "command": "python3 tests/test_dev_tools.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 11.341,
+    "log": "030.log",
+    "utc": "2026-12-30T01:24:48.699329+00:00"
+  },
+  "31": {
+    "command": "python3 tests/test_scaffold.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 1.433,
+    "log": "031.log",
+    "utc": "2026-12-30T01:24:50.133210+00:00"
+  },
+  "32": {
+    "command": "python3 tests/test_ssg.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 13.291,
+    "log": "032.log",
+    "utc": "2026-12-30T01:25:03.425310+00:00"
+  },
+  "33": {
+    "command": "python3 tests/test_ssr.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 1.076,
+    "log": "033.log",
+    "utc": "2026-12-30T01:25:04.502187+00:00"
+  },
+  "34": {
+    "command": "python3 tests/test_managed.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 3.154,
+    "log": "034.log",
+    "utc": "2026-12-30T01:25:07.657916+00:00"
+  },
+  "35": {
+    "command": "python3 benchmarks/http_parallel.py --clients 16 --per-client 16 --workers 4",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 0.367,
+    "log": "035.log",
+    "utc": "2026-12-30T01:25:08.025714+00:00"
+  },
+  "36": {
+    "command": "node tests/test_wasm_json_host.mjs",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 0.116,
+    "log": "036.log",
+    "utc": "2026-12-30T01:25:08.142063+00:00"
+  },
+  "37": {
+    "command": "python3 tests/test_transactions.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 3.335,
+    "log": "037.log",
+    "utc": "2026-12-30T01:25:11.477368+00:00"
+  },
+  "38": {
+    "command": "python3 tests/test_routes.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 6.737,
+    "log": "038.log",
+    "utc": "2026-12-30T01:25:18.214833+00:00"
+  },
+  "39": {
+    "command": "python3 tests/test_api_text.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 6.442,
+    "log": "039.log",
+    "utc": "2026-12-30T01:25:24.658117+00:00"
+  },
+  "40": {
+    "command": "node tests/test_api_text_host.mjs",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 0.215,
+    "log": "040.log",
+    "utc": "2026-12-30T01:25:24.874032+00:00"
+  },
+  "41": {
+    "command": "python3 tests/test_wasm_text.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 4.401,
+    "log": "041.log",
+    "utc": "2026-12-30T01:25:29.275882+00:00"
+  },
+  "42": {
+    "command": "node tests/test_wasm_text_host.mjs",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 0.115,
+    "log": "042.log",
+    "utc": "2026-12-30T01:25:29.391944+00:00"
+  },
+  "43": {
+    "command": "python3 tests/test_db_text.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 3.631,
+    "log": "043.log",
+    "utc": "2026-12-30T01:25:33.024103+00:00"
+  },
+  "44": {
+    "command": "python3 tests/test_text_http.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 0.667,
+    "log": "044.log",
+    "utc": "2026-12-30T01:25:33.692288+00:00"
+  },
+  "45": {
+    "command": "python3 tests/test_nested_wire.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 0.721,
+    "log": "045.log",
+    "utc": "2026-12-30T01:25:34.414446+00:00"
+  },
+  "46": {
+    "command": "python3 tests/test_nested.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 3.938,
+    "log": "046.log",
+    "utc": "2026-12-30T01:25:38.353588+00:00"
+  },
+  "47": {
+    "command": "target/release/ternscript contracts examples/nested_contract/main.tern > examples/nested_contract/ui/contracts.json\ntarget/release/ternscript build examples/nested_contract/ui/main.tern --target wasm --profile size -o examples/nested_contract/ui/app.wasm\ntarget/release/ternscript contracts examples/persistent_counter/main.tern > examples/persistent_counter/contracts.json\ncp examples/persistent_counter/contracts.json examples/persistent_counter/ui/contracts.json\ntarget/release/ternscript build examples/persistent_counter/ui/main.tern --target wasm --profile size -o examples/persistent_counter/ui/app.wasm\ntarget/release/ternscript context examples/persistent_counter/ui/main.tern --target wasm > examples/persistent_counter/ui/context.json",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 0.215,
+    "log": "047.log",
+    "utc": "2026-12-30T01:25:38.569263+00:00"
+  },
+  "48": {
+    "command": "python3 tests/test_fullstack_ui.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 6.093,
+    "log": "048.log",
+    "utc": "2026-12-30T01:25:44.663020+00:00"
+  },
+  "49": {
+    "command": "python3 tests/test_api_types.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 0.973,
+    "log": "049.log",
+    "utc": "2026-12-30T01:25:45.638014+00:00"
+  },
+  "50": {
+    "command": "python3 tests/test_store.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 5.916,
+    "log": "050.log",
+    "utc": "2026-12-30T01:25:51.556114+00:00"
+  },
+  "51": {
+    "command": "python3 tests/test_persistent_app.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 0.667,
+    "log": "051.log",
+    "utc": "2026-12-30T01:25:52.224504+00:00"
+  },
+  "52": {
+    "command": "python3 tests/test_contracts.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 6.248,
+    "log": "052.log",
+    "utc": "2026-12-30T01:25:58.473545+00:00"
+  },
+  "53": {
+    "command": "python3 tests/test_contract_client.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 0.265,
+    "log": "053.log",
+    "utc": "2026-12-30T01:25:58.739949+00:00"
+  },
+  "54": {
+    "command": "node tests/test_wasm_list_host.mjs",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 0.114,
+    "log": "054.log",
+    "utc": "2026-12-30T01:25:58.855080+00:00"
+  },
+  "55": {
+    "command": "python3 tests/test_wasm_list_ui.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 0.365,
+    "log": "055.log",
+    "utc": "2026-12-30T01:25:59.220429+00:00"
+  },
+  "56": {
+    "command": "python3 tests/test_list_option_api.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 0.568,
+    "log": "056.log",
+    "utc": "2026-12-30T01:25:59.789725+00:00"
+  },
+  "57": {
+    "command": "node tests/test_wasm_typed_list_host.mjs",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 0.116,
+    "log": "057.log",
+    "utc": "2026-12-30T01:25:59.909656+00:00"
+  },
+  "58": {
+    "command": "python3 tests/test_typed_list_api.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 0.565,
+    "log": "058.log",
+    "utc": "2026-12-30T01:26:00.475595+00:00"
+  },
+  "59": {
+    "command": "python3 tests/test_dev.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 8.633,
+    "log": "059.log",
+    "utc": "2026-12-30T01:26:09.109774+00:00"
+  },
+  "60": {
+    "command": "node tests/test_dev_media.mjs",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 0.115,
+    "log": "060.log",
+    "utc": "2026-12-30T01:26:09.226190+00:00"
+  },
+  "61": {
+    "command": "python3 tests/test_hybrid_dev.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 2.019,
+    "log": "061.log",
+    "utc": "2026-12-30T01:26:11.245635+00:00"
+  },
+  "62": {
+    "command": "python3 tests/test_context_tasks.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 2.879,
+    "log": "062.log",
+    "utc": "2026-12-30T01:26:14.125328+00:00"
+  },
+  "63": {
+    "command": "python3 tests/test_package_grants.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 2.424,
+    "log": "063.log",
+    "utc": "2026-12-30T01:26:16.550748+00:00"
+  },
+  "64": {
+    "command": "python3 tests/test_native_signed_package.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 0.817,
+    "log": "064.log",
+    "utc": "2026-12-30T01:26:17.370401+00:00"
+  },
+  "65": {
+    "command": "python3 tests/test_signed_package_install.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 0.97,
+    "log": "065.log",
+    "utc": "2026-12-30T01:26:18.341335+00:00"
+  },
+  "66": {
+    "command": "python3 tests/test_temp_cleanup.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 0.569,
+    "log": "066.log",
+    "utc": "2026-12-30T01:26:18.911421+00:00"
+  },
+  "67": {
+    "command": "python3 tests/test_components.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 3.172,
+    "log": "067.log",
+    "utc": "2026-12-30T01:26:22.084237+00:00"
+  },
+  "68": {
+    "command": "python3 tests/test_hydration.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 3.224,
+    "log": "068.log",
+    "utc": "2026-12-30T01:26:25.309285+00:00"
+  },
+  "69": {
+    "command": "python3 tests/test_scoped_users.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 5.633,
+    "log": "069.log",
+    "utc": "2026-12-30T01:26:30.943649+00:00"
+  },
+  "70": {
+    "command": "python3 tests/test_ui_classes.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 0.717,
+    "log": "070.log",
+    "utc": "2026-12-30T01:26:31.662457+00:00"
+  },
+  "71": {
+    "command": "python3 tests/test_windows_console_mock.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 0.165,
+    "log": "071.log",
+    "utc": "2026-12-30T01:26:31.828229+00:00"
+  },
+  "72": {
+    "command": "python3 tests/test_firestore_cloud.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 3.03,
+    "log": "072.log",
+    "utc": "2026-12-30T01:26:34.858567+00:00"
+  },
+  "73": {
+    "command": "python3 tests/test_firestore_cloud_tls.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 7.396,
+    "log": "073.log",
+    "utc": "2026-12-30T01:26:42.256114+00:00"
+  },
+  "74": {
+    "command": "python3 tests/test_firestore.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 13.257,
+    "log": "074.log",
+    "utc": "2026-12-30T01:26:55.516105+00:00"
+  },
+  "75": {
+    "command": "python3 tests/test_firestore_api.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 7.345,
+    "log": "075.log",
+    "utc": "2026-12-30T01:27:02.864197+00:00"
+  },
+  "76": {
+    "command": "python3 tests/test_redis.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 11.667,
+    "log": "076.log",
+    "utc": "2026-12-30T01:27:14.532084+00:00"
+  },
+  "77": {
+    "command": "python3 tests/test_postgres.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 8.641,
+    "log": "077.log",
+    "utc": "2026-12-30T01:27:23.177764+00:00"
+  },
+  "78": {
+    "command": "python3 tests/test_mariadb.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 14.28,
+    "log": "078.log",
+    "utc": "2026-12-30T01:27:37.459335+00:00"
+  },
+  "79": {
+    "command": "python3 tests/test_mongodb.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 15.732,
+    "log": "079.log",
+    "utc": "2026-12-30T01:27:53.193170+00:00"
+  },
+  "80": {
+    "command": "python3 tests/test_real_browser.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 4.143,
+    "log": "080.log",
+    "utc": "2026-12-30T01:27:57.342833+00:00"
+  },
+  "81": {
+    "command": "python3 tests/test_hybrid_browser.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 3.478,
+    "log": "081.log",
+    "utc": "2026-12-30T01:28:00.822118+00:00"
+  },
+  "82": {
+    "command": "python3 tests/test_todo_browser.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 4.484,
+    "log": "082.log",
+    "utc": "2026-12-30T01:28:05.306838+00:00"
+  },
+  "83": {
+    "command": "python3 tests/test_scaffold_browser.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 3.142,
+    "log": "083.log",
+    "utc": "2026-12-30T01:28:08.449291+00:00"
+  },
+  "84": {
+    "command": "python3 tests/test_ssg_browser.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 2.076,
+    "log": "084.log",
+    "utc": "2026-12-30T01:28:10.526347+00:00"
+  },
+  "85": {
+    "command": "python3 tests/test_ssr_browser.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 1.723,
+    "log": "085.log",
+    "utc": "2026-12-30T01:28:12.252985+00:00"
+  },
+  "86": {
+    "command": "python3 tests/test_tailwind_browser.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 2.997,
+    "log": "086.log",
+    "utc": "2026-12-30T01:28:15.252041+00:00"
+  },
+  "87": {
+    "command": "target/release/ternscript build examples/components/main.tern --target wasm -o examples/components/app.wasm && node tests/test_components_host.mjs examples/components/app.wasm",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 0.215,
+    "log": "087.log",
+    "utc": "2026-12-30T01:28:15.468301+00:00"
+  },
+  "88": {
+    "command": "node tests/test_ui_classes_host.mjs",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 0.114,
+    "log": "088.log",
+    "utc": "2026-12-30T01:28:15.584086+00:00"
+  },
+  "89": {
+    "command": "python3 browser/build_offline.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 13.856,
+    "log": "089.log",
+    "utc": "2026-12-30T01:28:29.441314+00:00"
+  },
+  "90": {
+    "command": "python3 tests/test_browser_playground.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 4.639,
+    "log": "090.log",
+    "utc": "2026-12-30T01:28:34.083346+00:00"
+  },
+  "91": {
+    "command": "env TERN_BROWSER_ENGINE=webkit LD_LIBRARY_PATH=\"$PWD/../.tern-browser/libroot/usr/lib/x86_64-linux-gnu\" python3 tests/test_browser_playground.py",
+    "status": "pass",
+    "exit": 0,
+    "elapsed_seconds": 5.47,
+    "log": "091.log",
+    "utc": "2026-12-30T01:28:39.554058+00:00"
+  }
+}

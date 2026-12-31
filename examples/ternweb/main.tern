@@ -1,0 +1,3 @@
+use std.http
+let result = http.serve(8088, "Hello from TernWeb!", 3)
+print(result)

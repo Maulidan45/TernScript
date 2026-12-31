@@ -1,0 +1,16 @@
+{
+  "scope": "mandatory Alpha.65 security dependency/toolchain change; reference Linux x86_64 default speed runtime, size-optimized application",
+  "toolchain": "1.89.0",
+  "dependencies": {
+    "libsqlite3-sys": "0.39.1",
+    "rusqlite": "0.41.0",
+    "rustls-pki-types": "1.16.0",
+    "serde_json": "1.0.157"
+  },
+  "artifact": "terndb-linux-x86_64",
+  "baseline_bytes": 2453168,
+  "prior_alpha55_bytes": 2380400,
+  "delta_bytes": 72768,
+  "delta_percent": 3.057,
+  "reason": "SQLite 3.54.1 and patched serde_json/Rustls PEM, Rust1.89; retain prior baseline as historical comparison. Driver link-isolation tests remain unchanged."
+}

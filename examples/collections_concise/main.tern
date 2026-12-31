@@ -1,0 +1,13 @@
+use std.collections
+var scores=collections.list(7,42,9)
+scores[0]=10
+print(len(scores))
+print(scores[1])
+match collections.try_get(scores,9) {
+    Some(value) => print(value)
+    None => print("No value")
+}
+match collections.try_pop(scores) {
+    Some(value) => print(value)
+    None => print("Empty")
+}

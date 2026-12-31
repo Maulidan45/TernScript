@@ -1,0 +1,8 @@
+[permissions]
+ui_dom=true
+[permissions.api_contracts.write]
+contract="contracts.json"
+endpoint=0
+[permissions.api_contracts.read]
+contract="contracts.json"
+endpoint=1

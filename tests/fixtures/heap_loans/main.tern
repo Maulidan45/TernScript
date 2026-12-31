@@ -1,0 +1,21 @@
+use std.text
+use std.collections
+fn size(r:Ref<Text>)->Int=text.chars(r)
+fn add(r:MutRef<Text>){
+ borrow mut r as child {text.append(child,"!")}
+ borrow r as child {assert(size(child)==5)}
+}
+fn grow(r:MutRef<List<Int>>){
+ borrow mut r as child {collections.push(child,22)}
+}
+fn show(){
+ var t=text.new("Halo")
+ borrow mut t as r {add(r)}
+ text.print(t)
+ var v=collections.list(20)
+ borrow mut v as r {grow(r)}
+ print(v[0]+v[1])
+}
+show()
+assert(text.live()==0)
+assert(collections.live()==0)

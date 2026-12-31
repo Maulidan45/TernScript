@@ -1,0 +1,13 @@
+use std.db
+use std.http
+use std.text
+
+fn save(id:Int, body:Text)->Text {
+    assert(text.live()==1)
+    assert(db.bind_int_text("INSERT INTO notes(id,body) VALUES (?1,?2) ON CONFLICT(id) DO UPDATE SET body=excluded.body",id,body)==1)
+    return db.query_text_int("SELECT body FROM notes WHERE id=?1",id)
+}
+assert(db.open_store("notes")==0)
+let migrated=db.migrate(1,"CREATE TABLE notes(id INTEGER PRIMARY KEY, body TEXT NOT NULL CHECK(typeof(body)='text'))")
+print(http.serve_json_text_post(8097,"/notes",save,100))
+assert(text.live()==0)

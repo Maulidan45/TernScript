@@ -1,0 +1,14 @@
+use std.text
+fn describe() {
+    var msg:Text=text.new("TernScript")
+    borrow mut msg as edit {
+        text.append(edit," — Halo, dunia 🌊")
+    }
+    let snapshot=text.clone(msg)
+    let final=move(msg)
+    text.print(final)
+    print(text.bytes(snapshot))
+    print(text.chars(snapshot))
+}
+describe()
+assert(text.live()==0)

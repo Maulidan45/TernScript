@@ -1,0 +1,13 @@
+use std.db
+
+db.firestore_open("demo-ternscript")
+let created = db.firestore_insert_int("scores", "casdemo", 10)
+print(created)
+print(db.firestore_update_int("scores", "casdemo", 10, 20))
+print(db.firestore_get_int("scores", "casdemo"))
+print(db.firestore_delete_int("scores", "casdemo", 20))
+
+print(db.firestore_insert_bool("scores", "flagdemo", true))
+print(db.firestore_get_bool("scores", "flagdemo"))
+print(db.firestore_update_bool("scores", "flagdemo", true, false))
+print(db.firestore_delete_bool("scores", "flagdemo", false))

@@ -1,0 +1,689 @@
+{
+  "scope": "Identical compiler/source and actual loopback workloads, repeated alternating runs; no production-scale claim",
+  "compiler": {
+    "version": "ternscript 0.1.0-alpha.56",
+    "sha256": "ecf76b09e340afb052fdc5499d8a2f04478f78d34a1b70c9dd9b78a4512cc8f7",
+    "bytes": 2509296
+  },
+  "archives": {
+    "libtern_http.a": {
+      "release": {
+        "bytes": 14687656,
+        "sha256": "76a2d451b747f161cc6736c989f39d8be6f8f5f544a60424ae7071858cb0c944"
+      },
+      "compact": {
+        "bytes": 11600496,
+        "sha256": "7901c4dac14d9028deb22f6cc2d02989d3f4e8a9eb2df4d17906d4d60ab0dc46"
+      }
+    },
+    "libtern_db.a": {
+      "release": {
+        "bytes": 10524824,
+        "sha256": "3230934398eb0129525030ca07c2b6e5ac9a16802e42c7b6757c74fe8f611e7a"
+      },
+      "compact": {
+        "bytes": 9363824,
+        "sha256": "c5415310c6cf17e6dec811179d4a3619ad3e20acb0798e50ddbc3376ba8dc20a"
+      }
+    },
+    "libtern_full.a": {
+      "release": {
+        "bytes": 18691070,
+        "sha256": "1bf84c00907383c253802d9a63701e46a0c4f667ff213cae22f69cc6849c8615"
+      },
+      "compact": {
+        "bytes": 14558774,
+        "sha256": "d3c1b3c7f44f2bacfc5af95e983a011d7ad6cc10a616c087736b6a3710f82ba8"
+      }
+    },
+    "libtern_task.a": {
+      "release": {
+        "bytes": 6613884,
+        "sha256": "13923c5170a0f6ef78f7bc7ff93f1dfa97a3b35e9982d9137794c23f2ab6b313"
+      },
+      "compact": {
+        "bytes": 6466458,
+        "sha256": "911ec249cfb7b0e776fb20aac9df728b0b8755212c29ef6d3df05e9d6d04c6ef"
+      }
+    },
+    "libtern_text.a": {
+      "release": {
+        "bytes": 6946008,
+        "sha256": "ac0a37c3cbc85ef72178f290f0e49a039a83b9ad3284848773eec447094c7534"
+      },
+      "compact": {
+        "bytes": 6795736,
+        "sha256": "fdd5082276a1cd5b8f2446a0cb23d34833619d534f5b3ed518fbc48ef748ac1e"
+      }
+    },
+    "libtern_redis.a": {
+      "release": {
+        "bytes": 14047586,
+        "sha256": "86af46bb2ee5ab92838af8dfc790d5045fea0bc431a4e980359f66af08d5c673"
+      },
+      "compact": {
+        "bytes": 11056050,
+        "sha256": "4c9abb7fb30412351152394591a5d8efa48adcc688237f6b0d35195f26ddce0f"
+      }
+    },
+    "libtern_mariadb.a": {
+      "release": {
+        "bytes": 12786328,
+        "sha256": "3c1206147e2c14bcd4faeea68823cb24f8f5e4886629303de06be90073f17a45"
+      },
+      "compact": {
+        "bytes": 10004112,
+        "sha256": "f7be93de1f55ef1212ca9fd707e5f67ce6d9cd677caf6569673b1a4a3120b6ac"
+      }
+    },
+    "libtern_mongodb.a": {
+      "release": {
+        "bytes": 7106384,
+        "sha256": "84cf9a4a9e08fa7c9928e565be3e88c60db129419ac804739a720a91a79624c1"
+      },
+      "compact": {
+        "bytes": 6941736,
+        "sha256": "a708eb6cb3ca0dec2920ca3a68465ca1a37901589b9c0a98544007d4645f8a05"
+      }
+    },
+    "libtern_firestore.a": {
+      "release": {
+        "bytes": 7097720,
+        "sha256": "901aafe49f19525178facddea15f9f85a85ff037b744188b3dad21453ad01705"
+      },
+      "compact": {
+        "bytes": 6927888,
+        "sha256": "5e6c92a8af3b8176903b049daaef7331f9893bab151600820e7e9b3a1cacf37f"
+      }
+    },
+    "libtern_firestore_web.a": {
+      "release": {
+        "bytes": 14871460,
+        "sha256": "662e8ab9d185bb28ea736622249267050c69c95ba05d8f1a2e7757e14c698569"
+      },
+      "compact": {
+        "bytes": 11780492,
+        "sha256": "368f1993df3c2bc3f177cb019d3c04abd00f3886b2f9eeacddbdf70fc30d6a40"
+      }
+    }
+  },
+  "applications": {
+    "hello": {
+      "source_sha256": "07219cd9561b41ce1f39209958076c471b17855679c968b42767b0122423c782",
+      "release": {
+        "bytes": 14376,
+        "build_seconds": 0.2371
+      },
+      "compact": {
+        "bytes": 14376,
+        "build_seconds": 0.204
+      }
+    },
+    "context-task": {
+      "source_sha256": "a210f5e1ae2b0cf6fc85c27af3fc7efe2c725fe4976df3699c35039193ed6598",
+      "release": {
+        "bytes": 334216,
+        "build_seconds": 0.1912
+      },
+      "compact": {
+        "bytes": 321928,
+        "build_seconds": 0.2115
+      }
+    },
+    "text": {
+      "source_sha256": "f34685caa67b349fc502678a940a5b330546485b99316560543208edf46b43ca",
+      "release": {
+        "bytes": 338312,
+        "build_seconds": 0.2167
+      },
+      "compact": {
+        "bytes": 326024,
+        "build_seconds": 0.2409
+      }
+    },
+    "sqlite": {
+      "source_sha256": "745889ff3f886a26e20fe9d3ef932a2e91a6476dc24951c724d51bcd615da13b",
+      "release": {
+        "bytes": 2380400,
+        "build_seconds": 0.4073
+      },
+      "compact": {
+        "bytes": 1422832,
+        "build_seconds": 0.2664
+      }
+    },
+    "typed-http": {
+      "source_sha256": "582f2f390d98d4e23af475b35ec825aa2f0f761058e64a28311b40d9dbf465c5",
+      "release": {
+        "bytes": 1878536,
+        "build_seconds": 0.2718
+      },
+      "compact": {
+        "bytes": 1468936,
+        "build_seconds": 0.2482
+      }
+    },
+    "todo": {
+      "source_sha256": "78c93d83d8f42242bb349308515ba6604a06b1810c76a707f46564985e1817d4",
+      "release": {
+        "bytes": 3957424,
+        "build_seconds": 0.4752
+      },
+      "compact": {
+        "bytes": 2594352,
+        "build_seconds": 0.454
+      }
+    },
+    "hybrid": {
+      "source_sha256": "39390a0e812b77aca05523f4926a0e7595c9e8b0468725585f2d00633da95861",
+      "release": {
+        "bytes": 3953328,
+        "build_seconds": 0.4436
+      },
+      "compact": {
+        "bytes": 2594352,
+        "build_seconds": 0.5892
+      }
+    },
+    "hydration": {
+      "source_sha256": "649d7925ba742595185c5c1ead527f4593de0e0c53e8d4c954641e7ad7a53bba",
+      "release": {
+        "bytes": 1899016,
+        "build_seconds": 0.2614
+      },
+      "compact": {
+        "bytes": 1489416,
+        "build_seconds": 0.31
+      }
+    },
+    "scoped-users": {
+      "source_sha256": "ca92368a48392fb92244bccb361ff9eca493bcd0be9c4d88947b3d07c4a8a524",
+      "release": {
+        "bytes": 3949232,
+        "build_seconds": 0.3745
+      },
+      "compact": {
+        "bytes": 2594352,
+        "build_seconds": 0.3664
+      }
+    },
+    "firestore-api": {
+      "source_sha256": "76d28555adbf03ba731356b05e2e2449b52c64d5b530233c6228c1551647a054",
+      "release": {
+        "bytes": 1919496,
+        "build_seconds": 0.2747
+      },
+      "compact": {
+        "bytes": 1505800,
+        "build_seconds": 0.3668
+      }
+    },
+    "postgres": {
+      "source_sha256": "320ae161d0c3889672544f261846be607d89e7d274db4bf0b1ce45a4ea3bf21c",
+      "release": {
+        "bytes": 367072,
+        "build_seconds": 0.1345
+      },
+      "compact": {
+        "bytes": 354784,
+        "build_seconds": 0.1641
+      }
+    },
+    "redis": {
+      "source_sha256": "542a1ecefde889677cefbf201eb281d51417f1a036d86fbbb43e8e061afcea66",
+      "release": {
+        "bytes": 1731056,
+        "build_seconds": 0.2438
+      },
+      "compact": {
+        "bytes": 1382896,
+        "build_seconds": 0.2322
+      }
+    },
+    "mariadb": {
+      "source_sha256": "d112bdb4fd50a5ec75f7c7406abf7983ddd74565b8043bcde07442c001b8b06e",
+      "release": {
+        "bytes": 1194480,
+        "build_seconds": 0.1942
+      },
+      "compact": {
+        "bytes": 985584,
+        "build_seconds": 0.2036
+      }
+    },
+    "mongodb": {
+      "source_sha256": "3e2cd21280317dd2443674ffb8d33ad7c725b7ad594fea76a5d45c0aabf4e2eb",
+      "release": {
+        "bytes": 408040,
+        "build_seconds": 0.2619
+      },
+      "compact": {
+        "bytes": 383464,
+        "build_seconds": 0.248
+      }
+    },
+    "firestore": {
+      "source_sha256": "9b334853b2a7aea8a34ac514f59b81b518c60d97061bdf002bea0a1ba4648009",
+      "release": {
+        "bytes": 473584,
+        "build_seconds": 0.2994
+      },
+      "compact": {
+        "bytes": 436720,
+        "build_seconds": 0.2444
+      }
+    }
+  },
+  "http": [
+    {
+      "transport_workers": 4,
+      "clients": 16,
+      "requests": 1024,
+      "ok": 1024,
+      "errors": 0,
+      "drained_exact_cap": true,
+      "elapsed_s": 1.1697,
+      "successful_requests_per_sec": 875.47,
+      "p50_ms": 12.428,
+      "p95_ms": 40.984,
+      "p99_ms": 93.89,
+      "executable_bytes": 1878536,
+      "variant": "release",
+      "round": 0
+    },
+    {
+      "transport_workers": 4,
+      "clients": 32,
+      "requests": 2048,
+      "ok": 2048,
+      "errors": 0,
+      "drained_exact_cap": true,
+      "elapsed_s": 1.6899,
+      "successful_requests_per_sec": 1211.9,
+      "p50_ms": 20.092,
+      "p95_ms": 52.241,
+      "p99_ms": 76.27,
+      "executable_bytes": 1878536,
+      "variant": "release",
+      "round": 0
+    },
+    {
+      "transport_workers": 4,
+      "clients": 16,
+      "requests": 1024,
+      "ok": 1024,
+      "errors": 0,
+      "drained_exact_cap": true,
+      "elapsed_s": 0.9383,
+      "successful_requests_per_sec": 1091.35,
+      "p50_ms": 10.595,
+      "p95_ms": 29.048,
+      "p99_ms": 80.826,
+      "executable_bytes": 1468936,
+      "variant": "compact",
+      "round": 0
+    },
+    {
+      "transport_workers": 4,
+      "clients": 32,
+      "requests": 2048,
+      "ok": 2048,
+      "errors": 0,
+      "drained_exact_cap": true,
+      "elapsed_s": 2.7224,
+      "successful_requests_per_sec": 752.27,
+      "p50_ms": 29.153,
+      "p95_ms": 94.126,
+      "p99_ms": 155.395,
+      "executable_bytes": 1468936,
+      "variant": "compact",
+      "round": 0
+    },
+    {
+      "transport_workers": 4,
+      "clients": 16,
+      "requests": 1024,
+      "ok": 1024,
+      "errors": 0,
+      "drained_exact_cap": true,
+      "elapsed_s": 3.5327,
+      "successful_requests_per_sec": 289.86,
+      "p50_ms": 39.782,
+      "p95_ms": 137.478,
+      "p99_ms": 249.831,
+      "executable_bytes": 1468936,
+      "variant": "compact",
+      "round": 1
+    },
+    {
+      "transport_workers": 4,
+      "clients": 32,
+      "requests": 2048,
+      "ok": 2048,
+      "errors": 0,
+      "drained_exact_cap": true,
+      "elapsed_s": 6.0346,
+      "successful_requests_per_sec": 339.38,
+      "p50_ms": 62.083,
+      "p95_ms": 248.447,
+      "p99_ms": 365.371,
+      "executable_bytes": 1468936,
+      "variant": "compact",
+      "round": 1
+    },
+    {
+      "transport_workers": 4,
+      "clients": 16,
+      "requests": 1024,
+      "ok": 1024,
+      "errors": 0,
+      "drained_exact_cap": true,
+      "elapsed_s": 2.3922,
+      "successful_requests_per_sec": 428.06,
+      "p50_ms": 24.492,
+      "p95_ms": 92.857,
+      "p99_ms": 137.919,
+      "executable_bytes": 1878536,
+      "variant": "release",
+      "round": 1
+    },
+    {
+      "transport_workers": 4,
+      "clients": 32,
+      "requests": 2048,
+      "ok": 2048,
+      "errors": 0,
+      "drained_exact_cap": true,
+      "elapsed_s": 6.0777,
+      "successful_requests_per_sec": 336.97,
+      "p50_ms": 54.387,
+      "p95_ms": 281.367,
+      "p99_ms": 545.684,
+      "executable_bytes": 1878536,
+      "variant": "release",
+      "round": 1
+    },
+    {
+      "transport_workers": 4,
+      "clients": 16,
+      "requests": 1024,
+      "ok": 1024,
+      "errors": 0,
+      "drained_exact_cap": true,
+      "elapsed_s": 3.4048,
+      "successful_requests_per_sec": 300.75,
+      "p50_ms": 37.508,
+      "p95_ms": 120.432,
+      "p99_ms": 259.981,
+      "executable_bytes": 1878536,
+      "variant": "release",
+      "round": 2
+    },
+    {
+      "transport_workers": 4,
+      "clients": 32,
+      "requests": 2048,
+      "ok": 2048,
+      "errors": 0,
+      "drained_exact_cap": true,
+      "elapsed_s": 5.9896,
+      "successful_requests_per_sec": 341.92,
+      "p50_ms": 51.699,
+      "p95_ms": 222.595,
+      "p99_ms": 614.878,
+      "executable_bytes": 1878536,
+      "variant": "release",
+      "round": 2
+    },
+    {
+      "transport_workers": 4,
+      "clients": 16,
+      "requests": 1024,
+      "ok": 1024,
+      "errors": 0,
+      "drained_exact_cap": true,
+      "elapsed_s": 1.4158,
+      "successful_requests_per_sec": 723.26,
+      "p50_ms": 15.268,
+      "p95_ms": 51.949,
+      "p99_ms": 90.99,
+      "executable_bytes": 1468936,
+      "variant": "compact",
+      "round": 2
+    },
+    {
+      "transport_workers": 4,
+      "clients": 32,
+      "requests": 2048,
+      "ok": 2048,
+      "errors": 0,
+      "drained_exact_cap": true,
+      "elapsed_s": 2.7624,
+      "successful_requests_per_sec": 741.37,
+      "p50_ms": 26.937,
+      "p95_ms": 108.769,
+      "p99_ms": 249.07,
+      "executable_bytes": 1468936,
+      "variant": "compact",
+      "round": 2
+    }
+  ],
+  "scoped_tls_sqlite": [
+    {
+      "variant": "release",
+      "round": 0,
+      "clients": 16,
+      "requests": 128,
+      "writes": 64,
+      "errors": 0,
+      "elapsed_s": 8.6422,
+      "requests_per_sec": 14.811,
+      "p50_ms": 244.804,
+      "p95_ms": 4634.5812,
+      "p99_ms": 4813.423,
+      "peak_server_rss_bytes": 8949760,
+      "storage_bytes": 20520,
+      "executable_bytes": 3949232,
+      "durability_verified": true,
+      "denial_verified": true
+    },
+    {
+      "variant": "compact",
+      "round": 0,
+      "clients": 16,
+      "requests": 128,
+      "writes": 64,
+      "errors": 0,
+      "elapsed_s": 4.3606,
+      "requests_per_sec": 29.354,
+      "p50_ms": 333.2991,
+      "p95_ms": 1913.8015,
+      "p99_ms": 2005.9391,
+      "peak_server_rss_bytes": 7585792,
+      "storage_bytes": 20520,
+      "executable_bytes": 2594352,
+      "durability_verified": true,
+      "denial_verified": true
+    },
+    {
+      "variant": "compact",
+      "round": 1,
+      "clients": 16,
+      "requests": 128,
+      "writes": 64,
+      "errors": 0,
+      "elapsed_s": 3.4507,
+      "requests_per_sec": 37.094,
+      "p50_ms": 306.455,
+      "p95_ms": 927.7703,
+      "p99_ms": 942.6727,
+      "peak_server_rss_bytes": 7589888,
+      "storage_bytes": 20520,
+      "executable_bytes": 2594352,
+      "durability_verified": true,
+      "denial_verified": true
+    },
+    {
+      "variant": "release",
+      "round": 1,
+      "clients": 16,
+      "requests": 128,
+      "writes": 64,
+      "errors": 0,
+      "elapsed_s": 2.9783,
+      "requests_per_sec": 42.978,
+      "p50_ms": 313.537,
+      "p95_ms": 622.6931,
+      "p99_ms": 651.1591,
+      "peak_server_rss_bytes": 8826880,
+      "storage_bytes": 20520,
+      "executable_bytes": 3949232,
+      "durability_verified": true,
+      "denial_verified": true
+    },
+    {
+      "variant": "release",
+      "round": 2,
+      "clients": 16,
+      "requests": 128,
+      "writes": 64,
+      "errors": 0,
+      "elapsed_s": 2.2169,
+      "requests_per_sec": 57.737,
+      "p50_ms": 236.7216,
+      "p95_ms": 346.8073,
+      "p99_ms": 351.5311,
+      "peak_server_rss_bytes": 8957952,
+      "storage_bytes": 20520,
+      "executable_bytes": 3949232,
+      "durability_verified": true,
+      "denial_verified": true
+    },
+    {
+      "variant": "compact",
+      "round": 2,
+      "clients": 16,
+      "requests": 128,
+      "writes": 64,
+      "errors": 0,
+      "elapsed_s": 2.4882,
+      "requests_per_sec": 51.443,
+      "p50_ms": 282.5631,
+      "p95_ms": 440.919,
+      "p99_ms": 483.0034,
+      "peak_server_rss_bytes": 7585792,
+      "storage_bytes": 20520,
+      "executable_bytes": 2594352,
+      "durability_verified": true,
+      "denial_verified": true
+    }
+  ],
+  "scale": {
+    "release": {
+      "reference": [
+        {
+          "routes_and_panels": 1,
+          "native_source_bytes": 104,
+          "native_binary_bytes": 1874440,
+          "live_routes_verified": 1,
+          "ui_source_bytes": 234,
+          "ui_wasm_bytes": 499
+        },
+        {
+          "routes_and_panels": 4,
+          "native_source_bytes": 269,
+          "native_binary_bytes": 1878536,
+          "live_routes_verified": 4,
+          "ui_source_bytes": 903,
+          "ui_wasm_bytes": 1004
+        },
+        {
+          "routes_and_panels": 16,
+          "native_source_bytes": 953,
+          "native_binary_bytes": 1878536,
+          "live_routes_verified": 16,
+          "ui_source_bytes": 3639,
+          "ui_wasm_bytes": 2992
+        }
+      ],
+      "limits": "Synthetic scalar typed routes tested through loopback HTTP; compiled UI panel sizes only (no new browser interaction test for panels). No database/data/layout/media or production-scale claim."
+    },
+    "compact": {
+      "reference": [
+        {
+          "routes_and_panels": 1,
+          "native_source_bytes": 104,
+          "native_binary_bytes": 1468936,
+          "live_routes_verified": 1,
+          "ui_source_bytes": 234,
+          "ui_wasm_bytes": 499
+        },
+        {
+          "routes_and_panels": 4,
+          "native_source_bytes": 269,
+          "native_binary_bytes": 1468936,
+          "live_routes_verified": 4,
+          "ui_source_bytes": 903,
+          "ui_wasm_bytes": 1004
+        },
+        {
+          "routes_and_panels": 16,
+          "native_source_bytes": 953,
+          "native_binary_bytes": 1468936,
+          "live_routes_verified": 16,
+          "ui_source_bytes": 3639,
+          "ui_wasm_bytes": 2992
+        }
+      ],
+      "limits": "Synthetic scalar typed routes tested through loopback HTTP; compiled UI panel sizes only (no new browser interaction test for panels). No database/data/layout/media or production-scale claim."
+    }
+  },
+  "summary": {
+    "http16": {
+      "release": {
+        "median_requests_per_sec": 428.06,
+        "median_p95_ms": 92.857,
+        "total_requests": 3072,
+        "errors": 0
+      },
+      "compact": {
+        "median_requests_per_sec": 723.26,
+        "median_p95_ms": 51.949,
+        "total_requests": 3072,
+        "errors": 0
+      }
+    },
+    "http32": {
+      "release": {
+        "median_requests_per_sec": 341.92,
+        "median_p95_ms": 222.595,
+        "total_requests": 6144,
+        "errors": 0
+      },
+      "compact": {
+        "median_requests_per_sec": 741.37,
+        "median_p95_ms": 108.769,
+        "total_requests": 6144,
+        "errors": 0
+      }
+    },
+    "tls_sqlite": {
+      "release": {
+        "median_requests_per_sec": 42.978,
+        "median_p95_ms": 622.6931,
+        "total_requests": 384,
+        "errors": 0,
+        "median_peak_rss_bytes": 8949760
+      },
+      "compact": {
+        "median_requests_per_sec": 37.094,
+        "median_p95_ms": 927.7703,
+        "total_requests": 384,
+        "errors": 0,
+        "median_peak_rss_bytes": 7585792
+      }
+    }
+  },
+  "status": "pass",
+  "harness_note": "All app size, HTTP and scoped TLS/SQLite rounds completed. Scale subtest initially lacked TERN_WASM_LD in shell; reran identical scale tests for both variants with pinned wasm-ld; no code, limits or assertions changed."
+}

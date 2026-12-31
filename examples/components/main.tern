@@ -1,0 +1,28 @@
+use std.ui
+use counter
+
+fn mount_left() {
+    counter.mount("root","left_card","left_label","left_value","left_add","left_count","Counter kiri",0)
+}
+fn mount_right() {
+    counter.mount("root","right_card","right_label","right_value","right_add","right_count","Counter kanan",1)
+}
+fn remove_left() {
+    ui.remove("left_card")
+}
+fn show_context(value:Int) {
+    ui.set_int("context",value)
+}
+ui.state_int("left_count",0)
+ui.state_int("right_count",10)
+mount_left()
+mount_right()
+ui.create("root","button","remove_left","Lepas counter kiri")
+ui.on_click("remove_left",remove_left)
+ui.create("root","button","mount_left","Pasang ulang counter kiri")
+ui.on_click("mount_left",mount_left)
+ui.create("root","p","context","0")
+ui.create("root","button","min","Int minimum")
+ui.create("root","button","max","Int maksimum")
+ui.on_click_int("min",-9223372036854775807-1,show_context)
+ui.on_click_int("max",9223372036854775807,show_context)

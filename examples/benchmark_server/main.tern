@@ -1,0 +1,10 @@
+use std.http
+
+struct Reply {
+    id:Int
+    checksum:Int
+}
+
+fn reply(id:Int)->Reply=Reply(id:id,checksum:id%97)
+
+print(http.serve_routes(8112,4096,"GET","/bench",reply))

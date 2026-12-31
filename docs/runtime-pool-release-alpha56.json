@@ -1,0 +1,101 @@
+{
+  "scope": "all selected runtime objects exact; same compiler, sources, profiles and byte-identical native linked executables; Linux GNU ar/ld, not other OS",
+  "original_runtime_bytes": 113372920,
+  "deduplicated_runtime_bytes": 62412274,
+  "original_object_references": 2252,
+  "unique_object_files": 250,
+  "applications": [
+    {
+      "name": "hello",
+      "bytes": 14376,
+      "sha256": "1c68038691465f67263d0d8d7a0d9d274bad69002cb45aebac62913d69ff7861",
+      "identical": true
+    },
+    {
+      "name": "async",
+      "bytes": 334216,
+      "sha256": "5a932db01e2c133941fef4593428ffd61cc76c9b22c616c2f3aecab18d76a543",
+      "identical": true
+    },
+    {
+      "name": "text",
+      "bytes": 338312,
+      "sha256": "57b9766ad1a42aa5e362a9a5f340651c0ef478bb52944153158eaf4e923ee627",
+      "identical": true
+    },
+    {
+      "name": "sqlite",
+      "bytes": 2380400,
+      "sha256": "4d49f08a83f2eeb4826f6577b0da7b451d92d47222095c572bedae255cf3cde3",
+      "identical": true
+    },
+    {
+      "name": "typed-http",
+      "bytes": 1878536,
+      "sha256": "bdacaa2be8ab186f15c05d705d02fd837cfcc06ceb7f5dad411a71190c95a47b",
+      "identical": true
+    },
+    {
+      "name": "todo",
+      "bytes": 3957424,
+      "sha256": "c4976d09891fd984bfa76e4ae3e7d0ab40b66b129ffebb1e6c21c1d2ff92d3a2",
+      "identical": true
+    },
+    {
+      "name": "hybrid",
+      "bytes": 3953328,
+      "sha256": "4573b18e1b6f4dd035fd82108be9a4bd2062183ebe36da52520ad7c759978780",
+      "identical": true
+    },
+    {
+      "name": "hydration",
+      "bytes": 1899016,
+      "sha256": "a5b82fa3569339be651fbf4c87f08b3c8d62062458853663c105607cc970391d",
+      "identical": true
+    },
+    {
+      "name": "scoped-users",
+      "bytes": 3949232,
+      "sha256": "a95a3c21fc8e9e2036d702b80474e4d6f485f8a75d2d2f49d914790b496b9b40",
+      "identical": true
+    },
+    {
+      "name": "firestore-api",
+      "bytes": 1919496,
+      "sha256": "83b930a0bf76f332bfcb135b16808135b6ad4e69d5c61d799e9550140f6459e7",
+      "identical": true
+    },
+    {
+      "name": "postgres",
+      "bytes": 367072,
+      "sha256": "b44b94c9197f3c1eb9222c71fd818bb5e9f99ce6327f22526f67d55936fe3264",
+      "identical": true
+    },
+    {
+      "name": "redis",
+      "bytes": 1731056,
+      "sha256": "f91b6e1b3939008c75cace6c62ae200eaf9c48da8fffc064ff0f06df1439fa8c",
+      "identical": true
+    },
+    {
+      "name": "mariadb",
+      "bytes": 1194480,
+      "sha256": "d4ccc221e6999b06c2bec6085ccdcedffd92f47222176f2ea51d7d43a0f1ec24",
+      "identical": true
+    },
+    {
+      "name": "mongodb",
+      "bytes": 408040,
+      "sha256": "27d5131957335a5317ead97217721f56da6287cc65878c89d56e1026ce0ad04b",
+      "identical": true
+    },
+    {
+      "name": "firestore",
+      "bytes": 473584,
+      "sha256": "497f18067b611291c21dfede33949dbe431a6281db78b0333eaf55335d6c49d3",
+      "identical": true
+    }
+  ],
+  "all_linked_bytes_identical": true,
+  "relocation_verified": true
+}

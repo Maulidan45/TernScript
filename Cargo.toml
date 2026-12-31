@@ -1,0 +1,12 @@
+[workspace]
+members = ["browser", "compiler", "tools/cli", "runtime/http", "runtime/db", "runtime/full", "runtime/task", "runtime/text", "runtime/json", "runtime/redis", "runtime/mariadb", "runtime/mongodb", "runtime/firestore", "runtime/firestore-web", "runtime/win_core", "runtime/win_private", "runtime/pem"]
+resolver = "2"
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+
+# Separate compact runtime variants; existing release remains speed-oriented.
+[profile.compact]
+inherits = "release"
+opt-level = "s"

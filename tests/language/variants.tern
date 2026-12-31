@@ -1,0 +1,5 @@
+let x:Result<Int,String> = Ok(42)
+match x {
+    Ok(n)=>assert(n==42)
+    Err(_)=>assert(false)
+}

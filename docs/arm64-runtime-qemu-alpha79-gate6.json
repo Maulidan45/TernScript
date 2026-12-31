@@ -1,0 +1,145 @@
+{
+  "scope": "Actual ARM64 Linux runtime under QEMU only (not native hardware)",
+  "cases": [
+    {
+      "source": "examples/text/main.tern",
+      "bytes": 332384,
+      "sha256": "f5dc531fa0b21bcad60d526fde04873f2c9b4218dc6b91603b6db376e8ce54ca",
+      "exact_stdout": true,
+      "denial_checked": false
+    },
+    {
+      "source": "examples/collections_dynamic/main.tern",
+      "bytes": 332384,
+      "sha256": "edfda95d22adfda761665c38c7a0b5facb4e673c76825cb12905fc95adcc5d35",
+      "exact_stdout": true,
+      "denial_checked": false
+    },
+    {
+      "source": "examples/collections_typed/main.tern",
+      "bytes": 332384,
+      "sha256": "1b445c3c582632d2e3d4518a8d5d937a9d062e04fb51516c6386a4ac57cce341",
+      "exact_stdout": true,
+      "denial_checked": false
+    },
+    {
+      "source": "examples/windows_memory_json/main.tern",
+      "bytes": 332384,
+      "sha256": "f7673396d6aa76f670e62f1fbf7ccbf31e78d221cb2532e6849d42af5b923d9c",
+      "exact_stdout": true,
+      "denial_checked": false
+    },
+    {
+      "source": "examples/cli/main.tern",
+      "bytes": 332384,
+      "sha256": "391174f34bef438d22a95ea6df4e597eaed3d77fef4f4f341836edc9a84ce1b6",
+      "exact_stdout": true,
+      "denial_checked": true
+    },
+    {
+      "source": "examples/cli/stdin/main.tern",
+      "bytes": 332384,
+      "sha256": "6173fa14243d143dfaa90056c13749774200dec7fc38c8455c1ab98ded9d7a59",
+      "exact_stdout": true,
+      "denial_checked": true
+    },
+    {
+      "source": "examples/context_tasks/main.tern",
+      "bytes": 332384,
+      "sha256": "caca04bdc6635788c5dbfd3fbbc888c556cb390a3307efe322e7f3a3d28df81d",
+      "exact_stdout": true,
+      "denial_checked": false
+    },
+    {
+      "source": "tests/fixtures/async_control/main.tern",
+      "bytes": 332384,
+      "sha256": "70b6cdec677925fbb815e4b3ee5010696bdbbe002c22940cacc50468d3ae3e86",
+      "exact_stdout": true,
+      "denial_checked": false
+    },
+    {
+      "source": "tests/fixtures/heap_loans/main.tern",
+      "bytes": 332384,
+      "sha256": "37cf86b2d9a36894842e9225318b73c0132d67478d1256f873e4ba644f98e423",
+      "exact_stdout": true,
+      "denial_checked": false
+    },
+    {
+      "source": "tests/fixtures/affine_option/main.tern",
+      "bytes": 332384,
+      "sha256": "8975622935e504747e1f0ff6c20c17ed51c1badf132a481c234f1688ab338cdc",
+      "exact_stdout": true,
+      "denial_checked": false
+    },
+    {
+      "source": "tests/fixtures/affine_result/main.tern",
+      "bytes": 332384,
+      "sha256": "562e687b0831fe9e6d43c723603d4b65a53d65b5beb2e2bb18742f9cf7a9d627",
+      "exact_stdout": true,
+      "denial_checked": false
+    },
+    {
+      "source": "tests/fixtures/recursive_affine/main.tern",
+      "bytes": 332384,
+      "sha256": "1377793ae1957de7ce23ba9e8b422978de5ad1c9b1174bf978edf1e0610f67d0",
+      "exact_stdout": true,
+      "denial_checked": false
+    },
+    {
+      "source": "tests/fixtures/owning_record/main.tern",
+      "bytes": 332384,
+      "sha256": "3fb1ceef27e56250ae12ae4cb446c3c8f382b004827c65770d8de270b7463ea9",
+      "exact_stdout": true,
+      "denial_checked": false
+    },
+    {
+      "source": "tests/fixtures/owning_record_nested/main.tern",
+      "bytes": 332384,
+      "sha256": "9cfda9393552e24396d8ddc29ef645ae89d5983eaadaf09944b60e77a5bfcd47",
+      "exact_stdout": true,
+      "denial_checked": false
+    },
+    {
+      "source": "tests/fixtures/async_aggregate/main.tern",
+      "bytes": 332384,
+      "sha256": "c48d4b61aee9f39530ac79bfe8938c8a9c9b900a9fe326dd73f88fed604a92d6",
+      "exact_stdout": true,
+      "denial_checked": false
+    },
+    {
+      "source": "tests/fixtures/timed_receive/main.tern",
+      "bytes": 332384,
+      "sha256": "3eb7c36a611ebebdcfda37f73d88b6ab59b5bb3ab88b5ab70acde5911d085859",
+      "exact_stdout": true,
+      "denial_checked": false
+    },
+    {
+      "source": "tests/fixtures/timed_send/main.tern",
+      "bytes": 332384,
+      "sha256": "8b59e3fc431b5037eb12435355443007170f4e1e5275e4e702b966e181e16504",
+      "exact_stdout": true,
+      "denial_checked": false
+    },
+    {
+      "source": "tests/fixtures/async_owned/main.tern",
+      "bytes": 332384,
+      "sha256": "c014edbcbc0d1d58b89e969fd440e9b512edf9fcf5fc6ea3171907f056870e78",
+      "exact_stdout": true,
+      "denial_checked": false
+    },
+    {
+      "source": "tests/fixtures/text_float/main.tern",
+      "bytes": 332384,
+      "sha256": "fac0b5e6bc730579fec214ee5464513bb4720b865b3290fc2b9e80809abfc9cc",
+      "exact_stdout": true,
+      "denial_checked": false
+    },
+    {
+      "source": "tests/fixtures/async_fs_int/main.tern",
+      "bytes": 398016,
+      "sha256": "52383a4e04f628797290bb803e7ccfb7616e061a4e92384b51ce4e0ed2276440",
+      "exact_stdout": true,
+      "denial_checked": true
+    }
+  ]
+}

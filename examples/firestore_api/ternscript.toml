@@ -1,0 +1,9 @@
+[project]
+name="firestore-api"
+version="0.1.0"
+
+[permissions]
+database_firestore_emulator="demo-ternscript"
+database_firestore_emulator_http_read=true
+network_listen=["127.0.0.1:8135"]
+network_bearer=true

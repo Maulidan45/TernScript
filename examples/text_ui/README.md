@@ -1,0 +1,2 @@
+# Dynamic Text UI
+Build `ternscript build examples/text_ui/main.tern --target wasm -o examples/text_ui/app.wasm`; serve the example directory through a loopback HTTP static server. Or open `standalone.html` in a browser. The input and result text are handled by compiled TernScript via the checked host. No HTML injection; no request to an external service. Text per invocation is uniquely owned and released. Tested in actual Wasm/Node with a simulated DOM; browser GUI certification remains outstanding.

@@ -1,0 +1,18 @@
+use std.ui
+use std.text
+
+fn update() {
+    assert(text.live()==0)
+    let input=ui.read_text("entry")
+    let suffix=text.new(" 🌊")
+    let output=text.concat(input,suffix)
+    borrow output as shown {
+        ui.set_text_owned("output",shown)
+    }
+}
+ui.input_text("root","entry","Halo")
+ui.create("root","button","submit","Show")
+ui.create("root","p","output","")
+ui.on_click("submit",update)
+update()
+assert(text.live()==0)

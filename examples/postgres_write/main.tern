@@ -1,0 +1,7 @@
+use std.db
+
+db.pg_open("ledger")
+assert(db.pg_exec("BEGIN") == 0)
+print(db.pg_bind_int("INSERT INTO scores(value) VALUES ($1::bigint)", 25))
+print(db.pg_query("SELECT CAST(sum(value) AS bigint) FROM scores"))
+assert(db.pg_exec("COMMIT") == 0)

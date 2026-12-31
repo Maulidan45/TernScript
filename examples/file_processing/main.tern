@@ -1,0 +1,13 @@
+use std.fs
+use std.text
+
+fn summarize() {
+    let source=fs.read_text("input.txt")
+    print(text.bytes(source))
+    print(text.chars(source))
+    print(text.contains(source,"TernScript"))
+    let normalized=text.replace(source,"TernScript","TernScript 0.1")
+    text.print(normalized)
+}
+summarize()
+assert(text.live()==0)

@@ -1,0 +1,12 @@
+use std.io
+use std.text
+
+fn report() {
+    let input=io.read_stdin()
+    print(text.bytes(input))
+    print(text.chars(input))
+    let result=text.replace(input,"Tern","TernScript")
+    text.print(result)
+}
+report()
+assert(text.live()==0)

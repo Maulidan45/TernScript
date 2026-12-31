@@ -1,0 +1,7 @@
+[project]
+name = "mongodb-write-example"
+version = "0.1.0"
+
+[permissions]
+database_mongodb = "ledger"
+database_mongodb_write = true

@@ -1,0 +1,13 @@
+use std.task
+async fn worker(value:Int) {
+    let result = value * 2
+    await task.sleep(5)
+    await task.send(0, result)
+}
+async fn collect(expected:Int) {
+    let first = await task.recv(0)
+    let second = await task.recv(0)
+    assert(first + second == expected)
+    print(first + second)
+}
+print(task.run_for_int(1000, worker, 10, worker, 20, collect, 60))

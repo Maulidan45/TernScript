@@ -1,0 +1,11 @@
+{
+  "scope": "actual local executable SQLite, compact Todo link only; not complete closure/throughput",
+  "db_compact": 1454640,
+  "db_default": 2453168,
+  "db_reduction_percent": 40.704,
+  "todo_compact": 2609712,
+  "todo_default": 4034224,
+  "todo_reduction_percent": 35.311,
+  "db_exact_stdout": true,
+  "todo_link_only": true
+}

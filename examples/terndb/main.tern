@@ -1,0 +1,6 @@
+use std.db
+db.exec("CREATE TABLE scores (value INTEGER)")
+db.bind_int("INSERT INTO scores(value) VALUES (?)", 42)
+db.bind_int("INSERT INTO scores(value) VALUES (?)", 18)
+print(db.query("SELECT sum(value) FROM scores"))
+print(db.query_int("SELECT count(*) FROM scores WHERE value > ?", 20))

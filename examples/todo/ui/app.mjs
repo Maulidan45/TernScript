@@ -1,0 +1,10 @@
+import {instantiateTern} from "./tern-host.mjs";
+import {createContractClient} from "./contract-client.mjs";
+const response=await fetch("/contracts.json");
+if(!response.ok)throw new Error("Contract not available");
+const contract=await response.json();
+const wasm=await fetch("/app.wasm");
+if(!wasm.ok)throw new Error("Wasm not available");
+const app=await instantiateTern(await wasm.arrayBuffer(),console.log,document.getElementById("root"),console.error,{origin:location.origin,contract,aliases:{write:0,read:1,state:2,command:3,summary:4},clientFactory:createContractClient});
+app.run();
+window.addEventListener("pagehide",()=>app.dispose());

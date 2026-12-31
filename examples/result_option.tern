@@ -1,0 +1,32 @@
+fn divide(a:Int,b:Int)->Result<Int,String>{
+    if b==0 {return Err("Division by zero")}
+    return Ok(a/b)
+}
+fn find(x:Int)->Option<Int>{
+    if x>0 {return Some(x)}
+    return None()
+}
+fn value(r:Result<Int,String>)->Int{
+    match r {
+        Ok(x) => return x
+        Err(_) => return -1
+    }
+}
+match divide(10,2) {
+    Ok(x) => print(x)
+    Err(e) => print(e)
+}
+match divide(10,0) {
+    Err(e) => print(e)
+    Ok(x) => print(x)
+}
+let a:Option<Int> = None()
+match a {
+    Some(x) => print(x)
+    None => print("missing")
+}
+match find(7) {
+    Some(x) => print(x)
+    None => print("missing")
+}
+print(value(divide(1,0)))

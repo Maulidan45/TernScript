@@ -1,0 +1,8 @@
+var x=own(5)
+borrow mut x as ref {
+    write(ref,read(ref)+1)
+}
+let b=move(x)
+assert(read(b)==6)
+x=own(42)
+assert(read(x)==42)

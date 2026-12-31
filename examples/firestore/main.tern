@@ -1,0 +1,5 @@
+use std.db
+
+db.firestore_open("demo-ternscript")
+print(db.firestore_get_int("scores", "probe"))
+print(db.firestore_exists("scores", "missing"))

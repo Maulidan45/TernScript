@@ -1,0 +1,32 @@
+use std.http
+use std.text
+use std.json
+
+fn page(id:Int)->Text {
+    var title=text.new("Counter native #")
+    let number=text.from_int(id)
+    text.append_text(title,number)
+    let quoted=json.quote(title)
+    let literal=text.new("Server rendering: <img src=x onerror=alert(1)> tetap teks. 🌊")
+    let paragraph=json.quote(literal)
+    var doc=text.new("{\"title\":")
+    text.append_text(doc,quoted)
+    text.append(doc,",\"heading\":")
+    text.append_text(doc,quoted)
+    text.append(doc,",\"paragraphs\":[")
+    text.append_text(doc,paragraph)
+    text.append(doc,"],\"counter\":")
+    if id==0 {
+        let minimum=text.from_int(-9223372036854775807-1)
+        text.append_text(doc,minimum)
+    } else {
+        text.append_text(doc,number)
+    }
+    text.append(doc,"}")
+    return move(doc)
+}
+fn static_page(id:Int)->Text {
+    return text.new("{\"title\":\"SSR statis\",\"heading\":\"Tanpa JavaScript\",\"paragraphs\":[\"Mode GET_PAGE tetap bebas script.\"]}")
+}
+print(http.serve_routes(8136,400,"GET_HYDRATE","/counter",page,"GET_PAGE","/plain",static_page))
+assert(text.live()==0)

@@ -1,0 +1,33 @@
+use std.text
+use std.collections
+own struct Packet {
+ value: Option<Result<Text,Int>>
+ flags: List<Bool>
+ label: String
+}
+fn create(ok:Bool)->Packet{
+ if ok{return Packet(value:Some(Ok(text.new("nested record"))),flags:collections.bools(true),label:"first")}
+ return Packet(value:Some(Err(42)),flags:collections.bools(false),label:"second")
+}
+fn show(p:Packet){
+ let {flags:bits, label, value:option}=move(p)
+ print(label)
+ print(bits[0])
+ match move(option){
+  Some(r)=>{match move(r){Ok(t)=>{text.print(t)}
+  Err(n)=>{print(n)}}}
+  None=>{print("none")}
+ }
+}
+fn work(){
+ var p=create(true)
+ show(move(p))
+ p=create(false)
+ show(move(p))
+ p=create(true)
+ let {value:_,flags:_,label:label}=move(p)
+ print(label)
+}
+work()
+assert(text.live()==0)
+assert(collections.live()==0)

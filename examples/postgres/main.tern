@@ -1,0 +1,5 @@
+use std.db
+
+db.pg_open("ledger")
+print(db.pg_query("SELECT count(*) FROM scores"))
+print(db.pg_query_int("SELECT count(*) FROM scores WHERE value > $1::bigint", 20))

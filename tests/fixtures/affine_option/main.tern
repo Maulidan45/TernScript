@@ -1,0 +1,34 @@
+use std.text
+use std.collections
+fn make(yes:Bool)->Option<Text>{
+ if yes {return Some(text.new("Halo🌊"))}
+ return None()
+}
+fn show(o:Option<Text>){
+ match move(o) {
+  Some(v) => {text.print(v)}
+  None => {print("none")}
+ }
+}
+fn work(){
+ var o:Option<Text> = make(true)
+ show(move(o))
+ o=None()
+ show(move(o))
+ let t=text.new("discard")
+ let option:Option<Text> = Some(move(t))
+ match move(option) {Some(_) => {print("dropped")}
+ None => {print("missing")}}
+ let numbers:Option<List<Int>> = Some(collections.list(19,23))
+ match move(numbers) {Some(values) => {print(values[0]+values[1])}
+ None => {print(0)}}
+ let fs:Option<List<Float>> = Some(collections.floats(5.5))
+ match move(fs){Some(values)=>{print(values[0])}
+ None=>{print(0)}}
+ let bs:Option<List<Bool>> = Some(collections.bools(true))
+ match move(bs){Some(values)=>{print(values[0])}
+ None=>{print(false)}}
+}
+work()
+assert(text.live()==0)
+assert(collections.live()==0)

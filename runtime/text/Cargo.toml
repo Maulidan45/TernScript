@@ -1,0 +1,14 @@
+[package]
+name = "tern-text"
+version = "1.0.0"
+edition = "2021"
+license = "Apache-2.0"
+[lib]
+name = "tern_text"
+crate-type = ["staticlib"]
+
+[dependencies]
+libc = "=0.2.192"
+serde_json = "=1.0.157"
+
+tern-json-core = { path = "../json", version = "=1.0.0" }

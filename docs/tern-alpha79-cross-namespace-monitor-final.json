@@ -1,0 +1,19 @@
+{
+  "state": "rehearsal_complete",
+  "verification_method": "final report",
+  "mode": "rehearsal",
+  "run_id": "96240d55-1410-488d-ae2e-7b1e2d516b08",
+  "candidate": "alpha78-cross-namespace-rehearsal",
+  "freeze_sha256": "927978ad16dd9589f500cfe6499e9cc85df768694a2d6a885686fd36efd6295e",
+  "samples": 15,
+  "elapsed_seconds": 30.084,
+  "duration_seconds": 30,
+  "requests": 8144,
+  "errors": 0,
+  "successful_restarts": 6,
+  "peak_server_rss_bytes": 7495680,
+  "peak_store_bytes": 12328,
+  "heartbeat_utc": "2026-12-30T03:14:28.966617+00:00",
+  "expected_end_utc": "2026-12-30T03:14:28.882484+00:00",
+  "failure": null
+}

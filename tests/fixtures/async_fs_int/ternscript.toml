@@ -1,0 +1,3 @@
+[permissions]
+task_schedule=true
+filesystem_read=["input.txt"]

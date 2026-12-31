@@ -1,0 +1,6 @@
+use std.http
+fn double(id:Int)->Int {
+    if id>1000000 {return 0}
+    return id*2
+}
+print(http.serve_routes_auth(8148,10000,"GET","/double",double))

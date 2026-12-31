@@ -1,0 +1,14 @@
+{
+ "$schema":"https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+ "name":"TernScript","scopeName":"source.ternscript",
+ "patterns":[
+  {"name":"comment.line.double-slash.ternscript","match":"//.*$"},
+  {"name":"string.quoted.double.ternscript","begin":"\"","end":"\"","patterns":[{"name":"constant.character.escape.ternscript","match":"\\\\."}]},
+  {"name":"keyword.control.ternscript","match":"\\b(fn|let|var|const|return|if|else|while|for|in|struct|pub|use|as|match|borrow|mut|async|await)\\b"},
+  {"name":"constant.language.ternscript","match":"\\b(true|false)\\b"},
+  {"name":"storage.type.ternscript","match":"\\b(Int|Float|Bool|String|Unit|Array|Option|Result|Owned|Text|List|Response)\\b"},
+  {"name":"support.function.ternscript","match":"\\b(print|assert|len|own|move|read|write|Some|None|Ok|Err)\\b"},
+  {"name":"constant.numeric.ternscript","match":"\\b[0-9]+(?:\\.[0-9]+)?\\b"},
+  {"name":"keyword.operator.ternscript","match":"[-+*/%=!<>|&]+"}
+ ]
+}

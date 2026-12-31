@@ -1,0 +1,6 @@
+[permissions]
+network_listen = ["127.0.0.1:8149"]
+network_bearer = true
+database_firestore_cloud = "tern-local-test"
+database_firestore_cloud_auth = "iam_oauth"
+database_firestore_cloud_http_read = true

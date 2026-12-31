@@ -1,0 +1,23 @@
+/target/
+*.o
+*.core
+/core
+
+.tern-build/
+
+__pycache__/
+*.pyc
+.env
+.env.*
+
+# Generated distribution and local hosting configuration
+/dist/*
+!/dist/README.md
+.vercel/
+.railway/
+.firebase/
+*.p12
+*.pfx
+*.pem
+*.key
+!vendor/**

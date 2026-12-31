@@ -1,0 +1,5 @@
+use std.db
+
+db.maria_open("ledger")
+print(db.maria_query("SELECT CAST(SUM(value) AS SIGNED) FROM scores"))
+print(db.maria_query("SELECT count(*) FROM scores"))

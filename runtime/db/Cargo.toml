@@ -1,0 +1,17 @@
+[package]
+name = "tern-db"
+version = "1.0.0"
+edition = "2021"
+license = "Apache-2.0"
+[lib]
+name = "tern_db"
+crate-type = ["staticlib"]
+[dependencies]
+rusqlite = { version = "=0.41.0", features = ["bundled","hooks","limits","extra_check","serialize"] }
+libc = "=0.2.192"
+sha2 = "=0.10.9"
+zeroize = "=1.9.2"
+
+[target.'cfg(windows)'.dependencies]
+tern-win-private = { path = "../win_private", version = "=1.0.0" }
+windows-sys = { version = "=0.52.0", features = ["Win32_Foundation", "Win32_Networking_WinSock"] }

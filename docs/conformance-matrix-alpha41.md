@@ -1,0 +1,23 @@
+# TernScript master-spec progress (alpha.41)
+This is an evidence-based snapshot, not a percentage estimate. The requested
+1.0 release is not certified. Earlier implementations remain useful subsets;
+a feature marked partial does not imply the complete master requirement.
+
+| Master area | Verified subset | Outstanding |
+|---|---|---|
+| Language foundation | Lexer/parser, typed scalar inference, functions/control/arrays/records, Option/Result and exhaustive match, local modules, diagnostics | All numeric widths, Char/Bytes/Str, enums, trait/generic/closure/tuple support, complete language conformance |
+| Native compiler | LLVM19 native Linux x86-64 executable, checked arithmetic, size/release/debug, Wasm target | Full ownership-aware MIR, optimizer and platform CI; Windows/macOS/ARM |
+| Safety / memory | Stack Owned scalar, affine Text native/Wasm including scalar conversion & safe Option parsing, bounded dynamic native/Wasm List<Int|Float|Bool> with concise indexing and Option lookup, lexical loans, checked indexing and resource drop | General heap aggregates and collections, lifetimes/shared ownership/arenas, full safety audit |
+| Runtime / concurrency | Optional linked modules, bounded cooperative timer/channel tasks, bounded 1..8 HTTP transport workers with event-driven active dispatcher and optional scoped SIGINT/SIGTERM drain, bounded native file/process input and strict native/Wasm JSON queries | General async/await IO, work-stealing, connection pooling, cancellation and synchronization across general app tasks |
+| Backend | Strict typed HTTP JSON, static mixed routes, optional TLS 1.2/1.3 and bearer, bounded transport, safe metadata logs, optional global admission and fail-closed handler fuel | Public production network architecture, HTTP2/WebSocket, middleware, per-user auth/authorization/rate limits, application CPU isolation |
+| Database | SQLite memory and durable private bounded snapshots, prepared params, migrations, restricted atomic callback transactions | Full transaction/error semantics, remote DB, multiwriter and production data management |
+| Frontend | Actual compiled Wasm scalar/record/Text/List<Int> logic, DOM root grants, events/signals/forms, typed API bridge tested through real native API, simulated DOM, and headless Chrome JSON/notes, restricted static multi-page HTML/CSS generation and escaped native dynamic GET_PAGE SSR | Multi-browser/mobile/interactive GUI coverage, rich components, general SSR/hydration, advanced CSS/router |
+| Full-stack | Reference counter/notes, nested contract and Todo CRUD/dashboard, actual native HTTP+SQLite with Wasm UI host and persistent notes/Todo in real headless Chrome; strict copied typed API transport, server-local List/Option lookup, explicit one-command loopback dev with separate native SSR HTML navigation plus Wasm/JSON API | General application framework, production gateway/host deployment, all requested example apps |
+| Developer tools | CLI init/new (basic/fullstack template)/run/build/managed build/clean/ssg/check/context/ast/symbols/ir/contracts/dev/fmt/lint/test/doc/audit/bench, deterministic local package add/remove/update and integrity lock, LSP, VSIX | Complete standard library, remote/transitive resolver, live-reload workflows, GUI IDE certification |
+| Release | Locked offline vendor, Rustfmt/Clippy, unit/regression and local microbench, unsigned SBOM/dist checksums and safe ZIP restore | Signed artifacts, real remote CI on production targets, external audit with no critical/high issues, representative 72h soak, production deployment docs |
+
+The earlier native/host tests and benchmark logs are preserved under docs and
+benchmarks. The local Linux CI configuration is prepared but remote execution
+has not been observed. A loopback request benchmark and unit tests do not establish public service reliability. Alpha.30 separately verified actual sandbox-enabled Chrome for Testing 159.0.8154.112 with Playwright1.62.0, real browser DOM JSON viewer 1500 events, and persistent notes same-origin POST/restart/GET through strict dev proxy. Alpha.31 also verified Todo CRUD/dashboard/restart in actual headless Chrome. Only these Chrome cases are verified; broader browser/interactive GUI coverage remains open.
+
+Alpha.41: standalone native PostgreSQL scalar integer queries through actual loopback TLS, independent profile grant, bound Int and strict single-row result; 70 integration checks. No PostgreSQL HTTP integration or all-driver compatibility claim. NoSQL, MySQL/MariaDB, remote drivers, production and cross-platform gates remain open. Size report separates developer tooling, browser assets and native deploy closure.

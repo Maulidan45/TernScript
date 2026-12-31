@@ -1,0 +1,5 @@
+[project]
+name = "ternui-example"
+version = "0.1.0"
+[permissions]
+ui_dom = true

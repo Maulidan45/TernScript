@@ -1,0 +1,17 @@
+use std.http
+struct Input {
+    quantity:Int
+    price:Float
+    active:Bool
+}
+struct Invoice {
+    id:Int
+    quantity:Int
+    total:Float
+    active:Bool
+    label:String
+}
+fn invoice(id:Int,body:Input)->Invoice {
+    return Invoice(id:id,quantity:body.quantity,total:body.price*2.0,active:body.active,label:"TernScript 🌊")
+}
+print(http.serve_json_post(8092,"/invoices",invoice,10))

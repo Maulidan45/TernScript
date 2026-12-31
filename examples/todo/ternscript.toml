@@ -1,0 +1,6 @@
+[project]
+name="todo"
+version="0.1.0"
+[permissions]
+database_store="todos"
+network_listen=["127.0.0.1:8110"]

@@ -1,0 +1,13 @@
+{
+  "compiler_bytes": 2415016,
+  "wasm_linker_bytes": 5634096,
+  "hello_native_bytes": 14376,
+  "hello_wasm_bytes": 164,
+  "optional_db_archive_bytes": 10518412,
+  "sqlite_app_bytes": 2380400,
+  "postgres_app_bytes": 362976,
+  "shared_compiler_and_linker_library_count": 16,
+  "shared_compiler_and_linker_library_bytes": 166885336,
+  "no_duplicate_rust_llvm": true,
+  "limits": "Prebuilt files only; existing system libLLVM, C compiler/linker and their system dependencies required. No Rust/Cargo on PATH. Standalone LLVM wasm-ld explicitly selected; compiler and linker share one system LLVM. Not a clean OS install or full compiler-source build. Database server and libpq not included."
+}

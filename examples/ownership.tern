@@ -1,0 +1,14 @@
+fn transfer(x:Owned<Int>)->Owned<Int>{
+    return move(x)
+}
+var counter=own(10)
+borrow mut counter as cell {
+    write(cell,read(cell)+7)
+}
+borrow counter as snapshot {
+    print(read(snapshot))
+}
+let moved=transfer(move(counter))
+print(read(moved))
+counter=own(99)
+print(read(counter))

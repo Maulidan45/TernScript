@@ -1,0 +1,15 @@
+use std.http
+struct Point { x:Int,active:Bool }
+struct ErrorDetail { weight:Float, retry:Bool }
+struct Packet {
+    points:Array<Point,2>
+    selected:Option<Point>
+    outcome:Result<Point,ErrorDetail>
+    empty:Array<Int,0>
+}
+struct Reply { id:Int,packet:Packet }
+fn echo(id:Int,body:Packet)->Reply {
+    print("handled")
+    return Reply(id:id,packet:body)
+}
+print(http.serve_json_post(8095,"/nested",echo,10))

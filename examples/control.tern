@@ -1,0 +1,14 @@
+fn greet(name) {
+    print("Hello, {name}")
+}
+greet("Dana")
+var count = 0
+while count < 3 {
+    count += 1
+}
+if count == 3 && true {
+    print(count)
+} else {
+    print("Unexpected")
+}
+print(2.5 * 4.0)

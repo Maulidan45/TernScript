@@ -1,0 +1,15 @@
+use std.ui
+fn increment(){
+    ui.set_state("counter",ui.read_state("counter")+1)
+}
+fn counter(){
+    ui.create("root","h1","title","TernScript reactive counter")
+    ui.create("root","output","value","")
+    ui.create("root","button","increment","Increment")
+    ui.create("root","p","mirror","")
+    ui.state_int("counter",0)
+    ui.bind_int("value","counter")
+    ui.bind_int("mirror","counter")
+    ui.on_click("increment",increment)
+}
+counter()

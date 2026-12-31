@@ -1,0 +1,11 @@
+{
+  "scope": "actual local native TernDB executable and linked Todo compact; not total installed closure or throughput",
+  "db_compact": 1442352,
+  "db_default": 2453168,
+  "db_reduction_percent": 41.205,
+  "todo_compact": 2523696,
+  "todo_default": 4030128,
+  "todo_reduction_percent": 37.379,
+  "db_exact_stdout": true,
+  "todo_link_only": true
+}

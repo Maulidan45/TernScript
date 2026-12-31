@@ -1,0 +1,8 @@
+{
+  "scope": "native Linux x86-64 size profile; 100000 pushes and indexed reads, checked sum, clear; includes process startup; 30 warm launches",
+  "executable_bytes": 338312,
+  "samples": 30,
+  "median_ms": 3.592,
+  "p95_ms": 8.607,
+  "peak_child_rss_kib": 12416
+}

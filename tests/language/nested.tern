@@ -1,0 +1,37 @@
+struct Point {
+    x:Int
+    y:Int
+}
+struct Row {
+    name:String
+    position:Point
+    samples:Array<Int,2>
+    selected:Option<Point>
+}
+struct Grid {
+    rows:Array<Row,2>
+    outcome:Result<Point,String>
+}
+fn row(name:String,x:Int)->Row {
+    return Row(name:name,position:Point(x:x,y:0),samples:[x,x+1],selected:None())
+}
+fn grid()->Grid {
+    return Grid(rows:[row("A",1),row("B",2)],outcome:Ok(Point(x:7,y:8)))
+}
+let original=grid()
+var edited=original
+edited.rows[1].position.x=42
+edited.rows[0].samples[1]=99
+edited.rows[0].selected=Some(Point(x:3,y:4))
+assert(original.rows[1].position.x==2)
+assert(original.rows[0].samples[1]==2)
+print(edited.rows[1].position.x)
+print(edited.rows[0].samples[1])
+match edited.rows[0].selected {
+    Some(p)=>print(p.x)
+    None=>print("none")
+}
+match edited.outcome {
+    Ok(p)=>print(p.y)
+    Err(e)=>print(e)
+}

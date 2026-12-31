@@ -1,0 +1,9 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TernScript JSON Viewer</title><style>
+:root{color-scheme:dark;background:#0d1720;color:#deebf3;font-family:system-ui}main{max-width:39rem;margin:4rem auto;padding:2rem;border:1px solid #426074;border-radius:1rem;background:#172936}input,button{font:inherit;padding:.7rem;border-radius:.4rem;border:1px solid #5d868c}input{width:70%;background:#101922;color:white}button{margin-left:.6rem;background:#84e2ce;color:#122c2a;cursor:pointer}#output{overflow-wrap:anywhere;font-family:monospace}
+</style></head><body><main><h1>TernScript JSON Viewer</h1><p>Masukkan JSON dengan properti <code>name</code> berupa teks atau null. WebAssembly memeriksa seluruh dokumen dan mengutip teks secara aman.</p><section id="root"></section></main><script type="module">
+import {instantiateTern} from "./tern-host.mjs"
+const bytes=await (await fetch("./app.wasm")).arrayBuffer()
+const app=await instantiateTern(bytes,console.log,document.getElementById("root"),console.error)
+app.run()
+window.addEventListener("pagehide",()=>app.dispose())
+</script></body></html>

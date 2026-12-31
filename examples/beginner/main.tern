@@ -1,0 +1,30 @@
+use std.text
+
+fn total(harga, jumlah) = harga * jumlah
+print(total(15000, 3))
+
+let harga = [15000, 20000, 5000]
+var jumlah = 0
+for nilai in harga {
+    jumlah += nilai
+}
+print(jumlah)
+
+fn tampilkan(nilai:Int) {
+    let angka=text.from_int(nilai)
+    var pesan=text.new("Total belanja: Rp")
+    text.append_text(pesan,angka)
+    text.print(pesan)
+}
+tampilkan(jumlah)
+
+fn baca_angka(input:Text) {
+    let bersih=text.trim(input)
+    match text.parse_int(bersih) {
+        Some(angka)=>print(angka+1)
+        None=>print("Masukan bukan bilangan bulat")
+    }
+}
+baca_angka(text.new(" 41 "))
+baca_angka(text.new("abc"))
+assert(text.live()==0)

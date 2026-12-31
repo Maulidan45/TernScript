@@ -1,0 +1,7 @@
+[project]
+name="hydration"
+version="0.1.0"
+
+[permissions]
+network_listen=["127.0.0.1:8136"]
+network_hydrate=true

@@ -1,0 +1,8 @@
+use std.http
+use std.db
+fn score(id:Int)->Result<Int,Int> {
+    if id==1 {return db.firestore_cloud_try_get_int("scores","probe")}
+    return Err(1)
+}
+db.firestore_cloud_open("tern-local-test","iam_oauth")
+print(http.serve_routes_auth(8149,10000,"GET","/score",score))

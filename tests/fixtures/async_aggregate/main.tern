@@ -1,0 +1,20 @@
+use std.task
+struct Packet {values:Array<Int,2>, label:String, valid:Bool}
+async fn worker(n:Int) {
+ var p=Packet(values:[n,2],label:"async frame",valid:true)
+ let saved:Option<Packet> = Some(p)
+ await task.sleep(0)
+ p.values[1]=3
+ match saved {
+  Some(copy)=>{
+   await task.sleep(0)
+   assert(copy.valid)
+   assert(p.values[1]==3)
+   assert(copy.values[1]==2)
+   print(copy.label)
+   print(copy.values[0]+copy.values[1])
+  }
+  None=>assert(false)
+ }
+}
+print(task.run_int(worker,40))

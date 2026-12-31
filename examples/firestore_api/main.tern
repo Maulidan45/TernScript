@@ -1,0 +1,15 @@
+use std.db
+use std.http
+
+fn read_score(id:Int)->Result<Int,Int> {
+    if id==1 {return db.firestore_try_get_int("scores","first")}
+    if id==2 {return db.firestore_try_get_int("scores","missing")}
+    if id==3 {return db.firestore_try_get_int("scores","invalid")}
+    if id==4 {return db.firestore_try_get_int("scores","slow")}
+    if id==5 {return db.firestore_try_get_int("scores","zero")}
+    if id==6 {return db.firestore_try_get_int("scores","max")}
+    return Err(1)
+}
+
+db.firestore_open("demo-ternscript")
+print(http.serve_routes_auth(8135,100,"GET","/scores",read_score))

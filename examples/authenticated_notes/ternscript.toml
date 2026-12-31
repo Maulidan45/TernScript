@@ -1,0 +1,4 @@
+[permissions]
+database_store="notes"
+network_listen=["127.0.0.1:8100"]
+network_bearer=true

@@ -1,0 +1,14 @@
+:root{color-scheme:light dark;font-family:system-ui,sans-serif;line-height:1.6;--bg:#0f172a;--panel:#17253a;--fg:#f0f5fa;--muted:#acc1d4;--accent:#65dcc5}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);max-width:68rem;margin:0 auto;padding:1.25rem clamp(1rem,5vw,4rem)}
+header{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.75rem 0 1.5rem;border-bottom:1px solid #36536c}
+.brand{font-weight:800;letter-spacing:.08em;color:var(--accent)}
+nav{display:flex;gap:.5rem;flex-wrap:wrap}
+nav a{display:inline-block;padding:.5rem .8rem;border-radius:.6rem;color:var(--fg);text-decoration:none;overflow-wrap:anywhere}
+nav a[aria-current=page]{background:var(--accent);color:#10221e;font-weight:650}
+nav a:focus-visible{outline:2px solid var(--accent)}
+main{margin:clamp(2rem,6vw,5rem) 0}
+.content{max-width:56rem;border:1px solid #36536c;background:var(--panel);padding:clamp(1.25rem,5vw,3rem);border-radius:1.5rem;box-shadow:0 1.5rem 4rem #070b12}
+h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.1;overflow-wrap:anywhere;margin-top:0;letter-spacing:-.04em}
+p{font-size:1.1rem;color:var(--muted);overflow-wrap:anywhere;white-space:pre-wrap}
+footer{font-size:.9rem;color:var(--muted);padding-top:1rem;border-top:1px solid #36536c}

@@ -1,0 +1,152 @@
+{
+  "scope": "single local host, 32 Python clients, 4096 verified requests/trial, no TLS/DB, serial app callbacks; workers=1 unchanged control, repeated medians not controlled production benchmark",
+  "results": [
+    {
+      "workers": 1,
+      "baseline": {
+        "trials": 6,
+        "verified_responses": 24576,
+        "req_per_sec_samples": [
+          1668.54,
+          2078.64,
+          2306.91,
+          1649.32,
+          1730.51,
+          1933.54
+        ],
+        "p95_ms_samples": [
+          33.913,
+          25.176,
+          22.337,
+          37.072,
+          30.986,
+          26.5
+        ],
+        "median_req_per_sec": 1832.03,
+        "median_trial_p95_ms": 28.743
+      },
+      "candidate": {
+        "trials": 6,
+        "verified_responses": 24576,
+        "req_per_sec_samples": [
+          1516.42,
+          945.26,
+          1263.14,
+          1633.62,
+          1456.32,
+          1868.39
+        ],
+        "p95_ms_samples": [
+          33.316,
+          53.259,
+          49.287,
+          34.493,
+          43.528,
+          29.117
+        ],
+        "median_req_per_sec": 1486.37,
+        "median_trial_p95_ms": 39.011
+      },
+      "median_throughput_change_pct": -18.87,
+      "median_trial_p95_change_pct": 35.72
+    },
+    {
+      "workers": 4,
+      "baseline": {
+        "trials": 6,
+        "verified_responses": 24576,
+        "req_per_sec_samples": [
+          1208.51,
+          1241.83,
+          1205.9,
+          1033.43,
+          1022.15,
+          1100.49
+        ],
+        "p95_ms_samples": [
+          33.972,
+          34.679,
+          34.624,
+          36.931,
+          42.951,
+          37.007
+        ],
+        "median_req_per_sec": 1153.2,
+        "median_trial_p95_ms": 35.805
+      },
+      "candidate": {
+        "trials": 6,
+        "verified_responses": 24576,
+        "req_per_sec_samples": [
+          1697.52,
+          1131.86,
+          1210.15,
+          2065.35,
+          1619.0,
+          2004.87
+        ],
+        "p95_ms_samples": [
+          32.207,
+          50.156,
+          51.496,
+          28.334,
+          36.591,
+          30.553
+        ],
+        "median_req_per_sec": 1658.26,
+        "median_trial_p95_ms": 34.399
+      },
+      "median_throughput_change_pct": 43.8,
+      "median_trial_p95_change_pct": -3.93
+    },
+    {
+      "workers": 8,
+      "baseline": {
+        "trials": 6,
+        "verified_responses": 24576,
+        "req_per_sec_samples": [
+          1999.88,
+          2191.04,
+          2240.35,
+          1315.83,
+          1660.12,
+          1981.07
+        ],
+        "p95_ms_samples": [
+          28.085,
+          24.222,
+          23.315,
+          44.57,
+          32.265,
+          27.215
+        ],
+        "median_req_per_sec": 1990.47,
+        "median_trial_p95_ms": 27.65
+      },
+      "candidate": {
+        "trials": 6,
+        "verified_responses": 24576,
+        "req_per_sec_samples": [
+          1002.08,
+          1124.63,
+          1073.82,
+          1776.3,
+          1728.09,
+          1813.36
+        ],
+        "p95_ms_samples": [
+          71.416,
+          59.422,
+          58.278,
+          37.72,
+          37.004,
+          35.198
+        ],
+        "median_req_per_sec": 1426.36,
+        "median_trial_p95_ms": 47.999
+      },
+      "median_throughput_change_pct": -28.34,
+      "median_trial_p95_change_pct": 73.59
+    }
+  ]
+}

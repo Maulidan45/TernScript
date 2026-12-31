@@ -1,0 +1,17 @@
+# Progress log — 0.1.0-alpha.28
+Date: 2026-12-29 WIB. Alpha.1–27 remain separate checkpoints.
+
+## Implemented
+- Native std.io.arg_count and arg with explicit root process_args and operator TERN_ALLOW_ARGS=1. Actual C main receives argc/argv only for args-using programs, initializes bounded immutable snapshot, excludes argv0 and retains no raw pointer. Up to 64 user args, 16KiB per argument and 64KiB aggregate, strict UTF-8; fresh affine Text per lookup, checked zero-based index. Invalid config/input/index exit77 fixed TERN-R0504. No environment or subprocess API.
+- Native std.io.read_stdin with independent manifest/stdin operator grants, bounded 64KiB whole-stream read until EOF, valid UTF-8 without NUL, fresh Text. No wall-clock input deadline; no Text registry lock while blocking.
+- Transitive process.args/io.stdin effects, u32 bitset, typed resource IR, native-only optional Text runtime, no asynchronous/HTTP or transaction callback reachability and no package self-grants. Native CLI run -- forwards raw OsString values via Command.args without shell interpolation; no change to simple Hello C main ABI. LSP completion/diagnostic support.
+- Actual command-line arg-transform and stdin-count/transform applications; prior file processing, rate/fuel and one-command full-stack dev remain (docs/PROGRESS-alpha27.md).
+
+## Stable-release blockers
+Complete general heap/lifetimes/MIR, native Windows/macOS/ARM and actual browser, richer standard library (JSON, file writes/time/crypto/etc.), rich UI/SSR, general async/public production network, per-user quotas/CPU isolation, remote DB/registry/signed releases, real remote CI/independent audit and representative 72-hour soak. Full 1.0 not ready. Headless Chromium launcher rechecked, underlying executable still absent; no browser certification inferred.
+
+## Verification alpha.28
+- 161 Rust tests, Rustfmt/Clippy -D warnings and offline release PASS.
+- 111 native CLI input checks PASS: actual argv/direct and run -- Unicode, empty/space/newline/leading-dash/metacharacter fidelity, count/index/raw invalid UTF-8/per-arg/total limits, operator denial, 1200 repeated owner lookups, exact/empty/oversize/NUL/invalid stdin and EOF, independent grants; Wasm/task/HTTP/transaction/affine restrictions, combined native FS/DB runtime, both actual examples, package self-grant denial and root-granted package. Earlier fixture used reserved function name read; renamed fixture to load and reran all checks successfully. LSP tested native args grants/completion and mixed Wasm denial.
+- Entire regression passed: 86 file input,111 admission/fuel,156 workers,55 TLS,95 auth,62 transactions,52 routes,18 Text API and forged host,31 Wasm Text+1500 UI,49 DBText,68 Text,48 HTTPText,22 nested wire,56 nested,15 numeric ABI,101 store,95 HTTP,36 Wasm,24 tasks,5 language,102 List+33 old forged+75 ergonomic+67 typed+21 typed forged+1500 actual List UI, actual Option<Int/Float/Bool> HTTP/Wasm,51 unified dev, DB/full-stack/contract/package/LSP. VSIX and 86 unsigned SBOM components, distribution checksums. Bundled distribution independently passed all 111 CLI input checks and both prebuilt CLI executables produced expected outputs.
+- Compiler2156968B, native CLI342408B, stdin346504B. Native Hello14376B p95 1.577ms vs C14376B p95 2.943ms, Wasm164B excludes host. Legacy loopback HTTP800/800,8 local clients,2030.42 req/s p95 7.399ms,API977400B. Shared-host microbench variation, no general performance or production claim.

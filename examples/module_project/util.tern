@@ -1,0 +1,7 @@
+use std.math
+fn twice(x:Int)=x*2
+pub fn total(a:Array<Int,3>) -> Int {
+    var sum=0
+    for n in a { sum+=twice(n) }
+    return math.max(sum,0)
+}

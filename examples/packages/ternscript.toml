@@ -1,0 +1,5 @@
+[project]
+name="package_demo"
+version="0.1.0"
+[dependencies]
+mathkit={path="packages/mathkit",version="1.0.0"}

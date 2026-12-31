@@ -1,0 +1,105 @@
+{
+  "scope": "local synthetic embedded Todo; not public production, million-concurrent proof or 72h soak",
+  "started_utc": "2026-12-30T02:50:32.751383+00:00",
+  "status": "pass",
+  "cli_version": "ternscript 0.1.0-alpha.77",
+  "cli_sha256": "e3d851976c3c7cd8d60f9143abedba5ba3a471eb178cea091c2200a4bc396e8f",
+  "requests_per_matrix_cell": 1024,
+  "clients": [
+    16,
+    32
+  ],
+  "workers": [
+    1,
+    4
+  ],
+  "matrix": [
+    {
+      "workers": 1,
+      "clients": 16,
+      "requests": 1024,
+      "errors": 0,
+      "elapsed_seconds": 0.4716,
+      "requests_per_second": 2171.49,
+      "p50_ms": 6.2307,
+      "p95_ms": 13.8076,
+      "p99_ms": 21.3367,
+      "server_cpu_seconds": 0.05,
+      "peak_server_rss_bytes": 7086080,
+      "store_bytes": 12328
+    },
+    {
+      "workers": 1,
+      "clients": 32,
+      "requests": 1024,
+      "errors": 0,
+      "elapsed_seconds": 0.4117,
+      "requests_per_second": 2487.11,
+      "p50_ms": 11.0589,
+      "p95_ms": 18.7332,
+      "p99_ms": 22.7843,
+      "server_cpu_seconds": 0.04,
+      "peak_server_rss_bytes": 7090176,
+      "store_bytes": 12328
+    },
+    {
+      "workers": 4,
+      "clients": 16,
+      "requests": 1024,
+      "errors": 0,
+      "elapsed_seconds": 0.3952,
+      "requests_per_second": 2591.09,
+      "p50_ms": 5.5256,
+      "p95_ms": 10.5221,
+      "p99_ms": 13.6089,
+      "server_cpu_seconds": 0.11,
+      "peak_server_rss_bytes": 7327744,
+      "store_bytes": 12328
+    },
+    {
+      "workers": 4,
+      "clients": 32,
+      "requests": 1024,
+      "errors": 0,
+      "elapsed_seconds": 0.4076,
+      "requests_per_second": 2512.34,
+      "p50_ms": 10.5615,
+      "p95_ms": 21.7915,
+      "p99_ms": 25.9746,
+      "server_cpu_seconds": 0.11,
+      "peak_server_rss_bytes": 7319552,
+      "store_bytes": 12328
+    }
+  ],
+  "errors": 0,
+  "successful_restarts": 6,
+  "server_cpus": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "client_cpus": [
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "wake_poll": false,
+  "asset_mix": true,
+  "runtime_archive_sha256": "985acddd544243015ad1c10eefcbb115be9d6da13a59fad8fcd53541c689cb30",
+  "rollback_compiler_sha256": "e0b306a058efb8f300d1644386085c2be1ee247f9ada44843df264c3c9835953",
+  "rollback_executable_sha256": "c6475751b05c3a715638c3da9cb648e9e6f3ae9da2a0dba578ea2c59cb26e16c",
+  "executable_sha256": "fe3fc8e0b20864b61a4f102d80831d9f0949bcd30be4bc71bc0377ce4dc709b3",
+  "executable_bytes": 2679344,
+  "reference_source_sha256": "78c93d83d8f42242bb349308515ba6604a06b1810c76a707f46564985e1817d4",
+  "fixture_source_sha256": "b9a9e9030bbcca6d1360d443814728bf497e1bc3d2041e04a58837fbd373d666",
+  "fixture_port": 35755,
+  "serve_request_cap": 10000,
+  "initial_acknowledged_writes": 16,
+  "rollback_compatible_exact": true,
+  "backup_restore_exact": true,
+  "final_snapshot_sha256": "e0f1f041797d41120ef0bc0997ff1b1ad7139a8b2d9fceb43316b19f843c4be0",
+  "finished_utc": "2026-12-30T02:50:35.997834+00:00"
+}

@@ -1,0 +1,5 @@
+[project]
+name="stdin_report"
+version="0.1.0"
+[permissions]
+stdin_read=true

@@ -1,0 +1,21 @@
+use std.collections
+fn range(n:Int)->List<Int> {
+    var values:List<Int> = collections.list()
+    for i in 0..n {
+        collections.push(values,i*i)
+    }
+    return move(values)
+}
+fn show() {
+    var values=range(10)
+    borrow mut values as edit {
+        collections.set(edit,0,42)
+        collections.push(edit,100)
+    }
+    let copy=collections.clone(values)
+    print(collections.get(copy,0))
+    print(collections.pop(values))
+    print(collections.len(copy))
+}
+show()
+assert(collections.live()==0)

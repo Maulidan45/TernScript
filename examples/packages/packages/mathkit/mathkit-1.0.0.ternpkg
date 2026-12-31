@@ -1,0 +1,9 @@
+{
+  "format": 1,
+  "manifest": "[project]\nname=\"mathkit\"\nversion=\"1.0.0\"\n",
+  "manifest_sha256": "bb4150cba7c2ef8463e61ee3e8ac804161f04ce26166906d9b6dfa84ebb181c2",
+  "name": "mathkit",
+  "source": "pub fn double(x:Int)->Int=x*2\n",
+  "source_sha256": "5894466989b47034b81e774ea833541db95a39754d820f5b34524a1abe072b55",
+  "version": "1.0.0"
+}

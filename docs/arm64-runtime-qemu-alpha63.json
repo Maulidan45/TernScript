@@ -1,0 +1,54 @@
+{
+  "scope": "Actual ARM64 Linux runtime under QEMU only (not native hardware)",
+  "cases": [
+    {
+      "source": "examples/text/main.tern",
+      "bytes": 330072,
+      "sha256": "ad3c7502a71e10b8ab6767031941763e4ebc4cc150ab95970ff9263c013c718b",
+      "exact_stdout": true,
+      "denial_checked": false
+    },
+    {
+      "source": "examples/collections_dynamic/main.tern",
+      "bytes": 330072,
+      "sha256": "f97ddf21ac217a787ffe54bf7b9d87c33fa84d14bf86fba2bb28cca13dce85a4",
+      "exact_stdout": true,
+      "denial_checked": false
+    },
+    {
+      "source": "examples/collections_typed/main.tern",
+      "bytes": 330072,
+      "sha256": "60773d0be8335c2351b17e3bad7924eca4e76e7d43cf63a214c83704e3a3c477",
+      "exact_stdout": true,
+      "denial_checked": false
+    },
+    {
+      "source": "examples/windows_memory_json/main.tern",
+      "bytes": 330072,
+      "sha256": "0d18bc347708f70712e132e9b5b4785b884ab3697a326426976177fae3652bd5",
+      "exact_stdout": true,
+      "denial_checked": false
+    },
+    {
+      "source": "examples/cli/main.tern",
+      "bytes": 330072,
+      "sha256": "197b42df6c85e3e0766d4557356aa94bf3d0dbdaa5fa58a57cae4d56ee7d8f04",
+      "exact_stdout": true,
+      "denial_checked": true
+    },
+    {
+      "source": "examples/cli/stdin/main.tern",
+      "bytes": 330072,
+      "sha256": "38ef34310ade1801d8a6a5fddb3f47cd7a780df2ace3084d11cf7814f43e9454",
+      "exact_stdout": true,
+      "denial_checked": true
+    },
+    {
+      "source": "examples/context_tasks/main.tern",
+      "bytes": 330072,
+      "sha256": "0c594a2b4b315d70ee96b5e0996e718286644d992cb2ddd83316edb9203a4435",
+      "exact_stdout": true,
+      "denial_checked": false
+    }
+  ]
+}

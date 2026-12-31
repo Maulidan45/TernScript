@@ -1,0 +1,60 @@
+{
+  "scope": "local synthetic Todo lifecycle/durability measurement; not production certification",
+  "mode": "sustained-load-rehearsal",
+  "clients": 16,
+  "burst": 32,
+  "server_cpu_seconds": 2.59,
+  "runtime_archive_sha256": "a850e8c1c91ed54028ea0e83f627ed3e80f1f1ab5cc0888402c510b63f6928ba",
+  "wake_poll": false,
+  "candidate": "alpha78-audit-rehearsal",
+  "cli": "ternscript 0.1.0-alpha.78",
+  "cli_sha256": "1454775e0a3ecf99d493a55061e15b595072aced74f19e9c356bc5ad7d2efd85",
+  "todo_source_sha256": "78c93d83d8f42242bb349308515ba6604a06b1810c76a707f46564985e1817d4",
+  "duration_requested_seconds": 30,
+  "restart_every_seconds": 10,
+  "cycle_interval_seconds": 0.05,
+  "started_utc": "2026-12-30T03:06:31.811573+00:00",
+  "requests": 12212,
+  "errors": 0,
+  "cycles": 345,
+  "successful_restarts": 3,
+  "peak_server_rss_bytes": 7573504,
+  "peak_store_bytes": 12328,
+  "samples": [
+    {
+      "elapsed_seconds": 10.115,
+      "interval_requests": 4082,
+      "p50_ms": 3.645,
+      "p95_ms": 8.1718,
+      "p99_ms": 12.3126,
+      "requests": 4082,
+      "peak_server_rss_bytes": 3162112,
+      "peak_store_bytes": 12328
+    },
+    {
+      "elapsed_seconds": 20.207,
+      "interval_requests": 4029,
+      "p50_ms": 3.6395,
+      "p95_ms": 8.7055,
+      "p99_ms": 14.095,
+      "requests": 8111,
+      "peak_server_rss_bytes": 7573504,
+      "peak_store_bytes": 12328
+    },
+    {
+      "elapsed_seconds": 30.093,
+      "interval_requests": 4101,
+      "p50_ms": 3.5584,
+      "p95_ms": 8.2168,
+      "p99_ms": 11.3724,
+      "requests": 12212,
+      "peak_server_rss_bytes": 7573504,
+      "peak_store_bytes": 12328
+    }
+  ],
+  "status": "pass",
+  "test_executable_sha256": "c7b3e66db54c913066333287dd665e29254ea428147cb69c8f6be3d08f90abe1",
+  "exact_final_snapshot": true,
+  "elapsed_seconds": 30.093,
+  "finished_utc": "2026-12-30T03:07:02.401528+00:00"
+}

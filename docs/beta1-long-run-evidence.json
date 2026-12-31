@@ -1,0 +1,55 @@
+{
+  "status": "pass",
+  "scope": "single process, local synthetic SQLite app, no restarts or public traffic",
+  "seconds_requested": 60,
+  "version": "ternscript 0.1.0-beta.1",
+  "binary_sha256": "91019a74149212f3b041aa9e46e4c96c9d84bc0e539338b20089f17b6c7488e5",
+  "runtime_sha256": "6309dcccbce28c4695c11a2a9e2f6c515afb01c212f1d57c4f26ede08969e4a1",
+  "clients": 32,
+  "workers": 4,
+  "requests": 107076,
+  "errors": 0,
+  "restarts": 0,
+  "samples": [
+    {
+      "seconds": 10.009,
+      "requests": 15219,
+      "rss_bytes": 3284992,
+      "sample_p95_ms": 26.9635
+    },
+    {
+      "seconds": 20.013,
+      "requests": 31881,
+      "rss_bytes": 3293184,
+      "sample_p95_ms": 24.8409
+    },
+    {
+      "seconds": 30.059,
+      "requests": 49987,
+      "rss_bytes": 3293184,
+      "sample_p95_ms": 22.2583
+    },
+    {
+      "seconds": 40.088,
+      "requests": 67699,
+      "rss_bytes": 3293184,
+      "sample_p95_ms": 21.9204
+    },
+    {
+      "seconds": 50.113,
+      "requests": 87116,
+      "rss_bytes": 3293184,
+      "sample_p95_ms": 19.0291
+    }
+  ],
+  "server_pid": 1997,
+  "server_start_ticks": 4031173,
+  "initial_rss_bytes": 3194880,
+  "elapsed_seconds": 60.071,
+  "peak_rss_bytes": 3297280,
+  "cycles": 816,
+  "exact_final_snapshot": true,
+  "final_snapshot_sha256": "217f8f6c366cc1b29128e8318d51b066332a0999d05c6d38760b3e1cb95a901f",
+  "continuous_server_pid": 1997,
+  "graceful_exit": true
+}

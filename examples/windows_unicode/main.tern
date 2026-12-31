@@ -1,0 +1,11 @@
+use std.text
+use std.json
+print("Indonesia — é 中文 العربية 日本語 🌊")
+let count=42
+print("Unicode {count}: café — 🌊")
+let txt=text.new("Text — café 中文 العربية 🌊")
+text.print(txt)
+print(42)
+let doc=text.new("{\"name\":\"Éka 🌊\"}")
+let name=json.get_text(doc,"/name")
+text.print(name)

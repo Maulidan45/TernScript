@@ -1,0 +1,9 @@
+use model as m
+use model as other
+let p:m.Pair = m.Pair(left:19,right:23)
+let pairs:Array<other.Pair,1> = [p]
+let value:Option<m.Pair> = Some(pairs[0])
+match value {
+ Some(q)=>print(other.total(q))
+ None=>print(0)
+}

@@ -1,0 +1,7 @@
+[project]
+name = "firestore-cloud-example"
+version = "0.1.0"
+
+[permissions]
+database_firestore_cloud = "your-project-id"
+database_firestore_cloud_auth = "firebase_id"

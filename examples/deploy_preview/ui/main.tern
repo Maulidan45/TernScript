@@ -1,0 +1,10 @@
+use std.ui
+fn add() {
+    ui.set_state("number", ui.read_state("number") + 1)
+}
+ui.create("root","h2","title","TernScript WebAssembly")
+ui.state_int("number",0)
+ui.create("root","output","value","")
+ui.bind_int("value","number")
+ui.create("root","button","increase","Tambah")
+ui.on_click("increase",add)

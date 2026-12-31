@@ -1,0 +1,23 @@
+use std.text
+use std.collections
+own struct Message {
+ body: Text
+ count: Int
+ values: List<Int>
+}
+fn create()->Message{
+ return Message(body:text.new("Halo🌊"),count:42,values:collections.list(2,3))
+}
+fn work(){
+ let m=create()
+ let {body:title, count, values}=move(m)
+ text.print(title)
+ print(count)
+ print(values[0]+values[1])
+ let unused=create()
+ let {body:_, count:other, values:_}=move(unused)
+ print(other)
+}
+work()
+assert(text.live()==0)
+assert(collections.live()==0)

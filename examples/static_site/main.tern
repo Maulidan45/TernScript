@@ -1,0 +1,19 @@
+use std.text
+use std.json
+
+fn render() {
+    let first=text.new("Build native, ")
+    let last=text.new("render static 🌊")
+    let heading=text.concat(first,last)
+    let escaped_heading=json.quote(heading)
+    let literal=text.new("Data stays literal: <img src=x onerror=alert(1)> & O'Reilly")
+    let escaped_literal=json.quote(literal)
+    var doc=text.new("{\"pages\":[{\"slug\":\"about\",\"title\":\"About\",\"heading\":\"About this demo\",\"paragraphs\":[\"Generated from a compiled TernScript program. No JavaScript is needed.\"]},{\"slug\":\"index\",\"title\":\"Home\",\"heading\":")
+    text.append_text(doc,escaped_heading)
+    text.append(doc,",\"paragraphs\":[")
+    text.append_text(doc,escaped_literal)
+    text.append(doc,",\"Native generation, static delivery.\"]}]}")
+    text.print(doc)
+}
+render()
+assert(text.live()==0)

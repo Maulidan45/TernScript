@@ -1,0 +1,13 @@
+use std.db
+
+db.mongo_open("ledger")
+let created = db.mongo_insert_int("scores", "casdemo", 10)
+print(created)
+print(db.mongo_update_int("scores", "casdemo", 10, 20))
+print(db.mongo_get_int("scores", "casdemo"))
+print(db.mongo_delete_int("scores", "casdemo", 20))
+
+print(db.mongo_insert_bool("scores", "flagdemo", true))
+print(db.mongo_get_bool("scores", "flagdemo"))
+print(db.mongo_update_bool("scores", "flagdemo", true, false))
+print(db.mongo_delete_bool("scores", "flagdemo", false))

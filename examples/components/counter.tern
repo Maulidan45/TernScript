@@ -1,0 +1,17 @@
+use std.ui
+
+fn advance(instance:Int) {
+    let keys=["left_count","right_count"]
+    let key=keys[instance]
+    ui.set_state(key,ui.read_state(key)+1)
+}
+
+// Reusable component constructor and one shared typed event handler.
+pub fn mount(parent:String,card:String,label:String,value:String,button:String,key:String,title:String,instance:Int)->Unit {
+    ui.create(parent,"section",card,"")
+    ui.create(card,"h2",label,title)
+    ui.create(card,"output",value,"0")
+    ui.create(card,"button",button,"Tambah")
+    ui.bind_int(value,key)
+    ui.on_click_int(button,instance,advance)
+}

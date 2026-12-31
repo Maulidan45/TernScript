@@ -1,0 +1,3 @@
+[permissions]
+database_store="ledger"
+network_listen=["127.0.0.1:8099"]

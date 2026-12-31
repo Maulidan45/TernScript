@@ -1,0 +1,19 @@
+use std.ui
+
+fn advance() {
+    let n=ui.read_state("counter")
+    if n==9223372036854775807 {
+        ui.set_text("tern-status","Batas maksimum Int")
+    } else {
+        ui.set_state("counter",n+1)
+        ui.set_text("tern-status","Aktif")
+    }
+}
+
+// Reuse the native SSR DOM instead of reconstructing it.
+let initial=ui.get_int("tern-count")
+ui.state_int("counter",initial)
+ui.bind_int("tern-count","counter")
+ui.on_click("tern-inc",advance)
+ui.enabled("tern-inc",true)
+ui.set_text("tern-status","Aktif")

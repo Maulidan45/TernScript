@@ -1,0 +1,7 @@
+[project]
+name = "firestore-write-example"
+version = "0.1.0"
+
+[permissions]
+database_firestore_emulator = "demo-ternscript"
+database_firestore_emulator_write = true

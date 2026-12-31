@@ -1,0 +1,19 @@
+use std.task
+async fn receiver() {
+ let first=await task.recv_for(0,0)
+ match first {
+  Some(v)=>assert(false)
+  None=>print("timeout")
+ }
+ let second=await task.recv_for(0,2000)
+ await task.sleep(0)
+ match second {
+  Some(v)=>print(v)
+  None=>assert(false)
+ }
+}
+async fn sender() {
+ await task.sleep(2)
+ await task.send(0,42)
+}
+print(task.run(receiver,sender))

@@ -1,0 +1,13 @@
+{
+  "scope": "lossless full archive transport only, not smaller installed files",
+  "source_zip": "ternscript-0.1.0-alpha.55.zip",
+  "source_sha256": "1e9e5f709f3aee17fed37a6c43a82faad8ef3d9f3ec18b19e5010d3480e77e3b",
+  "source_bytes": 88583061,
+  "solid_archive": "ternscript-0.1.0-alpha.55.tar.zst",
+  "solid_archive_sha256": "71f408fccce79682fa13f7c38d9a11282357b4513ef48837b74f0ae834022206",
+  "solid_archive_bytes": 27320083,
+  "reduction_percent": 69.159,
+  "files_verified": 6351,
+  "expanded_file_bytes": 333527976,
+  "all_paths_sha256_sizes_permissions_identical": true
+}

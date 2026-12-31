@@ -1,0 +1,9 @@
+use std.task
+use std.text
+async fn worker() {
+    await task.sleep(1)
+    print(7)
+}
+print(task.run(worker))
+let msg=text.new("After task")
+text.print(msg)

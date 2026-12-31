@@ -1,0 +1,57 @@
+{
+  "scope": "ARM64 Linux developer CLI startup, checks and ARM64 native code execution under QEMU user emulation; not native ARM hardware",
+  "cli_bytes": 2099656,
+  "sha256": "f179dc24b66c5569db9fb4b13ac72c3f265c794943c030d976ed9a626464093e",
+  "version": "ternscript 0.1.0-alpha.60",
+  "cases": [
+    {
+      "source": "examples/hello.tern",
+      "bytes": 67552,
+      "sha256": "6ed731ad631cc890c658e6fcf95e61120e7809e676842189b39196fb8b28bb62",
+      "exact_stdout": true
+    },
+    {
+      "source": "examples/calculator.tern",
+      "bytes": 67552,
+      "sha256": "613b9c871010adbf9d9a17369bdc7fe2ac758df775f418c42777251d31b7d9b7",
+      "exact_stdout": true
+    },
+    {
+      "source": "examples/control.tern",
+      "bytes": 67552,
+      "sha256": "e60004eb59f3f6c2368317fe5e2f632592f70113b5ff62d64153a46a700d40b3",
+      "exact_stdout": true
+    },
+    {
+      "source": "examples/module_project/main.tern",
+      "bytes": 67552,
+      "sha256": "a3413b7880681f3e0bfda644f49bd555c13e9e2d2eb25f287fa60484546ce616",
+      "exact_stdout": true
+    },
+    {
+      "source": "tests/language/arithmetic.tern",
+      "bytes": 67480,
+      "sha256": "9e40b918d87edcf01b7dd68d229ce95d81d03b0286c5f9c0e98136489f9c1aa4",
+      "exact_stdout": true
+    },
+    {
+      "source": "tests/language/nested.tern",
+      "bytes": 67552,
+      "sha256": "0a96e4ab8728e2d3d67f3135355173c08c377432618f77f4b1dc33445c432946",
+      "exact_stdout": true
+    },
+    {
+      "source": "tests/language/ownership.tern",
+      "bytes": 67480,
+      "sha256": "9e40b918d87edcf01b7dd68d229ce95d81d03b0286c5f9c0e98136489f9c1aa4",
+      "exact_stdout": true
+    },
+    {
+      "source": "tests/language/variants.tern",
+      "bytes": 67480,
+      "sha256": "9e40b918d87edcf01b7dd68d229ce95d81d03b0286c5f9c0e98136489f9c1aa4",
+      "exact_stdout": true
+    }
+  ],
+  "wasm_bytes": 164
+}

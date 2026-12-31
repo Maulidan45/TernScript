@@ -1,0 +1,219 @@
+{
+  "hybrid": {
+    "cold": {
+      "requests": 7,
+      "transfer_bytes": 61943,
+      "encoded_body_bytes": 59843,
+      "decoded_body_bytes": 59843,
+      "resources": [
+        {
+          "path": "/",
+          "transfer": 725,
+          "encoded": 425,
+          "decoded": 425
+        },
+        {
+          "path": "/style.css",
+          "transfer": 1030,
+          "encoded": 730,
+          "decoded": 730
+        },
+        {
+          "path": "/app.mjs",
+          "transfer": 1153,
+          "encoded": 853,
+          "decoded": 853
+        },
+        {
+          "path": "/tern-host.mjs",
+          "transfer": 45623,
+          "encoded": 45323,
+          "decoded": 45323
+        },
+        {
+          "path": "/contract-client.mjs",
+          "transfer": 9341,
+          "encoded": 9041,
+          "decoded": 9041
+        },
+        {
+          "path": "/contracts.json",
+          "transfer": 1544,
+          "encoded": 1244,
+          "decoded": 1244
+        },
+        {
+          "path": "/app.wasm",
+          "transfer": 2527,
+          "encoded": 2227,
+          "decoded": 2227
+        }
+      ]
+    },
+    "reload": {
+      "requests": 7,
+      "transfer_bytes": 61943,
+      "encoded_body_bytes": 59843,
+      "decoded_body_bytes": 59843,
+      "resources": [
+        {
+          "path": "/",
+          "transfer": 725,
+          "encoded": 425,
+          "decoded": 425
+        },
+        {
+          "path": "/style.css",
+          "transfer": 1030,
+          "encoded": 730,
+          "decoded": 730
+        },
+        {
+          "path": "/app.mjs",
+          "transfer": 1153,
+          "encoded": 853,
+          "decoded": 853
+        },
+        {
+          "path": "/tern-host.mjs",
+          "transfer": 45623,
+          "encoded": 45323,
+          "decoded": 45323
+        },
+        {
+          "path": "/contract-client.mjs",
+          "transfer": 9341,
+          "encoded": 9041,
+          "decoded": 9041
+        },
+        {
+          "path": "/contracts.json",
+          "transfer": 1544,
+          "encoded": 1244,
+          "decoded": 1244
+        },
+        {
+          "path": "/app.wasm",
+          "transfer": 2527,
+          "encoded": 2227,
+          "decoded": 2227
+        }
+      ]
+    }
+  },
+  "todo": {
+    "cold": {
+      "requests": 8,
+      "transfer_bytes": 71127,
+      "encoded_body_bytes": 68727,
+      "decoded_body_bytes": 68727,
+      "resources": [
+        {
+          "path": "/",
+          "transfer": 595,
+          "encoded": 295,
+          "decoded": 295
+        },
+        {
+          "path": "/style.css",
+          "transfer": 2781,
+          "encoded": 2481,
+          "decoded": 2481
+        },
+        {
+          "path": "/app.mjs",
+          "transfer": 946,
+          "encoded": 646,
+          "decoded": 646
+        },
+        {
+          "path": "/tern-host.mjs",
+          "transfer": 45623,
+          "encoded": 45323,
+          "decoded": 45323
+        },
+        {
+          "path": "/contract-client.mjs",
+          "transfer": 9341,
+          "encoded": 9041,
+          "decoded": 9041
+        },
+        {
+          "path": "/contracts.json",
+          "transfer": 2647,
+          "encoded": 2347,
+          "decoded": 2347
+        },
+        {
+          "path": "/app.wasm",
+          "transfer": 8830,
+          "encoded": 8530,
+          "decoded": 8530
+        },
+        {
+          "path": "/summary/0",
+          "transfer": 364,
+          "encoded": 64,
+          "decoded": 64
+        }
+      ]
+    },
+    "reload": {
+      "requests": 8,
+      "transfer_bytes": 71127,
+      "encoded_body_bytes": 68727,
+      "decoded_body_bytes": 68727,
+      "resources": [
+        {
+          "path": "/",
+          "transfer": 595,
+          "encoded": 295,
+          "decoded": 295
+        },
+        {
+          "path": "/style.css",
+          "transfer": 2781,
+          "encoded": 2481,
+          "decoded": 2481
+        },
+        {
+          "path": "/app.mjs",
+          "transfer": 946,
+          "encoded": 646,
+          "decoded": 646
+        },
+        {
+          "path": "/tern-host.mjs",
+          "transfer": 45623,
+          "encoded": 45323,
+          "decoded": 45323
+        },
+        {
+          "path": "/contract-client.mjs",
+          "transfer": 9341,
+          "encoded": 9041,
+          "decoded": 9041
+        },
+        {
+          "path": "/contracts.json",
+          "transfer": 2647,
+          "encoded": 2347,
+          "decoded": 2347
+        },
+        {
+          "path": "/app.wasm",
+          "transfer": 8830,
+          "encoded": 8530,
+          "decoded": 8530
+        },
+        {
+          "path": "/summary/0",
+          "transfer": 364,
+          "encoded": 64,
+          "decoded": 64
+        }
+      ]
+    }
+  },
+  "limits": "PerformanceResourceTiming in local sandbox-enabled Chrome, actual dev no-store response; includes same-origin API requests by the ready event and HTTP header estimate. No CDN, compression, or production cache claim."
+}

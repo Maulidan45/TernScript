@@ -1,0 +1,68 @@
+{
+  "scope": "Actual ARM64 Linux runtime under QEMU only (not native hardware)",
+  "cases": [
+    {
+      "source": "examples/text/main.tern",
+      "bytes": 332384,
+      "sha256": "fa8792858e704f0372a2f16c2e14295d39bb5dff18f95e277695968558b27e0e",
+      "exact_stdout": true,
+      "denial_checked": false
+    },
+    {
+      "source": "examples/collections_dynamic/main.tern",
+      "bytes": 332384,
+      "sha256": "dfde70ebcbd67831f0a06e70ca4f813fcbfafb36ef80bd773f7d198cfb39ccad",
+      "exact_stdout": true,
+      "denial_checked": false
+    },
+    {
+      "source": "examples/collections_typed/main.tern",
+      "bytes": 332384,
+      "sha256": "5bec05aab898e0c3b5d89b90269862901f32aaf0dc498d6666db1ce8c084da47",
+      "exact_stdout": true,
+      "denial_checked": false
+    },
+    {
+      "source": "examples/windows_memory_json/main.tern",
+      "bytes": 332384,
+      "sha256": "441cec0f3954c889f9009e34f6082e69c9f78d785dfeea3152b446ae50450a22",
+      "exact_stdout": true,
+      "denial_checked": false
+    },
+    {
+      "source": "examples/cli/main.tern",
+      "bytes": 332384,
+      "sha256": "d4a1f0816c28b9ae1c31f4bcab6be613a16dffe9694486886c3b1294f57a5345",
+      "exact_stdout": true,
+      "denial_checked": true
+    },
+    {
+      "source": "examples/cli/stdin/main.tern",
+      "bytes": 332384,
+      "sha256": "be9463ef57776de731fb819f7962f830c697171b4d49c75311a5ee8b5137449f",
+      "exact_stdout": true,
+      "denial_checked": true
+    },
+    {
+      "source": "examples/context_tasks/main.tern",
+      "bytes": 332384,
+      "sha256": "891c8005da41138626209947d454c67b61462f5b3e7ac2f49ff8300389df9067",
+      "exact_stdout": true,
+      "denial_checked": false
+    },
+    {
+      "source": "tests/fixtures/async_control/main.tern",
+      "bytes": 332384,
+      "sha256": "c1035ac95f652b184bf18532441187a2a7659768c0fb0a2856a7067b0432b799",
+      "exact_stdout": true,
+      "denial_checked": false
+    },
+    {
+      "source": "tests/fixtures/heap_loans/main.tern",
+      "bytes": 332384,
+      "sha256": "5c3745035f25ea3e01c03e5d61a9574e18e9efe4616e84c43e48f905fd5fc098",
+      "exact_stdout": true,
+      "denial_checked": false
+    }
+  ]
+}

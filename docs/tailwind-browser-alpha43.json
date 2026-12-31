@@ -1,0 +1,13 @@
+{
+  "checks": 29,
+  "tailwind_version": "4.3.5",
+  "chrome": "Google Chrome for Testing 159.0.8154.112",
+  "css_bytes": 6693,
+  "css_gzip_bytes": 2202,
+  "wasm_bytes": 1094,
+  "all_assets_bytes": 50635,
+  "all_assets_estimated_gzip_bytes": 15545,
+  "cold_transfer_bytes": 52135,
+  "reload_transfer_bytes": 52135,
+  "limits": "Actual loopback Chrome, no-store/no compression. gzip per-file estimate, not a production transfer claim. No CDN or Tailwind/Node runtime; static CSS plus standard Wasm host."
+}

@@ -1,0 +1,55 @@
+use std.ui
+use std.api
+use std.text
+
+fn finish(status:Int,body:Text) {
+    assert(text.live()==1)
+    ui.enabled("save",true)
+    ui.enabled("load",true)
+    if status==0 {
+        ui.set_text_owned("output",body)
+        ui.set_text("status","Note synchronized")
+    } else {
+        assert(text.bytes(body)==0)
+        if status==2 {
+            ui.set_text("status","Cancelled locally; verify server")
+        } else {
+            ui.set_text("status","Request failed; check server")
+        }
+    }
+}
+fn start_feedback(code:Int) {
+    if code==0 {
+        ui.enabled("save",false)
+        ui.enabled("load",false)
+        ui.set_text("status","Working…")
+    } else {
+        ui.set_text("status","Busy or invalid request")
+    }
+}
+fn save_note() {
+    assert(text.live()==0)
+    let input=ui.read_text("entry")
+    let code=api.post_text("write",42,input,finish)
+    assert(text.live()==1)
+    start_feedback(code)
+}
+fn load_note() {
+    assert(text.live()==0)
+    start_feedback(api.get_text("read",42,finish))
+}
+fn cancel_note() {
+    api.cancel()
+}
+ui.create("root","h1","title","TernScript — Persistent Notes")
+ui.create("root","p","subtitle","Text from WebAssembly to native HTTP and TernDB")
+ui.input_text("root","entry","Halo 🌊")
+ui.create("root","button","save","Save")
+ui.create("root","button","load","Load")
+ui.create("root","button","cancel","Cancel")
+ui.create("root","p","output","")
+ui.create("root","p","status","Ready")
+ui.on_click("save",save_note)
+ui.on_click("load",load_note)
+ui.on_click("cancel",cancel_note)
+assert(text.live()==0)

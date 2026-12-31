@@ -1,0 +1,94 @@
+{
+  "scope": "Windows x64 PE cross-link only; NOT actual Windows runtime execution",
+  "clang": "clang version 19.1.7 (https://github.com/llvm/llvm-project.git cd708029e0b2869e80abe31ddb175f7c35361f90)",
+  "examples": [
+    {
+      "source": "examples/hello.tern",
+      "exe": "hello.exe",
+      "size": 11776,
+      "dll_imports": [
+        "msvcrt.dll",
+        "KERNEL32.dll"
+      ],
+      "sha256": "cfc85a002069523f687862c7ba30d615f5a157a9d2753825626408934bd5480c",
+      "ASLR_DEP_high_entropy": true
+    },
+    {
+      "source": "examples/calculator.tern",
+      "exe": "calculator.exe",
+      "size": 12288,
+      "dll_imports": [
+        "msvcrt.dll",
+        "KERNEL32.dll"
+      ],
+      "sha256": "f3859fce7c236cd79ed46ab96d5f154b9160fde80cb4fc78aa79497cb46c2f15",
+      "ASLR_DEP_high_entropy": true
+    },
+    {
+      "source": "examples/control.tern",
+      "exe": "control.exe",
+      "size": 12288,
+      "dll_imports": [
+        "msvcrt.dll",
+        "KERNEL32.dll"
+      ],
+      "sha256": "e7d67e05ad3c67dfb48ff8932e40d7e0c454f5b2a078166330b0fe8b09e8b592",
+      "ASLR_DEP_high_entropy": true
+    },
+    {
+      "source": "examples/module_project/main.tern",
+      "exe": "main.exe",
+      "size": 12288,
+      "dll_imports": [
+        "msvcrt.dll",
+        "KERNEL32.dll"
+      ],
+      "sha256": "63201950b202367fd7d7cf04ad807921b5dc147991f1d01318364636668f8ec6",
+      "ASLR_DEP_high_entropy": true
+    },
+    {
+      "source": "tests/language/arithmetic.tern",
+      "exe": "arithmetic.exe",
+      "size": 11776,
+      "dll_imports": [
+        "msvcrt.dll",
+        "KERNEL32.dll"
+      ],
+      "sha256": "c5abe56ed6c0eea92e4933e000c570f6fdd25ac3c1ea6f2fce73165461d09a79",
+      "ASLR_DEP_high_entropy": true
+    },
+    {
+      "source": "tests/language/nested.tern",
+      "exe": "nested.exe",
+      "size": 12800,
+      "dll_imports": [
+        "msvcrt.dll",
+        "KERNEL32.dll"
+      ],
+      "sha256": "bb805e2e3e79e83ac2e3932ac9ab02f7f6346016a42286e36fdaf91e36990590",
+      "ASLR_DEP_high_entropy": true
+    },
+    {
+      "source": "tests/language/ownership.tern",
+      "exe": "ownership.exe",
+      "size": 11776,
+      "dll_imports": [
+        "msvcrt.dll",
+        "KERNEL32.dll"
+      ],
+      "sha256": "3062364062fd9759f57d9758cda47b326808b89713f7676629009dffad84b839",
+      "ASLR_DEP_high_entropy": true
+    },
+    {
+      "source": "tests/language/variants.tern",
+      "exe": "variants.exe",
+      "size": 11776,
+      "dll_imports": [
+        "msvcrt.dll",
+        "KERNEL32.dll"
+      ],
+      "sha256": "74b512812d6636751af28f854093917933e616c861fb107231995a2af15df4f8",
+      "ASLR_DEP_high_entropy": true
+    }
+  ]
+}

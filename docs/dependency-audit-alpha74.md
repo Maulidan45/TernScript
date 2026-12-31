@@ -1,0 +1,2 @@
+# Alpha.74 lockfile audit
+Fresh local cargo-audit 0.23.0 scan against pinned RustSec advisory DB commit 68db7fdd9c65f5d46021dca513da4ed7bc3771a7 (1709 advisories); 82 dependency records, zero known vulnerability advisories and zero informational warnings. External dependency records identical to alpha.73. Cargo.lock SHA256 a90613b5ea11227dff135fb7cb57c2ab7a9e29c5756adce956c4b3731a9e1306. Yank status was not checked (offline). Not an independent application/security audit.

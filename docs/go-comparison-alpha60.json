@@ -1,0 +1,120 @@
+{
+  "scope": "same-host loopback HTTP/1.1 JSON GET, connection close, no TLS/DB, exact client response validation; 3 alternating rounds, not production superiority; Go CGO disabled stripped, Tern release profile for API throughput, size profile for Hello, dynamically linked to OS libc, Tern bounded worker pool vs Go standard net/http; not identical implementations or security policy",
+  "version": {
+    "go": "go version go1.27.5 linux/amd64",
+    "ternscript": "ternscript 0.1.0-alpha.60"
+  },
+  "server_cores": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "client_cores": [
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "workers": 4,
+  "clients": 16,
+  "requests_per_client": 128,
+  "warmup_per_run": 64,
+  "binary_sizes": {
+    "go-hello": {
+      "bytes": 1306784,
+      "dynamic": false
+    },
+    "tern-hello": {
+      "bytes": 14376,
+      "dynamic": true
+    },
+    "go-http": {
+      "bytes": 6574240,
+      "dynamic": false
+    },
+    "tern-http": {
+      "bytes": 1878536,
+      "dynamic": true
+    }
+  },
+  "runs": [
+    {
+      "language": "TernScript",
+      "round": 1,
+      "requests": 2048,
+      "errors": 0,
+      "rps": 1084.04,
+      "p50_ms": 10.821,
+      "p95_ms": 37.081,
+      "p99_ms": 52.781,
+      "observed_peak_rss_kib": 1672,
+      "server_cpu_s_including_warmup_start_shutdown": 0.9028
+    },
+    {
+      "language": "Go",
+      "round": 1,
+      "requests": 2048,
+      "errors": 0,
+      "rps": 1320.15,
+      "p50_ms": 9.568,
+      "p95_ms": 26.505,
+      "p99_ms": 39.565,
+      "observed_peak_rss_kib": 12508,
+      "server_cpu_s_including_warmup_start_shutdown": 1.2537
+    },
+    {
+      "language": "Go",
+      "round": 2,
+      "requests": 2048,
+      "errors": 0,
+      "rps": 1033.13,
+      "p50_ms": 12.307,
+      "p95_ms": 35.735,
+      "p99_ms": 51.766,
+      "observed_peak_rss_kib": 12540,
+      "server_cpu_s_including_warmup_start_shutdown": 1.5546
+    },
+    {
+      "language": "TernScript",
+      "round": 2,
+      "requests": 2048,
+      "errors": 0,
+      "rps": 1033.35,
+      "p50_ms": 12.271,
+      "p95_ms": 34.651,
+      "p99_ms": 47.295,
+      "observed_peak_rss_kib": 1676,
+      "server_cpu_s_including_warmup_start_shutdown": 0.8888
+    },
+    {
+      "language": "TernScript",
+      "round": 3,
+      "requests": 2048,
+      "errors": 0,
+      "rps": 628.82,
+      "p50_ms": 17.036,
+      "p95_ms": 68.099,
+      "p99_ms": 141.621,
+      "observed_peak_rss_kib": 1676,
+      "server_cpu_s_including_warmup_start_shutdown": 1.3755
+    },
+    {
+      "language": "Go",
+      "round": 3,
+      "requests": 2048,
+      "errors": 0,
+      "rps": 1241.1,
+      "p50_ms": 10.434,
+      "p95_ms": 28.085,
+      "p99_ms": 39.551,
+      "observed_peak_rss_kib": 12264,
+      "server_cpu_s_including_warmup_start_shutdown": 1.3099
+    }
+  ],
+  "median_rps": {
+    "TernScript": 1033.35,
+    "Go": 1241.1
+  }
+}

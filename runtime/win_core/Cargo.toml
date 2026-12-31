@@ -1,0 +1,12 @@
+[package]
+name = "tern-win-core"
+version = "1.0.0"
+edition = "2021"
+license = "Apache-2.0"
+[lib]
+name = "tern_win_core"
+crate-type = ["staticlib"]
+[target.'cfg(windows)'.dependencies]
+libc = "=0.2.192"
+serde_json = "=1.0.157"
+tern-json-core = { path = "../json", version = "=1.0.0" }

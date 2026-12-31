@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TernScript WebAssembly demo</title>
+<h1>TernScript</h1>
+<p>Native WebAssembly output</p>
+<button id="run">Run program</button>
+<pre id="output" aria-live="polite"></pre>
+<script type="module">
+import { instantiateTern } from './tern-host.mjs';
+const output = document.getElementById('output');
+const button = document.getElementById('run');
+button.addEventListener('click', async () => {
+  button.disabled = true; output.textContent = '';
+  try {
+    const response = await fetch('./app.wasm');
+    if (!response.ok) throw new Error('Cannot load app.wasm');
+    const app = await instantiateTern(await response.arrayBuffer(), s => output.textContent += s);
+    app.run();
+  } catch (e) { output.textContent = String(e); }
+  finally { button.disabled = false; }
+});
+</script>
+</html>

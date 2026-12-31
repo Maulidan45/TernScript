@@ -1,0 +1,5 @@
+use std.db
+
+db.firestore_open("demo-ternscript")
+print(db.firestore_insert_int("scores", "newrecord", 31))
+print(db.firestore_get_int("scores", "newrecord"))

@@ -1,0 +1,11 @@
+use std.io
+use std.text
+
+fn main() {
+    for i in 0..io.arg_count() {
+        let value=io.arg(i)
+        let normalized=text.replace(value,"Tern","TernScript")
+        text.print(normalized)
+    }
+    assert(text.live()==0)
+}
