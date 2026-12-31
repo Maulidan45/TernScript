@@ -7,7 +7,7 @@ function Safe-ArgumentPath([string]$p) {
     return [IO.Path]::IsPathRooted($p) -and $p -notmatch '[\x00-\x1f"%!&|<>^]'
 }
 function Installed-TernVersion([string]$output) {
-    if ($output -match '(?im)^akalira\.ternscript@(\d+)\.(\d+)\.(\d+)(?:\s|$)') {
+    if ($output -match '(?im)^ternscript\.ternscript@(\d+)\.(\d+)\.(\d+)(?:\s|$)') {
         return [version]::new([int]$Matches[1],[int]$Matches[2],[int]$Matches[3])
     }
     return $null
@@ -15,6 +15,7 @@ function Installed-TernVersion([string]$output) {
 function Invoke-EditorCli([string]$cli,[string]$mode,[string]$package) {
     if (-not (Safe-ArgumentPath $cli)) { return @{Code=-1;Output=''} }
     $args='--list-extensions --show-versions'
+    if ($mode -ceq 'uninstall-legacy') { $args='--uninstall-extension akalira.ternscript' }
     if ($mode -ceq 'install') {
         if (-not (Safe-ArgumentPath $package)) { return @{Code=-1;Output=''} }
         $args='--install-extension "'+$package+'"'
@@ -81,15 +82,29 @@ function Get-EditorCandidates {
         }
     }
 }
+function Migrate-TernLegacy([string]$name,[string]$path,[string]$package,[string]$output) {
+    if ($output -notmatch '(?im)^akalira\.ternscript@(\d+)\.(\d+)\.(\d+)(?:\s|$)') { return }
+    $legacy=[version]::new([int]$Matches[1],[int]$Matches[2],[int]$Matches[3])
+    if ($legacy -gt [version]'0.1.83' -or (Installed-TernVersion $output) -lt [version]'0.1.84') { return }
+    $removed=Invoke-EditorCli $path 'uninstall-legacy' $package
+    if ($removed.Code -eq 0) {
+        $current=Invoke-EditorCli $path 'list' $package
+        if ($current.Code -eq 0 -and (Installed-TernVersion $current.Output) -ge [version]'0.1.84' -and $current.Output -notmatch '(?im)^akalira\.ternscript(?:@|\s|$)') {
+            Write-Host "${name}: previous TernScript extension migrated."; return
+        }
+    }
+    Write-Host "${name}: previous extension removal was not verified; new installation preserved."
+}
 function Install-TernEditor([string]$name,[string]$path,[string]$package) {
-    $version=[version]'0.1.83'
+    $version=[version]'0.1.84'
     $r=Invoke-EditorCli $path 'list' $package
     if ($r.Code -ne 0) { Write-Host "${name}: extension CLI unavailable; skipped."; return $false }
     $existing=Installed-TernVersion $r.Output
     if ($null -ne $existing -and $existing -ge $version) {
+        Migrate-TernLegacy $name $path $package $r.Output
         Write-Host "${name}: TernScript already installed ($existing); skipped."; return $false
     }
-    if ($null -eq $existing -and $r.Output -match '(?im)^akalira\.ternscript(?:@|\s|$)') {
+    if ($null -eq $existing -and $r.Output -match '(?im)^ternscript\.ternscript(?:@|\s|$)') {
         Write-Host "${name}: unknown existing version; skipped rather than overwrite."; return $false
     }
     $r=Invoke-EditorCli $path 'install' $package
@@ -97,6 +112,7 @@ function Install-TernEditor([string]$name,[string]$path,[string]$package) {
         $r=Invoke-EditorCli $path 'list' $package
         $installed=Installed-TernVersion $r.Output
         if ($r.Code -eq 0 -and $null -ne $installed -and $installed -ge $version) {
+            Migrate-TernLegacy $name $path $package $r.Output
             Write-Host "${name}: TernScript extension installed and verified."; return $true
         }
     }
@@ -112,7 +128,7 @@ foreach ($editor in $editors) {
     if ($RequireInstalled) {
         $check=Invoke-EditorCli $editor.Path 'list' $Vsix
         $version=Installed-TernVersion $check.Output
-        if ($check.Code -eq 0 -and $null -ne $version -and $version -ge [version]'0.1.83') { $verified++ }
+        if ($check.Code -eq 0 -and $null -ne $version -and $version -ge [version]'0.1.84') { $verified++ }
     }
 }
 if ($editors.Count -eq 0) { Write-Host 'No supported editor CLI found. No editor settings changed.' }

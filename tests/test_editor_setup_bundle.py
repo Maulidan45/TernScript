@@ -14,7 +14,7 @@ s=pathlib.Path(os.environ['MOCK_STATE'])
 args=sys.argv[1:]
 with (s/'calls').open('a') as f:f.write(repr(args)+'\\n')
 if args==['--list-extensions','--show-versions']:
- if (s/'installed').exists():print('akalira.ternscript@0.1.83')
+ if (s/'installed').exists():print('ternscript.ternscript@0.1.84')
 elif len(args)==2 and args[0]=='--install-extension':
  assert pathlib.Path(args[1]).is_file()
  (s/'installed').touch()

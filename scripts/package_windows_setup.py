@@ -17,7 +17,7 @@ parser.add_argument("--editor-vsix",type=pathlib.Path,help="Exact built TernScri
 args=parser.parse_args()
 if args.editor_vsix is None:
     subprocess.run([sys.executable,str(ROOT/"scripts/build_vsix.py")],check=True)
-    args.editor_vsix=ROOT/"dist/ternscript-0.1.83.vsix"
+    args.editor_vsix=ROOT/"dist/ternscript-0.1.84.vsix"
 assert re.fullmatch(r"[0-9a-f]{40}",args.source_commit)
 out=args.output_dir.resolve()
 assert not out.is_relative_to(ROOT)
@@ -79,7 +79,7 @@ with zipfile.ZipFile(product) as z:
 product_hash=sha(product)
 launcher=out/"ternscript-launcher.exe"
 bootstrap=out/"TernScript-1.0.0-setup.exe"
-repair=out/"TernScript-Antigravity-Repair.exe"
+repair=out/"TernScript-Editor-Update.exe"
 base=[str(args.rustc.resolve()),"--edition","2021","--target","x86_64-pc-windows-gnu",
       "-C",f"linker={args.linker.resolve()}","-C","opt-level=s","-C","lto=fat",
       "-C","strip=symbols","-C","panic=abort"]
@@ -88,8 +88,8 @@ subprocess.run([*base,str(ROOT/"tools/setup/launcher.rs"),"-o",str(launcher)],ch
 vsix=args.editor_vsix.resolve(strict=True)
 with zipfile.ZipFile(vsix) as z:
     editor=json.loads(z.read("extension/package.json"))
-    assert z.testzip() is None and editor["publisher"]=="akalira" and editor["name"]=="ternscript"
-    assert editor["version"]=="0.1.83" and editor["contributes"]["languages"][0]["extensions"]==[".tern"]
+    assert z.testzip() is None and editor["publisher"]=="ternscript" and editor["name"]=="ternscript"
+    assert editor["version"]=="0.1.84" and editor["contributes"]["languages"][0]["extensions"]==[".tern"]
 env={**os.environ,"TERN_SETUP_PRODUCT":str(product),"TERN_SETUP_PRODUCT_SHA":product_hash,
      "TERN_SETUP_LAUNCHER":str(launcher),"TERN_SETUP_EDITOR_VSIX":str(vsix),"TERN_SETUP_EDITOR_SHA":sha(vsix)}
 subprocess.run([*base,str(ROOT/"tools/setup/bootstrap.rs"),"-o",str(bootstrap)],env=env,check=True)

@@ -42,6 +42,11 @@ class RpcClient {
   async close(){if(!this.dead){try{await Promise.race([this.request('shutdown',null),new Promise(r=>setTimeout(r,1000))]);this.notify('exit');}catch(_){}finally{if(!this.dead)this.proc.kill();}}}
 }
 function activate(context){
+  if (!vscode.workspace.isTrusted) {
+    context.subscriptions.push(vscode.workspace.onDidGrantWorkspaceTrust(()=>activate(context)));
+    return;
+  }
+  if (client) return;
   const diagnostics=vscode.languages.createDiagnosticCollection('ternscript');
   const output=vscode.window.createOutputChannel('TernScript');context.subscriptions.push(diagnostics,output);
   const roots=vscode.workspace.workspaceFolders||[];const first=roots[0]?.uri;
