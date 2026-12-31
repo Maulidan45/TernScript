@@ -1,6 +1,6 @@
 # TernScript editor extension
 
-Local, unpublished extension for VS Code-compatible editors. It provides the official Tern bird icon (no text) for `.tern` files, syntax highlighting, language configuration, full-document compiler diagnostics, basic keyword/function/module completion, typed hover, document symbols and formatting. No npm runtime dependencies or cloud API calls.
+Independent TernScript publisher (`ternscript.ternscript`). Local, unpublished extension for VS Code-compatible editors. It provides the official Tern bird icon (no text) for `.tern` files, syntax highlighting, language configuration, full-document compiler diagnostics, basic keyword/function/module completion, typed hover, document symbols and formatting. No npm runtime dependencies or cloud API calls. In Restricted Mode, only declarative language features are available: the compiler-backed tooling does not start until workspace trust is granted.
 
 ## Install automatically with TernScript Setup
 
@@ -10,7 +10,7 @@ The .tern icon automatically applies to each TernScript file after the extension
 
 ## Manual fallback
 
-1. Download `ternscript-0.1.83.vsix`.
+1. Download `ternscript-0.1.84.vsix`.
 2. In VS Code, open the command palette (Ctrl+Shift+P on Windows/Linux, Cmd+Shift+P on macOS).
 3. Choose **Extensions: Install from VSIX...** and select the downloaded file.
 4. Reload the editor; open a .tern file. Use a file icon theme that respects language default icons (e.g. the standard Seti theme). Themes with their own explicit .tern mapping or disabled icons can override the language default.

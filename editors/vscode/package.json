@@ -2,9 +2,8 @@
   "name": "ternscript",
   "displayName": "TernScript",
   "description": "TernScript language tools: official tern file icon, syntax highlighting and local compiler LSP",
-  "version": "0.1.83",
-  "publisher": "akalira",
-  "preview": true,
+  "version": "0.1.84",
+  "publisher": "ternscript",
   "license": "Apache-2.0",
   "engines": {
     "vscode": "^1.85.0"
@@ -52,5 +51,14 @@
       }
     }
   },
-  "icon": "icons/tern-dark.png"
+  "icon": "icons/tern-dark.png",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "File icons and syntax highlighting are available without trust. Compiler-backed language features require a trusted workspace.",
+      "restrictedConfigurations": [
+        "ternscript.path"
+      ]
+    }
+  }
 }
