@@ -4,7 +4,7 @@
 Inputs are exact, already built Windows PE/static archives and a matching
 license-bearing Linux core release. No network or GitHub Actions are used.
 """
-import argparse, hashlib, io, json, os, pathlib, re, stat, subprocess, zipfile
+import argparse, hashlib, io, json, os, pathlib, re, stat, subprocess, sys, zipfile
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--build-dir",required=True,type=pathlib.Path)
@@ -13,7 +13,11 @@ parser.add_argument("--output-dir",required=True,type=pathlib.Path)
 parser.add_argument("--source-commit",required=True)
 parser.add_argument("--rustc",required=True,type=pathlib.Path)
 parser.add_argument("--linker",required=True,type=pathlib.Path)
+parser.add_argument("--editor-vsix",type=pathlib.Path,help="Exact built TernScript editor extension VSIX (default: build from source)")
 args=parser.parse_args()
+if args.editor_vsix is None:
+    subprocess.run([sys.executable,str(ROOT/"scripts/build_vsix.py")],check=True)
+    args.editor_vsix=ROOT/"dist/ternscript-0.1.83.vsix"
 assert re.fullmatch(r"[0-9a-f]{40}",args.source_commit)
 out=args.output_dir.resolve()
 assert not out.is_relative_to(ROOT)
@@ -80,8 +84,13 @@ base=[str(args.rustc.resolve()),"--edition","2021","--target","x86_64-pc-windows
       "-C","strip=symbols","-C","panic=abort"]
 assert not launcher.exists() and not bootstrap.exists()
 subprocess.run([*base,str(ROOT/"tools/setup/launcher.rs"),"-o",str(launcher)],check=True)
+vsix=args.editor_vsix.resolve(strict=True)
+with zipfile.ZipFile(vsix) as z:
+    editor=json.loads(z.read("extension/package.json"))
+    assert z.testzip() is None and editor["publisher"]=="akalira" and editor["name"]=="ternscript"
+    assert editor["version"]=="0.1.83" and editor["contributes"]["languages"][0]["extensions"]==[".tern"]
 env={**os.environ,"TERN_SETUP_PRODUCT":str(product),"TERN_SETUP_PRODUCT_SHA":product_hash,
-     "TERN_SETUP_LAUNCHER":str(launcher)}
+     "TERN_SETUP_LAUNCHER":str(launcher),"TERN_SETUP_EDITOR_VSIX":str(vsix),"TERN_SETUP_EDITOR_SHA":sha(vsix)}
 subprocess.run([*base,str(ROOT/"tools/setup/bootstrap.rs"),"-o",str(bootstrap)],env=env,check=True)
 assert launcher.read_bytes()[:2]==b'MZ' and bootstrap.read_bytes()[:2]==b'MZ'
 for p in (product,launcher,bootstrap):

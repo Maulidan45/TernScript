@@ -1,18 +1,56 @@
 {
   "name": "ternscript",
   "displayName": "TernScript",
-  "description": "TernScript preview language tools: syntax highlighting and local compiler LSP",
-  "version": "0.1.82",
+  "description": "TernScript language tools: official tern file icon, syntax highlighting and local compiler LSP",
+  "version": "0.1.83",
   "publisher": "akalira",
   "preview": true,
   "license": "Apache-2.0",
-  "engines": {"vscode": "^1.85.0"},
-  "categories": ["Programming Languages"],
-  "activationEvents": ["onLanguage:ternscript"],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onLanguage:ternscript"
+  ],
   "main": "./extension.js",
   "contributes": {
-    "languages": [{"id":"ternscript","aliases":["TernScript","tern"],"extensions":[".tern"],"configuration":"./language-configuration.json"}],
-    "grammars": [{"language":"ternscript","scopeName":"source.ternscript","path":"./syntaxes/tern.tmLanguage.json"}],
-    "configuration": {"title":"TernScript","properties":{"ternscript.path":{"type":"string","default":"ternscript","description":"Executable path for the local TernScript compiler; use VS Code Remote/WSL for the verified Linux build."}}}
-  }
+    "languages": [
+      {
+        "id": "ternscript",
+        "aliases": [
+          "TernScript",
+          "tern"
+        ],
+        "extensions": [
+          ".tern"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/tern-light.png",
+          "dark": "./icons/tern-dark.png"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "ternscript",
+        "scopeName": "source.ternscript",
+        "path": "./syntaxes/tern.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "title": "TernScript",
+      "properties": {
+        "ternscript.path": {
+          "type": "string",
+          "default": "ternscript",
+          "description": "Path to the installed TernScript compiler executable (Windows or Linux)."
+        }
+      }
+    }
+  },
+  "icon": "icons/tern-dark.png"
 }
