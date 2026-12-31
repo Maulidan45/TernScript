@@ -12,6 +12,9 @@ use std::{
 const PRODUCT: &[u8] = include_bytes!(env!("TERN_SETUP_PRODUCT"));
 const PRODUCT_SHA: &str = env!("TERN_SETUP_PRODUCT_SHA");
 const LAUNCHER: &[u8] = include_bytes!(env!("TERN_SETUP_LAUNCHER"));
+const EDITOR_VSIX: &[u8] = include_bytes!(env!("TERN_SETUP_EDITOR_VSIX"));
+const EDITOR_SHA: &str = env!("TERN_SETUP_EDITOR_SHA");
+const EDITOR_SETUP: &str = include_str!("../../scripts/install-editors-windows.ps1");
 const INSTALLER: &str = include_str!("../../scripts/install-windows.ps1");
 const SETUP: &str = include_str!("../../scripts/setup-windows.ps1");
 
@@ -23,7 +26,7 @@ fn write_new(path: &Path, bytes: &[u8]) -> io::Result<()> {
     file.write_all(bytes)?;
     file.sync_all()
 }
-fn run(reuse: bool) -> io::Result<()> {
+fn run(reuse: bool, editors: bool) -> io::Result<()> {
     let local =
         env::var_os("LOCALAPPDATA").ok_or_else(|| io::Error::other("LOCALAPPDATA missing"))?;
     let root = std::path::PathBuf::from(local);
@@ -101,6 +104,27 @@ fn run(reuse: bool) -> io::Result<()> {
         if !status.success() {
             return Err(io::Error::other("setup did not complete"));
         }
+        if editors {
+            let result = (|| {
+                write_new(&stage.join("ternscript-editor.vsix"), EDITOR_VSIX)?;
+                write_new(&stage.join("install-editors.ps1"), EDITOR_SETUP.as_bytes())?;
+                let status = Command::new(&shell.0)
+                    .env("PSModulePath", &shell.1)
+                    .env("PSModuleAnalysisCachePath", stage.join("ModuleAnalysisCache"))
+                    .env("TERN_SETUP_STAGE", &stage)
+                    .env("TERN_EDITOR_SHA", EDITOR_SHA)
+                    .args(["-NoLogo", "-NoProfile", "-NonInteractive", "-Command",
+                        "$ErrorActionPreference='Stop'; & ([scriptblock]::Create([IO.File]::ReadAllText((Join-Path $env:TERN_SETUP_STAGE 'install-editors.ps1')))) -Vsix (Join-Path $env:TERN_SETUP_STAGE 'ternscript-editor.vsix') -Sha256 $env:TERN_EDITOR_SHA"])
+                    .status()?;
+                if !status.success() {
+                    return Err(io::Error::other("optional editor integration did not complete"));
+                }
+                Ok::<(), io::Error>(())
+            })();
+            if let Err(e) = result {
+                eprintln!("Editor integration skipped: {e}. TernScript compiler remains installed.");
+            }
+        }
         Ok(())
     })();
     if let Err(e) = fs::remove_dir_all(&stage) {
@@ -111,12 +135,15 @@ fn run(reuse: bool) -> io::Result<()> {
 fn main() {
     let mut reuse = false;
     let mut pause = true;
+    let mut editors: Option<bool> = None;
     for arg in env::args().skip(1) {
         match arg.as_str() {
             "--reuse-configured-tools" => reuse = true,
             "--no-pause" => pause = false,
+            "--editor-integration" => editors = Some(true),
+            "--no-editor-integration" => editors = Some(false),
             "--help" => {
-                println!("TernScript Setup 1.0.0\nInstalls for the current Windows user. Missing pinned tools are downloaded once.\nOptional: --reuse-configured-tools (trust the currently configured LLVM, WASI and Node)\nOptional: --no-pause");
+                println!("TernScript Setup 1.0.0\nInstalls for the current Windows user. Missing pinned tools are downloaded once.\nOptional: --reuse-configured-tools (trust the currently configured LLVM, WASI and Node)\nOptional: --editor-integration (install bundled extension in detected compatible editors)\nOptional: --no-editor-integration (skip editor extension)\nOptional: --no-pause");
                 return;
             }
             _ => {
@@ -126,7 +153,21 @@ fn main() {
         }
     }
     println!("TernScript Setup 1.0.0 | Windows x64");
-    let result = run(reuse);
+    let editors = editors.unwrap_or_else(|| {
+        if !pause || !io::stdin().is_terminal() {
+            return false;
+        }
+        print!("Automatically install TernScript language extension and file icon in detected compatible editors? [Y/n] ");
+        if io::stdout().flush().is_err() {
+            return false;
+        }
+        let mut line = String::new();
+        match io::stdin().read_line(&mut line) {
+            Ok(n) if n > 0 => matches!(line.trim().to_ascii_lowercase().as_str(), "" | "y" | "yes"),
+            _ => false,
+        }
+    });
+    let result = run(reuse, editors);
     if let Err(e) = &result {
         eprintln!("Installation stopped: {e}");
     }
