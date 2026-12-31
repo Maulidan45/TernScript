@@ -31,7 +31,8 @@ with tempfile.TemporaryDirectory(prefix="tern-setup-integrity-") as raw:
     require(r.returncode == 0 and "smoke tests passed" in r.stdout, "fresh install failed: "+r.stderr)
     r = setup(True)
     require(r.returncode == 0 and "smoke tests passed" in r.stdout, "optimized clean reinstall failed: "+r.stderr)
-    cli = home / ".local/share/TernScript/versions/1.0.0-all-compact/ternscript"
+    digest = hashlib.sha256((install / "TernScript-1.0.0-linux-x86_64.zip").read_bytes()).hexdigest()
+    cli = home / ".local/share/TernScript/versions" / digest / "1.0.0-all-compact/ternscript"
     launcher = home / ".local/bin/ternscript"
     original, mode = cli.read_bytes(), cli.stat().st_mode
     marker = root / "untrusted-fixture-was-executed"

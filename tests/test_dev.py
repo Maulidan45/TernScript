@@ -32,8 +32,8 @@ def raw(p,request):
  with socket.create_connection(("127.0.0.1",p),timeout=7) as s:
   s.sendall(request.encode());return s.recv(4096)
 class Session:
- def __init__(self,proj,dev,env):
-  self.proc=subprocess.Popen([CLI,"dev",proj,"--port",str(dev)],env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,start_new_session=True)
+ def __init__(self,proj,dev,env,bounded=False):
+  self.proc=subprocess.Popen([CLI,"dev",proj,"--port",str(dev)]+(["--bounded"] if bounded else []),env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,start_new_session=True)
   self.out=[];self.err=[];self.q=queue.Queue()
   def read(stream,lines):
    for line in stream:
@@ -145,9 +145,21 @@ with tempfile.TemporaryDirectory() as d:
   reject(proj,occupied,env,"cannot bind or serve")
   check(available(backend));check(not available(occupied))
  check(wait_closed(backend,dev))
- # Normal backend connection cap drains final proxy response and clean exit.
+ # Default persistent mode exceeds the source's 1-connection limit
+ # and waits without any traffic beyond the legacy 30-second idle timeout.
  source.write_text(original.replace(",100,",",1,"));refresh()
- s=Session(proj,dev,env)
+ for workers in ("1", "2"):
+  s=Session(proj,dev,dict(env,TERN_HTTP_WORKERS=workers))
+  try:
+   s.ready()
+   for _ in range(3):check(request(dev,"/notes/42")[0]==200)
+   time.sleep(32)
+   check(s.proc.poll() is None)
+   check(request(dev,"/notes/42")[0]==200)
+  finally:s.stop()
+  check(wait_closed(backend,dev))
+ # Explicit finite mode drains final proxy response and clean exit.
+ s=Session(proj,dev,dict(env,TERN_HTTP_DEV_SESSION=f"127.0.0.1:{backend}"),bounded=True)
  try:
   s.ready()
   code,body,_=request(dev,"/notes/42");check(code==200 and "Unicode" in body.decode(),(code,body))
