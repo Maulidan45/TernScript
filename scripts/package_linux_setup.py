@@ -9,12 +9,12 @@ p.add_argument("--editor-vsix",type=pathlib.Path,help="Exact built TernScript ed
 a=p.parse_args()
 if a.editor_vsix is None:
     subprocess.run([sys.executable,str(ROOT/"scripts/build_vsix.py")],check=True)
-    a.editor_vsix=ROOT/"dist/ternscript-0.1.83.vsix"
+    a.editor_vsix=ROOT/"dist/ternscript-0.1.84.vsix"
 vsix=a.editor_vsix.read_bytes()
 vsix_hash=hashlib.sha256(vsix).hexdigest()
 with zipfile.ZipFile(a.editor_vsix) as z:
     editor=json.loads(z.read("extension/package.json"))
-    assert z.testzip() is None and editor["publisher"]=="akalira" and editor["name"]=="ternscript" and editor["version"]=="0.1.83"
+    assert z.testzip() is None and editor["publisher"]=="ternscript" and editor["name"]=="ternscript" and editor["version"]=="0.1.84"
 zipdata=a.profile.read_bytes()
 sha=hashlib.sha256(zipdata).hexdigest()
 with zipfile.ZipFile(a.profile) as z:

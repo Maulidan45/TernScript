@@ -2,8 +2,10 @@
 """Optional, user-approved editor integration. No downloads, no force, no project edits."""
 import argparse, hashlib, pathlib, os, re, shutil, subprocess, sys
 EDITORS = ("code", "code-insiders", "codium", "cursor", "windsurf", "antigravity-ide", "antigravity")
-ID = "akalira.ternscript"
-VERSION = (0, 1, 83)
+ID = "ternscript.ternscript"
+VERSION = (0, 1, 84)
+LEGACY_ID = "akalira.ternscript"
+LEGACY_MAX = (0, 1, 83)
 
 def run_cli(command, args):
     try:
@@ -14,9 +16,23 @@ def run_cli(command, args):
     except (OSError, subprocess.TimeoutExpired):
         return -1, ""
 
-def installed_version(output):
-    m = re.search(r"(?im)^"+re.escape(ID)+r"@(\d+)\.(\d+)\.(\d+)(?:\s|$)", output)
+def installed_version(output, extension_id=ID):
+    m = re.search(r"(?im)^"+re.escape(extension_id)+r"@(\d+)\.(\d+)\.(\d+)(?:\s|$)", output)
     return tuple(map(int, m.groups())) if m else None
+
+def migrate_legacy(command, output, editor):
+    legacy = installed_version(output, LEGACY_ID)
+    if legacy is None or legacy > LEGACY_MAX:
+        return
+    if (installed_version(output) or (0, 0, 0)) < VERSION:
+        return
+    status, _ = run_cli(command, ["--uninstall-extension", LEGACY_ID])
+    if status == 0:
+        check, current = run_cli(command, ["--list-extensions", "--show-versions"])
+        if check == 0 and installed_version(current, LEGACY_ID) is None and (installed_version(current) or (0,0,0)) >= VERSION:
+            print(f"{editor}: previous TernScript extension migrated.")
+            return
+    print(f"{editor}: previous extension removal was not verified; new installation preserved.")
 
 def integrate(package, digest):
     p = pathlib.Path(package)
@@ -43,6 +59,7 @@ def integrate(package, digest):
         if status != 0:
             print(f"{editor}: extension CLI unavailable; skipped."); skipped += 1; continue
         if ver is not None and ver >= VERSION:
+            migrate_legacy(command, output, editor)
             print(f"{editor}: TernScript already installed ({'.'.join(map(str, ver))}); skipped."); skipped += 1; continue
         if re.search(r"(?im)^"+re.escape(ID)+r"(?:@|\s|$)", output) and ver is None:
             print(f"{editor}: unknown installed version; skipped rather than overwrite."); skipped += 1; continue
@@ -50,6 +67,7 @@ def integrate(package, digest):
         if status == 0:
             check, output = run_cli(command, ["--list-extensions", "--show-versions"])
             if check == 0 and (installed_version(output) or (0,0,0)) >= VERSION:
+                migrate_legacy(command, output, editor)
                 print(f"{editor}: TernScript extension installed and verified."); installed += 1; continue
         print(f"{editor}: extension installation not verified; compiler remains ready."); skipped += 1
     if not detected:
