@@ -31,9 +31,9 @@ fn repair() -> io::Result<()> {
         let status=Command::new(&shell).env("PSModulePath",&modules)
             .env("PSModuleAnalysisCachePath",stage.join("ModuleAnalysisCache"))
             .env("TERN_SETUP_STAGE",&stage).env("TERN_EDITOR_SHA",SHA)
-            .args(["-NoLogo","-NoProfile","-NonInteractive","-Command","$ErrorActionPreference='Stop'; & ([scriptblock]::Create([IO.File]::ReadAllText((Join-Path $env:TERN_SETUP_STAGE 'install-editors.ps1')))) -Vsix (Join-Path $env:TERN_SETUP_STAGE 'ternscript-editor.vsix') -Sha256 $env:TERN_EDITOR_SHA -OnlyEditor antigravity -RequireInstalled"])
+            .args(["-NoLogo","-NoProfile","-NonInteractive","-Command","$ErrorActionPreference='Stop'; & ([scriptblock]::Create([IO.File]::ReadAllText((Join-Path $env:TERN_SETUP_STAGE 'install-editors.ps1')))) -Vsix (Join-Path $env:TERN_SETUP_STAGE 'ternscript-editor.vsix') -Sha256 $env:TERN_EDITOR_SHA -RequireInstalled"])
             .status()?;
-        if status.success(){Ok(())}else{Err(io::Error::other("Antigravity extension was not verified"))}
+        if status.success(){Ok(())}else{Err(io::Error::other("TernScript extension was not verified"))}
     })();
     if let Err(e)=fs::remove_dir_all(&stage){eprintln!("Temporary files could not be removed: {e}");}
     result
@@ -43,14 +43,14 @@ fn main(){
     for arg in env::args().skip(1) {
         match arg.as_str() {
             "--no-pause"=>pause=false,
-            "--help"=>{println!("TernScript Antigravity editor repair. No compiler or toolchain changes. Optional --no-pause.");return;}
+            "--help"=>{println!("TernScript editor update. No compiler or toolchain changes. Optional --no-pause.");return;}
             _=>{eprintln!("Unknown option: {arg}");process::exit(2);}
         }
     }
-    println!("TernScript | Antigravity IDE editor repair");
+    println!("TernScript | Editor update");
     println!("Installs only the bundled TernScript language extension. No LLVM, WASI or Node download.");
     let r=repair();
-    match &r{Ok(())=>println!("SUCCESS: Restart Antigravity IDE and open a .tern file."),Err(e)=>eprintln!("REPAIR NOT CONFIRMED: {e}. Please share this output.")}
+    match &r{Ok(())=>println!("SUCCESS: Restart your editor and open a .tern file."),Err(e)=>eprintln!("REPAIR NOT CONFIRMED: {e}. Please share this output.")}
     if pause && io::stdin().is_terminal(){print!("Press Enter to close...");let _=io::stdout().flush();let _=io::stdin().read_line(&mut String::new());}
     process::exit(if r.is_ok(){0}else{1});
 }
